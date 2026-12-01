@@ -831,7 +831,7 @@ const EXTRA_SEED = [
 const INITIAL_CATALOG = [
     ...SERIES_SEED.map(([id, title, arTitle, year, community, imdbN, rtStr, rtN, mcStr, mcN, hookPoint, fillerPct, universe, universeOrder, startHere, links, descEn, descAr]) => ({
         id, cat: 'series', title, arTitle, year,
-        img: `https://static.tvmaze.com/uploads/images/medium_portrait/${100 + (year % 300)}/250000.jpg`,
+                img: posterFallbackSvg(CATEGORIES.series.color),
         universe, universeOrder, startHere, links,
         hookPoint, fillerPct,
         hookVotes: { instant: hookPoint < 18 ? 76 : 24, buildUp: hookPoint >= 18 && hookPoint < 35 ? 58 : 22, slowBurn: hookPoint >= 35 ? 64 : 10 },
