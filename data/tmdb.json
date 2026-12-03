@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T16:34:19.283139+00:00",
+  "updated_at": "2026-12-03T17:39:12.712111+00:00",
   "movies": [
     {
       "id": 1003596,
@@ -21,8 +21,8 @@
       "title_ar": "الرجل ذو الحقيبة",
       "overview_en": "After Santa's magic bag is stolen, he turns to his naughty list to find Vance, a thief, to help him get it back. Along with his daughter, Santa, and a group of misfits, Vance will have to pull off the greatest heist of his life to save Christmas.",
       "overview_ar": "عندما تسرق إحدى الأقزام المتمردين، التي تُكنّ ضغينةً ما، حقيبة بابا نويل الحمراء الشهيرة، يصبح عيد الميلاد فجأةً في خطر. ومع اقتراب أهم ليلة في العام، يستعين بابا نويل بلصّ من قائمة المشاغبين خاصته، والذي يسارع بدوره إلى تجميع فريق من الخارجين عن القانون ذوي المهارات الإجرامية، وبمساعدة من بعض الأقزام وحيوانات الرنّة، لتنفيذ عملية سرقة غير متوقعة على الإطلاق.",
-      "rating": 5.9,
-      "votes": 51,
+      "rating": 6.0,
+      "votes": 52,
       "release_date": "2026-12-02",
       "poster": "https://image.tmdb.org/t/p/w500/s5nq2q5tB9N0nUYsZE9LR1BuQw6.jpg",
       "backdrop": "https://image.tmdb.org/t/p/w500/7SGz2lSS2JC2vIsoyfjX9ubYntD.jpg"
@@ -74,23 +74,10 @@
       "overview_en": "Fighting crime full-time as Spider-Man in a world that doesn't remember him—and the pressure of seeing his old friends move on without him—sparks a change in Peter Parker he may not have the power to control. But that transformation might also be the only thing that can stop a shocking new threat to the city and those he loves - a powerful villain no one can even see.",
       "overview_ar": "بينما يواصل \"بيتر باركر\" حماية المدينة بصفته \"الرجل العنكبوت\" في عالمٍ لم يعد يتذكره أحد، يجد نفسه وحيدًا وهو يشاهد أصدقاءه القدامى يمضون في حياتهم من دونه. ومع تصاعد الضغوط، يبدأ بالتغير بطريقة قد تعجز قواه عن كبحها. لكن هذا التحول قد يكون أمله الوحيد لمواجهة تهديدٍ غامض وخطير يلوح في الأفق، عدو يمتلك قوة مرعبة لا يستطيع أحد حتى رؤيته، ويهدد المدينة وكل من يهتم \"بيتر\" لأمرهم.",
       "rating": 8.4,
-      "votes": 7300,
+      "votes": 7303,
       "release_date": "2026-07-29",
       "poster": "https://image.tmdb.org/t/p/w500/bjiS5ipwxb9JFy3XRRN4OAilSeX.jpg",
       "backdrop": "https://image.tmdb.org/t/p/w500/r08LxMJCbf1SiJIWeyH9aJmdqwC.jpg"
-    },
-    {
-      "id": 1300968,
-      "type": "movie",
-      "title_en": "The Hunger Games: Sunrise on the Reaping",
-      "title_ar": "ألعاب الجوع: شروق الشمس عند الحصاد",
-      "overview_en": "Return to the world of Panem 24 years before Katniss Everdeen volunteers in her sister's place, commencing on the morning of the reaping of the 50th Hunger Games, also known as the Second Quarter Quell.",
-      "overview_ar": "عُد إلى عالم \"بانيم\" قبل ٢٤ عاماً من أحداث \"ألعاب الجوع\" (The Hunger Games)، بدءاً من صباح يوم اختيار المشاركين في النسخة الخمسين من الألعاب، والتي تُعرف أيضاً باسم \"دورة اليوبيل الربع قرني الثانية\" (Second Quarter Quell).",
-      "rating": 7.6,
-      "votes": 540,
-      "release_date": "2026-11-18",
-      "poster": "https://image.tmdb.org/t/p/w500/5ffVOGY3x3Sn3jovzvycJeizpks.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w500/oRsu3HqtGOQlPZIIT0XLYGf0Z60.jpg"
     },
     {
       "id": 1368337,
@@ -100,10 +87,23 @@
       "overview_en": "Odysseus, the legendary King of Ithaca, embarks on a long and perilous journey home following the Trojan War. Throughout his voyage, he is forced to confront the whims of gods, mythological monsters, and trials that stretch both his cunning and his humanity to the breaking point.",
       "overview_ar": "يتتبع الفيلم رحلة أوديسيوس، الملك الأسطوري لـ \"إيثاكا\"، في عودته الطويلة والخطرة إلى وطنه بعد انتهاء حرب طروادة. تستغرق رحلته عشر سنوات، وخلالها يواجه أوديسيوس العديد من التحديات والمخاطر والمخلوقات الأسطورية",
       "rating": 8.0,
-      "votes": 5761,
+      "votes": 5764,
       "release_date": "2026-07-15",
       "poster": "https://image.tmdb.org/t/p/w500/5rhTDKUhPYvpdQIijFIs5VoWsON.jpg",
       "backdrop": "https://image.tmdb.org/t/p/w500/c7btGYblBnfAaw713WvFM0Kimc7.jpg"
+    },
+    {
+      "id": 1300968,
+      "type": "movie",
+      "title_en": "The Hunger Games: Sunrise on the Reaping",
+      "title_ar": "ألعاب الجوع: شروق الشمس عند الحصاد",
+      "overview_en": "Return to the world of Panem 24 years before Katniss Everdeen volunteers in her sister's place, commencing on the morning of the reaping of the 50th Hunger Games, also known as the Second Quarter Quell.",
+      "overview_ar": "عُد إلى عالم \"بانيم\" قبل ٢٤ عاماً من أحداث \"ألعاب الجوع\" (The Hunger Games)، بدءاً من صباح يوم اختيار المشاركين في النسخة الخمسين من الألعاب، والتي تُعرف أيضاً باسم \"دورة اليوبيل الربع قرني الثانية\" (Second Quarter Quell).",
+      "rating": 7.6,
+      "votes": 542,
+      "release_date": "2026-11-18",
+      "poster": "https://image.tmdb.org/t/p/w500/5ffVOGY3x3Sn3jovzvycJeizpks.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w500/oRsu3HqtGOQlPZIIT0XLYGf0Z60.jpg"
     },
     {
       "id": 1400940,
@@ -117,32 +117,6 @@
       "release_date": "2026-10-19",
       "poster": "https://image.tmdb.org/t/p/w500/9l1NuFjel2j89hiuiJbsxfblqjy.jpg",
       "backdrop": "https://image.tmdb.org/t/p/w500/f1TVhqJJdxMvUsUDuKHS0ekgYkk.jpg"
-    },
-    {
-      "id": 1538497,
-      "type": "movie",
-      "title_en": "Hexed",
-      "title_ar": "حكاية سَِحر",
-      "overview_en": "An impulsive and unconventional teenage girl named Billie discovers secret magical abilities which, once unleashed, hurtle her into a spectacle-filled journey out of suburbia and into a vast witch realm called Hexe. Forced to team up with her cautious mother, Alice, they uncover family mysteries that could change the world of witches forever.",
-      "overview_ar": "في الملحمة السحرية الجديدة من استوديوهات والت ديزني للرسوم المتحركة، \"هيكسد\" .. تكتشف المراهقة الجريئة والمتمرّدة \"بيلي\" قدراتها السحرية ، وما إن تنطلق تلك القدرات حتى تجد نفسها  في رحلة مبهرة تنقلها من هدوء الضواحي إلى عالم شاسع للساحرات يُدعى \"هيكس\". وعندما تضطر إلى التعاون مع والدتها الحذرة \"أليس\" تكشفان معًا أسرارًا عائلية غامضة، أسرار قد تغيّر عالم الساحرات إلى الأبد.",
-      "rating": 6.5,
-      "votes": 82,
-      "release_date": "2026-11-25",
-      "poster": "https://image.tmdb.org/t/p/w500/yykeYKbDBM9eUMJUucaaDo2mi1p.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w500/wdjW11Tp4w9EfDBxbjyBJvDVHDA.jpg"
-    },
-    {
-      "id": 1765072,
-      "type": "movie",
-      "title_en": "You Can See Everything",
-      "title_ar": "يمكنك رؤية كل شيء",
-      "overview_en": "Thirty-four days before she's sent to prison, notorious Silicon Valley founder Elizabeth Holmes invites a skeptical film crew to document her every move. What begins as an intimate portrait of an enigmatic felon becomes a mind-bending three-year journey into the abyss.",
-      "overview_ar": "قبل أربعة وثلاثين يومًا من سجنها، تدعو إليزابيث هولمز، مؤسسة وادي السيليكون سيئة السمعة، طاقم تصوير متشككًا لتوثيق كل تحركاتها. ما يبدأ كصورة حميمة لمجرمة غامضة يتحول إلى رحلة مذهلة تمتد لثلاث سنوات في غياهب المجهول.",
-      "rating": 8.4,
-      "votes": 363,
-      "release_date": "2026-10-16",
-      "poster": "https://image.tmdb.org/t/p/w500/1CfIdJEAm3m1bgZ0jgjmZRxiCi5.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w500/fnIcdPVaO4JAzfLhv8OVEqFK6a7.jpg"
     },
     {
       "id": 1078446,
@@ -165,10 +139,36 @@
       "overview_en": "After making a romantic mistake of epic proportions, an aimless twentysomething finds herself trapped in a holiday time-loop, forced to relive the same Christmas at her family’s cabin until she discovers what truly makes her happy.",
       "overview_ar": "After making a romantic mistake of epic proportions, an aimless twentysomething finds herself trapped in a holiday time-loop, forced to relive the same Christmas at her family’s cabin until she discovers what truly makes her happy.",
       "rating": 7.3,
-      "votes": 17,
+      "votes": 18,
       "release_date": "2026-12-02",
       "poster": "https://image.tmdb.org/t/p/w500/umvhsREOf98f4T6F1MIa6XlSJz6.jpg",
       "backdrop": "https://image.tmdb.org/t/p/w500/bhypmjA9rx1diuvMPDpeISpYOZJ.jpg"
+    },
+    {
+      "id": 1765072,
+      "type": "movie",
+      "title_en": "You Can See Everything",
+      "title_ar": "يمكنك رؤية كل شيء",
+      "overview_en": "Thirty-four days before she's sent to prison, notorious Silicon Valley founder Elizabeth Holmes invites a skeptical film crew to document her every move. What begins as an intimate portrait of an enigmatic felon becomes a mind-bending three-year journey into the abyss.",
+      "overview_ar": "قبل أربعة وثلاثين يومًا من سجنها، تدعو إليزابيث هولمز، مؤسسة وادي السيليكون سيئة السمعة، طاقم تصوير متشككًا لتوثيق كل تحركاتها. ما يبدأ كصورة حميمة لمجرمة غامضة يتحول إلى رحلة مذهلة تمتد لثلاث سنوات في غياهب المجهول.",
+      "rating": 8.4,
+      "votes": 363,
+      "release_date": "2026-10-16",
+      "poster": "https://image.tmdb.org/t/p/w500/1CfIdJEAm3m1bgZ0jgjmZRxiCi5.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w500/fnIcdPVaO4JAzfLhv8OVEqFK6a7.jpg"
+    },
+    {
+      "id": 1538497,
+      "type": "movie",
+      "title_en": "Hexed",
+      "title_ar": "حكاية سَِحر",
+      "overview_en": "An impulsive and unconventional teenage girl named Billie discovers secret magical abilities which, once unleashed, hurtle her into a spectacle-filled journey out of suburbia and into a vast witch realm called Hexe. Forced to team up with her cautious mother, Alice, they uncover family mysteries that could change the world of witches forever.",
+      "overview_ar": "في الملحمة السحرية الجديدة من استوديوهات والت ديزني للرسوم المتحركة، \"هيكسد\" .. تكتشف المراهقة الجريئة والمتمرّدة \"بيلي\" قدراتها السحرية ، وما إن تنطلق تلك القدرات حتى تجد نفسها  في رحلة مبهرة تنقلها من هدوء الضواحي إلى عالم شاسع للساحرات يُدعى \"هيكس\". وعندما تضطر إلى التعاون مع والدتها الحذرة \"أليس\" تكشفان معًا أسرارًا عائلية غامضة، أسرار قد تغيّر عالم الساحرات إلى الأبد.",
+      "rating": 6.5,
+      "votes": 83,
+      "release_date": "2026-11-25",
+      "poster": "https://image.tmdb.org/t/p/w500/yykeYKbDBM9eUMJUucaaDo2mi1p.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w500/wdjW11Tp4w9EfDBxbjyBJvDVHDA.jpg"
     },
     {
       "id": 1458300,
@@ -178,7 +178,7 @@
       "overview_en": "In the aftermath of Pearl Harbor, four college football stars enlist in the US Marines, discovering the strength of brotherhood and the cost of war.",
       "overview_ar": "في أعقاب الهجوم على \"بيرل هاربر\"، ينضم أربعة من نجوم كرة القدم على مستوى الجامعات إلى قوات المشاة البحرية الأمريكية، ويكتشفون قوة الأخوّة وثمن الحرب.",
       "rating": 7.5,
-      "votes": 162,
+      "votes": 163,
       "release_date": "2026-10-29",
       "poster": "https://image.tmdb.org/t/p/w500/wf5oOf7Em9bBoXniXiXvnGtZ6qs.jpg",
       "backdrop": "https://image.tmdb.org/t/p/w500/nfcXn5yvBejpbljQIBrTlOMQZoC.jpg"
@@ -203,11 +203,24 @@
       "title_ar": "Way of the Warrior Kid",
       "overview_en": "Jake is an injured Navy SEAL who becomes a mentor for his shy, struggling nephew Marc. Using the principles of his military training, Jake teaches Marc how to be a Warrior Kid as he enters high school.",
       "overview_ar": "\"جيك\" ضابط \"عمليات خاصة في \"البحرية الأمريكية\" يعاني إصابة ويرشد ابن أخته الخجول في مواجهة الصعاب. باستخدام المبادئ العسكرية، \"جيك\" يعلّم \"مارك\" أن يصبح فتى محارباً قبيل دخوله المدرسة الثانوية.",
-      "rating": 8.0,
-      "votes": 129,
+      "rating": 7.9,
+      "votes": 131,
       "release_date": "2026-11-24",
       "poster": "https://image.tmdb.org/t/p/w500/atI81xXKNVah7PJFBo3aXqQKtnG.jpg",
       "backdrop": "https://image.tmdb.org/t/p/w500/vOByLZRhCIIItlSlCT7bYbI9MYL.jpg"
+    },
+    {
+      "id": 1591961,
+      "type": "movie",
+      "title_en": "My Crazy Feminist Girlfriend",
+      "title_ar": "僕の狂ったフェミ彼女",
+      "overview_en": "After seven years, his ex returns as an unapologetic feminist, clashing head-on without compromising \"love\" nor \"rights.\"",
+      "overview_ar": "After seven years, his ex returns as an unapologetic feminist, clashing head-on without compromising \"love\" nor \"rights.\"",
+      "rating": 0.0,
+      "votes": 0,
+      "release_date": "2026-12-03",
+      "poster": "https://image.tmdb.org/t/p/w500/wifnHZrBBmCdV3qlnFNQVoOV2su.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w500/7k3bwArupn0jdEpWETdJexxs21H.jpg"
     },
     {
       "id": 1422041,
@@ -223,19 +236,6 @@
       "backdrop": "https://image.tmdb.org/t/p/w500/bDsmYvrzto7xrEwqDpLC3SPhn9A.jpg"
     },
     {
-      "id": 1195803,
-      "type": "movie",
-      "title_en": "Wicker",
-      "title_ar": "Wicker",
-      "overview_en": "On the outskirts of a village by the sea, lives a Fisherwoman; smelly, single and perpetually ridiculed. One day, fed up with her stuffy, small-minded neighbours, she commissions herself a husband to be made from wicker. In an otherwise conservative town, this unconventional romance sparks outrage, jealousy and chaos.",
-      "overview_ar": "On the outskirts of a village by the sea, lives a Fisherwoman; smelly, single and perpetually ridiculed. One day, fed up with her stuffy, small-minded neighbours, she commissions herself a husband to be made from wicker. In an otherwise conservative town, this unconventional romance sparks outrage, jealousy and chaos.",
-      "rating": 7.6,
-      "votes": 106,
-      "release_date": "2026-10-21",
-      "poster": "https://image.tmdb.org/t/p/w500/6FcBZOKvyrLCKGCyBG0ySCR4okt.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w500/9vVJCgiUJXbUSFOz1P4QOxHYnUU.jpg"
-    },
-    {
       "id": 1381071,
       "type": "movie",
       "title_en": "Godzilla Minus Zero",
@@ -249,17 +249,17 @@
       "backdrop": "https://image.tmdb.org/t/p/w500/oqrYIDH4tvfEzPe1yqT4jzmAWHQ.jpg"
     },
     {
-      "id": 1591961,
+      "id": 1384216,
       "type": "movie",
-      "title_en": "My Crazy Feminist Girlfriend",
-      "title_ar": "僕の狂ったフェミ彼女",
-      "overview_en": "After seven years, his ex returns as an unapologetic feminist, clashing head-on without compromising \"love\" nor \"rights.\"",
-      "overview_ar": "After seven years, his ex returns as an unapologetic feminist, clashing head-on without compromising \"love\" nor \"rights.\"",
-      "rating": 0.0,
-      "votes": 0,
-      "release_date": "2026-12-03",
-      "poster": "https://image.tmdb.org/t/p/w500/wifnHZrBBmCdV3qlnFNQVoOV2su.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w500/7k3bwArupn0jdEpWETdJexxs21H.jpg"
+      "title_en": "The Dog Stars",
+      "title_ar": "نجوم الكلاب",
+      "overview_en": "After the world's population has been ravaged by a pandemic, a man lives a lonesome existence in a Colorado airplane hangar with his dog and a dour gunman he has befriended. When a mysterious transmission comes through on the radio while he’s flying his old Cessna, it sparks a hunt for the provenance of the sound.",
+      "overview_ar": "في عالم ما بعد نهاية الحضارة، يعيش الطيار هيغ مع خبير البقاء بانغلي في ملجأ معزول، لكن إشارة لاسلكية غامضة تدفعه إلى مغادرة مكانه الآمن والانطلاق بحثًا عن الأمل وبقايا الإنسانية.",
+      "rating": 7.2,
+      "votes": 1123,
+      "release_date": "2026-08-26",
+      "poster": "https://image.tmdb.org/t/p/w500/5O616X9vmRzQdB68PHzBewPittd.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w500/3k7GzxOdLZkN3eZsuhLi2eRzkXO.jpg"
     }
   ],
   "series": [
@@ -514,7 +514,7 @@
       "id": 101352,
       "type": "series",
       "title_en": "Panchayat",
-      "title_ar": "Panchayat",
+      "title_ar": "पंचायत",
       "overview_en": "Panchayat is a comedy-drama, which captures the journey of an engineering graduate Abhishek, who for lack of a better job option joins as secretary of a panchayat office in a remote village of Uttar Pradesh. Stuck between crazy villagers and a difficult village lifestyle Abhishek starts his job with the sole motivation of getting out of there as soon as possible, for which he even prepares for CAT.",
       "overview_ar": "Panchayat is a comedy-drama, which captures the journey of an engineering graduate Abhishek, who for lack of a better job option joins as secretary of a panchayat office in a remote village of Uttar Pradesh. Stuck between crazy villagers and a difficult village lifestyle Abhishek starts his job with the sole motivation of getting out of there as soon as possible, for which he even prepares for CAT.",
       "rating": 8.2,
