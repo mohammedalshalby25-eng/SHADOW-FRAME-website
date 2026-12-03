@@ -2216,11 +2216,63 @@ function applyLanguage() {
         renderTasteWorldSelectors();
         updateTasteCardPreview();
     }
+    async function mergeTmdbCatalog() {
+    try {
+        const res = await fetch(`./data/tmdb.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+
+        const movies = Array.isArray(data.movies) ? data.movies : [];
+        const series = Array.isArray(data.series) ? data.series : [];
+
+        const mapEntry = (item, cat) => {
+            const rating = Number(item.rating || 8.0);
+            const year = item.release_date ? parseInt(item.release_date.slice(0, 4), 10) : 2025;
+            return {
+                id: `tmdb_${cat}_${item.id}`,
+                cat,
+                title: item.title_en || item.title_ar || 'Untitled',
+                arTitle: item.title_ar || item.title_en || 'بدون عنوان',
+                year: Number.isFinite(year) ? year : 2025,
+                img: SecurityShield.safeUrl(item.poster) || posterFallbackSvg(CATEGORIES[cat].color),
+                universe: null,
+                links: [],
+                hookPoint: 15,
+                fillerPct: 8,
+                hookVotes: { instant: 60, buildUp: 25, slowBurn: 15 },
+                critics: [{ s: 'TMDB', v: `${rating.toFixed(1)}/10`, n: rating }],
+                community: rating,
+                descEn: item.overview_en || item.overview_ar || '',
+                descAr: item.overview_ar || item.overview_en || '',
+                reviews: [
+                    { user: 'TMDB Sync', score: rating, spoilerAt: 0, text: 'Synced automatically from TMDB catalog.' }
+                ]
+            };
+        };
+
+        const incoming = [
+            ...movies.map(m => mapEntry(m, 'movies')),
+            ...series.map(s => mapEntry(s, 'series'))
+        ];
+
+        if (!incoming.length) return;
+
+        const existingIds = new Set(state.items.map(i => i.id));
+        const freshItems = incoming.filter(i => !existingIds.has(i.id));
+        if (freshItems.length) {
+            state.items = [...freshItems, ...state.items];
+            renderCategoryPills();
+            renderGrid();
+        }
+    } catch (err) {
+        console.error('TMDB catalog merge error:', err);
+    }
 }
 
 window.addEventListener('DOMContentLoaded', () => {
     updateNavStyles();
     applyLanguage();
+    mergeTmdbCatalog();
 });
 </script>
 </body>
