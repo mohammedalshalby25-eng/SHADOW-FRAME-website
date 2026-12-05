@@ -1,0 +1,3031 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <!-- Content Security Policy: permits Tailwind CDN, Google Fonts, and trusted poster/API endpoints -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; connect-src 'self' https://api.tvmaze.com https://api.jikan.moe https://en.wikipedia.org https://openlibrary.org https://covers.openlibrary.org;">
+    <meta name="theme-color" content="#080A0F" id="themeColorMeta">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Shadow Frame">
+    <link id="pwaManifestLink" rel="manifest" href="">
+    <meta name="description" content="Shadow Frame — Unified critic and community review & rating hub for Games, Movies, Series, Anime, and Books with cross-media timelines, spoiler shields, and taste cards.">
+    <meta name="keywords" content="Shadow Frame, SHADOW FRAME, reviews, ratings, games, movies, series, anime, books, critic scores, spoiler shield">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://mohammedalshalby25-eng.github.io/SHADOW-FRAME-website/">
+    <meta name="google-site-verification" content="nE5wWN7x9UEvtviAlxE0zGVGPQTW5-EV9QDP4fUmRYY" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Shadow Frame",
+      "alternateName": ["SHADOW FRAME", "Shadow Frame Reviews", "SHADOW FRAME — Global Media Review Hub"],
+      "url": "https://mohammedalshalby25-eng.github.io/SHADOW-FRAME-website/",
+      "description": "Unified critic and community review & rating hub for Games, Movies, Series, Anime, and Books.",
+      "inLanguage": ["en", "ar"]
+    }
+    </script>
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Shadow Frame">
+    <meta property="og:title" content="Shadow Frame — Every World. Every Score. One Frame.">
+    <meta property="og:description" content="Compare global critic benchmarks against community consensus across Games, Movies, Series, Anime, and Books.">
+    <meta property="og:url" content="https://mohammedalshalby25-eng.github.io/SHADOW-FRAME-website/">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="ar_AR">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Shadow Frame — Every World. Every Score. One Frame.">
+    <meta name="twitter:description" content="Unified critic and community review & rating hub for Games, Movies, Series, Anime, and Books.">
+    <title>SHADOW FRAME — Global Media Review Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', '"Cairo"', 'sans-serif'],
+                        arabic: ['"Cairo"', '"Plus Jakarta Sans"', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        :root {
+            --bg-obsidian: #080A0F;
+            --glass-bg: rgba(16, 20, 30, 0.76);
+            --glass-border: rgba(255, 255, 255, 0.11);
+            --pill-bg: rgba(22, 28, 42, 0.74);
+            --pill-border: rgba(255, 255, 255, 0.12);
+        }
+        html.light {
+            --bg-obsidian: #F1F5F9;
+            --glass-bg: rgba(255, 255, 255, 0.86);
+            --glass-border: rgba(15, 23, 42, 0.11);
+            --pill-bg: rgba(241, 245, 249, 0.9);
+            --pill-border: rgba(15, 23, 42, 0.13);
+        }
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            background-color: var(--bg-obsidian);
+            color: #F8FAFC;
+            font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            background-image:
+                radial-gradient(circle at 12% 8%, rgba(0, 240, 255, 0.08), transparent 34%),
+                radial-gradient(circle at 88% 18%, rgba(217, 70, 239, 0.08), transparent 36%),
+                radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.06), transparent 40%);
+        }
+        html.light body {
+            color: #0F172A;
+            background-image:
+                radial-gradient(circle at 12% 8%, rgba(6, 182, 212, 0.12), transparent 36%),
+                radial-gradient(circle at 88% 18%, rgba(192, 38, 211, 0.10), transparent 38%),
+                radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.10), transparent 42%);
+        }
+        html.light .text-white { color: #0F172A !important; }
+        html.light .text-slate-100, html.light .text-slate-200 { color: #1E293B !important; }
+        html.light .text-slate-300 { color: #334155 !important; }
+        html.light .text-slate-400 { color: #475569 !important; }
+        html.light .bg-slate-950\/60, html.light .bg-slate-950\/70, html.light .bg-slate-950\/75, html.light .bg-slate-950\/80, html.light .bg-slate-950\/90 {
+            background-color: rgba(241, 245, 249, 0.92) !important;
+        }
+        html.light .border-white\/10, html.light .border-white\/15, html.light .border-white\/5 {
+            border-color: rgba(15, 23, 42, 0.12) !important;
+        }
+        html.light .keep-white, html.light .keep-white * {
+            color: #F8FAFC !important;
+        }
+        html[dir="rtl"] body {
+            font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+        }
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--glass-border);
+        }
+        .glass-pill {
+            background: var(--pill-bg);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--pill-border);
+            transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        @keyframes shimmerSweep {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .poster-skeleton {
+            background: linear-gradient(110deg, rgba(15,23,42,0.9) 25%, rgba(56,189,248,0.16) 50%, rgba(15,23,42,0.9) 75%);
+            background-size: 200% 100%;
+            animation: shimmerSweep 1.6s infinite linear;
+        }
+        .card-focused {
+            outline: 2px solid #00F0FF;
+            outline-offset: 2px;
+            box-shadow: 0 0 24px rgba(0, 240, 255, 0.28);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .timeline-line {
+            background: linear-gradient(90deg, #00F0FF, #10B981, #D946EF);
+        }
+        .spoiler-blur {
+            filter: blur(7px);
+            user-select: none;
+            pointer-events: none;
+            opacity: 0.42;
+            transition: filter 0.3s ease, opacity 0.3s ease;
+        }
+        .spoiler-blur.unlocked {
+            filter: blur(0);
+            user-select: auto;
+            pointer-events: auto;
+            opacity: 1;
+        }
+        input[type="range"] {
+            accent-color: #00F0FF;
+        }
+        @keyframes pulseVeil {
+            0%, 100% { opacity: 0.74; }
+            50% { opacity: 0.96; }
+        }
+        .blind-veil-active {
+            animation: pulseVeil 2.6s ease-in-out infinite;
+        }
+        .blind-poster-hidden {
+            filter: blur(26px) brightness(0.32) saturate(1.4);
+            transform: scale(1.12);
+            transition: filter 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .blind-poster-revealed {
+            filter: blur(0px) brightness(0.95) saturate(1);
+            transform: scale(1);
+            transition: filter 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-32 antialiased selection:bg-cyan-400 selection:text-slate-950">
+
+    <!-- FIXED TOP HEADER -->
+    <header class="fixed top-0 inset-x-0 z-40 glass-card border-b border-white/10">
+        <div class="max-w-6xl mx-auto px-3 sm:px-6 pe-16 sm:pe-6 h-16 flex items-center justify-between gap-2">
+            <!-- Brand Identity -->
+            <button type="button" onclick="resetToHome()" dir="ltr" class="flex items-center gap-2 text-left group shrink-0">
+                <div class="w-9 h-9 rounded-xl bg-slate-900/90 border border-white/15 flex items-center justify-center shadow-lg shadow-cyan-500/10 group-hover:scale-105 transition-transform">
+                    <svg class="w-6 h-6" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="sfGrad" x1="4" y1="4" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#00F0FF"/>
+                                <stop offset="50%" stop-color="#10B981"/>
+                                <stop offset="100%" stop-color="#D946EF"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M4 11V6C4 4.89543 4.89543 4 6 4H11" stroke="#00F0FF" stroke-width="2.4" stroke-linecap="round"/>
+                        <path d="M25 4H30C31.1046 4 32 4.89543 32 6V11" stroke="#10B981" stroke-width="2.4" stroke-linecap="round"/>
+                        <path d="M32 25V30C32 31.1046 31.1046 32 30 32H25" stroke="#D946EF" stroke-width="2.4" stroke-linecap="round"/>
+                        <path d="M11 32H6C4.89543 32 4 31.1046 4 30V25" stroke="#00F0FF" stroke-width="2.4" stroke-linecap="round"/>
+                        <polygon points="18,9 26.5,24.5 9.5,24.5" stroke="url(#sfGrad)" stroke-width="2" fill="rgba(0,240,255,0.10)"/>
+                        <line x1="18" y1="9" x2="18" y2="19.5" stroke="#00F0FF" stroke-width="1.3" stroke-opacity="0.8"/>
+                        <line x1="18" y1="19.5" x2="26.5" y2="24.5" stroke="#10B981" stroke-width="1.3" stroke-opacity="0.8"/>
+                        <line x1="18" y1="19.5" x2="9.5" y2="24.5" stroke="#D946EF" stroke-width="1.3" stroke-opacity="0.8"/>
+                    </svg>
+                </div>
+                <div class="flex flex-col leading-none">
+                    <span class="font-extrabold tracking-wider text-xs sm:text-base text-white whitespace-nowrap">SHADOW <span class="text-cyan-400">FRAME</span></span>
+                    <span class="text-[9px] tracking-[0.2em] text-slate-400 uppercase mt-0.5 hidden sm:block">Review Hub</span>
+                </div>
+            </button>
+
+            <!-- Right Controls -->
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <button type="button" id="themeBtn" onclick="toggleTheme()" aria-label="Toggle Theme" title="Toggle Dark / Light Mode" class="glass-pill w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center text-slate-200 hover:text-amber-300">
+                    <svg id="themeIconSun" class="w-4 h-4 hidden text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+                    <svg id="themeIconMoon" class="w-4 h-4 text-cyan-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+                </button>
+
+                <button type="button" id="langBtn" onclick="toggleLanguage()" class="glass-pill px-2.5 py-1.5 rounded-xl text-xs font-bold text-slate-200 hover:text-cyan-300 flex items-center gap-1">
+                    <svg class="w-3.5 h-3.5 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    <span id="langLabel">AR</span>
+                </button>
+
+                <button type="button" onclick="openCompareModal()" aria-label="Compare" class="relative glass-pill w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center text-slate-200 hover:text-fuchsia-300">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                    <span id="compareHeaderBadge" class="hidden absolute -top-1 -right-1 w-4 h-4 rounded-full bg-fuchsia-400 text-slate-950 text-[10px] font-extrabold flex items-center justify-center">0</span>
+                </button>
+
+                <button type="button" onclick="openAuthModal()" aria-label="Notifications" class="relative glass-pill w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center text-slate-200 hover:text-cyan-300">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+                    <span id="alertBadge" class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-cyan-400 text-slate-950 text-[10px] font-extrabold flex items-center justify-center">1</span>
+                </button>
+
+                <button type="button" id="authBtn" onclick="openAuthModal()" class="glass-pill px-2 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold text-white hover:border-cyan-400/50 flex items-center gap-1 whitespace-nowrap">
+                    <svg class="w-3.5 h-3.5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                    <span id="authBtnLabel">Sign In</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="max-w-6xl mx-auto px-3.5 sm:px-6 pt-20 space-y-5">
+
+        <!-- HERO BANNER WITH ALL 6 INNOVATION LAUNCHERS -->
+        <section class="glass-card rounded-3xl p-5 sm:p-7 relative overflow-hidden">
+            <div class="absolute -right-12 -top-12 w-44 h-44 rounded-full bg-cyan-500/10 blur-2xl pointer-events-none"></div>
+            <div class="absolute -left-10 -bottom-14 w-44 h-44 rounded-full bg-fuchsia-500/10 blur-2xl pointer-events-none"></div>
+            <div class="relative z-10 space-y-3.5">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-400/10 border border-cyan-400/30 text-cyan-300 text-[11px] font-extrabold tracking-wider uppercase">
+                    <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
+                    <span data-i18n="heroBadge">UNIFIED CRITIC & COMMUNITY ARCHIVE</span>
+                </div>
+                <h1 data-i18n="heroTitle" class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
+                    Every World. Every Score. One Frame.
+                </h1>
+                <p data-i18n="heroSub" class="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
+                    Compare global critic benchmarks against real player & viewer consensus across Games, Movies, Series, Anime, and Books—with cross-media timelines and smart spoiler shields.
+                </p>
+                <div class="pt-1 flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="toggleHero2x3Grid()" class="glass-pill px-3.5 py-2.5 rounded-2xl text-xs font-bold text-white hover:border-cyan-400/50 flex items-center gap-2">
+                        <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                        <span data-i18n="btnCategories">2x3 Categories</span>
+                    </button>
+                    <button type="button" onclick="openBlindFrameModal()" class="glass-pill px-3.5 py-2.5 rounded-2xl text-xs font-bold text-fuchsia-300 border-fuchsia-400/40 hover:bg-fuchsia-500/15 flex items-center gap-2 shadow-lg shadow-fuchsia-500/10">
+                        <svg class="w-4 h-4 text-fuchsia-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/></svg>
+                        <span data-i18n="btnBlindFrame">Blind Frame</span>
+                    </button>
+                    <button type="button" onclick="openTasteCardModal()" class="glass-pill px-3.5 py-2.5 rounded-2xl text-xs font-bold text-cyan-300 border-cyan-400/40 hover:bg-cyan-500/15 flex items-center gap-2 shadow-lg shadow-cyan-500/10">
+                        <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2"/></svg>
+                        <span data-i18n="btnTasteCard">Taste Card</span>
+                    </button>
+                    <button type="button" onclick="openCompareModal()" class="glass-pill px-3.5 py-2.5 rounded-2xl text-xs font-bold text-amber-300 border-amber-400/35 hover:bg-amber-500/10 flex items-center gap-2">
+                        <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                        <span data-i18n="btnCompare">Compare</span>
+                        <span id="heroCompareCount" class="px-1.5 py-0.2 rounded-full bg-amber-400/20 text-amber-300 text-[10px]">0/3</span>
+                    </button>
+                    <button type="button" onclick="openBackupModal()" class="glass-pill px-3.5 py-2.5 rounded-2xl text-xs font-bold text-emerald-300 border-emerald-400/30 hover:bg-emerald-500/10 flex items-center gap-2">
+                        <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                        <span data-i18n="btnBackup">Sync / Backup</span>
+                    </button>
+                </div>
+
+                <!-- LIVE ARCHIVE TELEMETRY STRIP -->
+                <div id="heroStatsStrip" class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1"></div>
+
+                <!-- EXPANDABLE 2x3 CATEGORY CARDS -->
+                <div id="hero2x3Panel" class="hidden pt-2">
+                    <div id="hero2x3Grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAVORITES TASTE CARD BANNER -->
+        <section id="favTasteBanner" class="hidden glass-card rounded-3xl p-4 sm:p-5 border border-cyan-400/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <div>
+                <div class="text-xs font-extrabold text-cyan-300 uppercase tracking-wider">6/6 • <span data-i18n="tasteBannerTag">Shadow Taste Card Studio</span></div>
+                <p class="text-xs text-slate-300 mt-0.5" data-i18n="tasteBannerSub">Generate a shareable 1080×1350 PNG card showcasing your #1 pick from each of the 5 worlds.</p>
+            </div>
+            <button type="button" onclick="openTasteCardModal()" class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-cyan-400 via-emerald-400 to-fuchsia-500 text-slate-950 font-extrabold text-xs shrink-0 hover:opacity-95 transition">
+                ✨ <span data-i18n="btnTasteCard">Taste Card</span>
+            </button>
+        </section>
+
+        <!-- LIVE SEARCH DRAWER WITH INSTANT AUTOCOMPLETE -->
+        <section id="searchBarWrap" class="hidden glass-card rounded-2xl p-3 border-cyan-400/30 space-y-2.5">
+            <div class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-cyan-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                <input id="searchInput" type="text" oninput="handleSearch(this.value)" placeholder="Search games, movies, series, anime, books... (Press /)" class="w-full bg-transparent text-sm text-white placeholder-slate-400 focus:outline-none">
+                <kbd class="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono rounded bg-white/5 border border-white/10 text-slate-400">ESC</kbd>
+                <button type="button" onclick="clearSearch()" class="text-xs text-slate-400 hover:text-white px-2 py-1 rounded-lg bg-white/5">✕</button>
+            </div>
+            <div id="searchSuggestions" class="hidden flex flex-wrap gap-1.5 pt-1 border-t border-white/10"></div>
+        </section>
+
+        <!-- FROSTED GLASS CATEGORY PILLS + SORT -->
+        <section class="space-y-3">
+            <div id="categoryPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1"></div>
+
+            <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                    <span id="sectionAccentBar" class="w-1.5 h-5 rounded-full bg-cyan-400"></span>
+                    <h2 id="activeCategoryHeading" class="text-base sm:text-lg font-extrabold text-white">All</h2>
+                    <span id="catalogCountBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold glass-pill text-slate-300">64</span>
+                </div>
+
+                <div class="flex items-center gap-1.5 flex-wrap justify-end">
+                    <select id="statusFilterSelect" onchange="handleStatusFilter(this.value)" class="glass-pill rounded-xl px-2.5 py-2 text-xs font-bold text-slate-200 focus:outline-none cursor-pointer">
+                        <option value="all" data-i18n="filterAllStatus">All Statuses</option>
+                        <option value="playing" data-i18n="filterInProgress">In Progress</option>
+                        <option value="completed" data-i18n="filterCompleted">Completed</option>
+                        <option value="planned" data-i18n="filterPlanned">Watchlist / Plan</option>
+                        <option value="gems" data-i18n="filterHiddenGems">Hidden Gems</option>
+                    </select>
+                    <select id="sortSelect" onchange="handleSort(this.value)" class="glass-pill rounded-xl px-3 py-2 text-xs font-bold text-slate-200 focus:outline-none cursor-pointer">
+                        <option value="critics" data-i18n="sortCritics">Top Critics</option>
+                        <option value="community" data-i18n="sortCommunity">Community Score</option>
+                        <option value="delta" data-i18n="sortDelta">Biggest Clash Gap</option>
+                        <option value="universe" data-i18n="sortUniverse">Cross-Media First</option>
+                        <option value="year" data-i18n="sortYear">Year (Newest)</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- MEDIA CATALOG GRID -->
+        <section id="mediaGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></section>
+
+        <!-- PAGINATION & LOAD MORE CONTROLS (Step 1) -->
+        <section id="paginationControls" class="hidden flex-col items-center justify-center gap-3 pt-2">
+            <div id="paginationSummary" class="text-xs font-bold text-slate-400"></div>
+            <div class="flex flex-wrap items-center justify-center gap-2">
+                <button type="button" id="loadMoreBtn" onclick="loadMoreItems()" class="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 font-extrabold text-xs hover:opacity-95 transition shadow-lg shadow-cyan-500/15">
+                    + Load More
+                </button>
+            </div>
+            <div id="pageNumbersWrap" class="flex flex-wrap items-center justify-center gap-1.5"></div>
+        </section>
+
+        <!-- EMPTY STATE -->
+        <div id="emptyState" class="hidden glass-card rounded-3xl p-8 text-center space-y-2">
+            <p class="text-base font-bold text-white" data-i18n="emptyTitle">No titles match this filter</p>
+            <p class="text-xs text-slate-400" data-i18n="emptySub">Try clearing your search or switching categories.</p>
+            <button type="button" onclick="resetToHome()" class="mt-2 glass-pill px-4 py-2 rounded-xl text-xs font-bold text-cyan-300">Reset Filters</button>
+        </div>
+
+        <!-- SECURITY FOOTER -->
+        <footer class="pt-4 pb-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400 border-t border-white/10">
+            <div class="flex items-center gap-2">
+                <span class="font-bold text-slate-200">SHADOW FRAME</span>
+                <span>•</span>
+                <span id="footerTotalCount">64 Titles • All 6 Features Active</span>
+            </div>
+            <div class="glass-pill px-3.5 py-1.5 rounded-full flex items-center gap-2 text-emerald-400 font-bold">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span data-i18n="securityBadge">Security Shield Active</span>
+            </div>
+        </footer>
+    </main>
+
+    <!-- FLOATING BOTTOM NAVIGATION DOCK -->
+    <nav aria-label="Bottom Navigation" class="fixed bottom-4 inset-x-0 z-40 px-3.5 pointer-events-none">
+        <div class="max-w-md mx-auto flex items-center justify-center gap-2 pointer-events-auto">
+            <div class="glass-card rounded-full px-2.5 py-2 flex items-center justify-around flex-1 shadow-2xl shadow-black/80 border border-white/15">
+                <button type="button" onclick="setNavTab('home')" id="nav-home" class="flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-full text-cyan-400 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                    <span class="text-[10px] font-bold" data-i18n="navHome">Home</span>
+                </button>
+                <button type="button" onclick="openCategoriesModal()" id="nav-cats" class="flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-full text-slate-300 hover:text-white transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                    <span class="text-[10px] font-bold" data-i18n="navCategories">Categories</span>
+                </button>
+                <button type="button" onclick="setNavTab('favorites')" id="nav-favs" class="relative flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-full text-slate-300 hover:text-white transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+                    <span id="favNavBadge" class="hidden absolute top-0.5 right-2 w-2 h-2 rounded-full bg-amber-400"></span>
+                    <span class="text-[10px] font-bold" data-i18n="navFavorites">Favorites</span>
+                </button>
+                <button type="button" onclick="openAddModal()" id="nav-add" class="flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-full text-slate-300 hover:text-white transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                    <span class="text-[10px] font-bold" data-i18n="navAdd">Add</span>
+                </button>
+            </div>
+            <!-- Detached Circular Search Button -->
+            <button type="button" onclick="toggleSearchBar()" aria-label="Search" class="glass-card w-12 h-12 rounded-full flex items-center justify-center text-cyan-400 border border-cyan-400/35 shadow-2xl shadow-cyan-500/20 hover:scale-105 transition shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- DETAIL MODAL -->
+    <div id="detailModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md overflow-y-auto p-3 sm:p-6">
+        <div class="max-w-2xl mx-auto glass-card rounded-3xl overflow-hidden border border-white/15 shadow-2xl my-2">
+            <div id="modalBanner" class="relative h-56 sm:h-64 bg-slate-900 overflow-hidden">
+                <img id="modalCoverImg" src="" alt="" class="w-full h-full object-cover opacity-80">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#080A0F] via-[#080A0F]/55 to-transparent"></div>
+                <button type="button" onclick="closeDetailModal()" class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full glass-card flex items-center justify-center text-white hover:bg-white/15">✕</button>
+                <div class="absolute bottom-3.5 inset-x-4 flex items-end justify-between gap-3">
+                    <div class="space-y-1.5">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span id="modalCatBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase"></span>
+                            <span id="modalYearBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold glass-pill text-slate-200"></span>
+                        </div>
+                        <h2 id="modalTitle" class="text-xl sm:text-2xl font-extrabold text-white leading-tight"></h2>
+                    </div>
+                    <button type="button" id="modalFavBtn" onclick="toggleCurrentModalFav()" class="glass-pill px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 shrink-0"></button>
+                </div>
+            </div>
+
+            <div class="p-4 sm:p-6 space-y-5">
+                <p id="modalSynopsis" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+                <!-- PERSONAL STATUS TRACKER, COMPARE & PRIVATE NOTES -->
+                <div class="glass-card rounded-2xl p-3.5 border border-white/10 space-y-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div id="modalStatusPills" class="flex flex-wrap items-center gap-1.5"></div>
+                        <button type="button" id="modalCompareBtn" onclick="toggleCurrentModalCompare()" class="glass-pill px-3 py-1.5 rounded-xl text-[11px] font-extrabold text-fuchsia-300 border-fuchsia-400/35 hover:bg-fuchsia-500/15 flex items-center gap-1.5"></button>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <input id="modalPrivateNote" type="text" maxlength="160" oninput="saveCurrentModalNote(this.value)" placeholder="Private personal note or episode/chapter bookmark..." class="w-full bg-slate-950/75 border border-white/10 rounded-xl px-3 py-2 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-cyan-400">
+                    </div>
+                </div>
+                <div id="modalCriticBars" class="grid grid-cols-3 gap-2.5"></div>
+                <div id="clashRadarBox" class="glass-card rounded-2xl p-4 border border-white/10 space-y-3"></div>
+                <div id="hookMeterBox" class="glass-card rounded-2xl p-4 border border-fuchsia-400/25 space-y-3"></div>
+                <div id="universeTimelineBox" class="hidden glass-card rounded-2xl p-4 border border-cyan-400/25 space-y-3"></div>
+                <div id="spoilerShieldBox" class="glass-card rounded-2xl p-4 border border-amber-400/25 space-y-3"></div>
+
+                <div class="space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-sm font-extrabold text-white" data-i18n="reviewsHeading">Community Reviews</h3>
+                        <span id="lockedReviewsCounter" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full glass-pill text-amber-300"></span>
+                    </div>
+                    <div id="reviewsList" class="space-y-2.5"></div>
+                </div>
+
+                <form id="newReviewForm" onsubmit="submitReview(event)" class="glass-card rounded-2xl p-4 border border-white/10 space-y-3">
+                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-cyan-300" data-i18n="addReviewTitle">Write a Review</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <input id="revAuthor" type="text" maxlength="28" placeholder="Your nickname (optional)" class="bg-slate-950/70 border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-400">
+                        <div class="bg-slate-950/70 border border-white/10 rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+                            <span class="text-xs text-slate-400" data-i18n="yourScoreLabel">Score:</span>
+                            <input id="revScore" type="range" min="1" max="10" step="0.5" value="9" oninput="document.getElementById('revScoreVal').textContent=Number(this.value).toFixed(1)" class="w-24">
+                            <span id="revScoreVal" class="text-xs font-extrabold text-cyan-300">9.0</span>
+                        </div>
+                    </div>
+                    <div class="bg-slate-950/70 border border-white/10 rounded-xl px-3 py-2 space-y-1">
+                        <div class="flex items-center justify-between text-[11px]">
+                            <span class="text-amber-300 font-bold" data-i18n="spoilerPointLabel">Spoiler Point (0% = Spoiler-Free)</span>
+                            <span id="revSpoilerVal" class="font-extrabold text-amber-300">0% (Safe)</span>
+                        </div>
+                        <input id="revSpoilerRange" type="range" min="0" max="100" step="5" value="0" oninput="updateNewReviewSpoilerLabel(this.value)" class="w-full">
+                    </div>
+                    <textarea id="revComment" required maxlength="280" rows="2" placeholder="Share your thoughts..." class="w-full bg-slate-950/70 border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-400"></textarea>
+                    <button type="submit" class="w-full py-2.5 rounded-xl bg-cyan-400 text-slate-950 font-extrabold text-xs hover:bg-cyan-300 transition" data-i18n="publishBtn">Publish Review</button>
+                </form>
+
+                <!-- SIMILAR & RELATED RECOMMENDATIONS -->
+                <div id="modalSimilarBox" class="space-y-2.5 pt-1"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2x3 CATEGORIES MODAL -->
+    <div id="categoriesModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="max-w-md w-full glass-card rounded-3xl p-5 border border-white/15 space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-base font-extrabold text-white" data-i18n="btnCategories">2x3 Categories</h3>
+                <button type="button" onclick="closeCategoriesModal()" class="w-8 h-8 rounded-full glass-pill text-xs text-white">✕</button>
+            </div>
+            <div id="categoriesGrid2x3" class="grid grid-cols-2 gap-3"></div>
+        </div>
+    </div>
+
+    <!-- ADD NEW TITLE MODAL -->
+    <div id="addTitleModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+        <form onsubmit="submitNewTitle(event)" class="max-w-md w-full glass-card rounded-3xl p-5 border border-white/15 space-y-3">
+            <div class="flex items-center justify-between">
+                <h3 class="text-base font-extrabold text-white" data-i18n="addTitleHeading">Add Title to Archive</h3>
+                <button type="button" onclick="closeAddModal()" class="w-8 h-8 rounded-full glass-pill text-xs text-white">✕</button>
+            </div>
+            <input id="newTitleName" required maxlength="60" placeholder="Title (e.g., Ghost of Tsushima)" class="w-full bg-slate-950/80 border border-white/10 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-cyan-400">
+            <div class="grid grid-cols-2 gap-2.5">
+                <select id="newTitleCat" class="bg-slate-950/80 border border-white/10 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none">
+                    <option value="games">Games</option>
+                    <option value="movies">Movies</option>
+                    <option value="series">Series</option>
+                    <option value="anime">Anime</option>
+                    <option value="books">Books</option>
+                </select>
+                <input id="newTitleYear" type="number" min="1950" max="2030" value="2024" class="bg-slate-950/80 border border-white/10 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none">
+            </div>
+            <input id="newTitleImg" type="url" placeholder="Optional HTTPS Cover URL (auto-fetched if empty)" class="w-full bg-slate-950/80 border border-white/10 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none">
+            <textarea id="newTitleDesc" required maxlength="220" rows="2" placeholder="Short synopsis..." class="w-full bg-slate-950/80 border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none"></textarea>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-400 text-slate-950 font-extrabold text-xs hover:bg-emerald-300 transition" data-i18n="saveTitleBtn">Save Title</button>
+        </form>
+    </div>
+
+    <!-- OPTIONAL SIGN IN & EMAIL ALERTS MODAL -->
+    <div id="authModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="max-w-md w-full glass-card rounded-3xl p-5 border border-white/15 space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-base font-extrabold text-white" data-i18n="authModalTitle">Account & Email Alerts</h3>
+                <button type="button" onclick="closeAuthModal()" class="w-8 h-8 rounded-full glass-pill text-xs text-white">✕</button>
+            </div>
+            <p class="text-xs text-slate-300" data-i18n="authModalDesc">Sign in optionally to sync your taste profile and receive instant email alerts when new titles drop.</p>
+            <form onsubmit="saveUserAuth(event)" class="space-y-3">
+                <input id="userEmailInput" type="email" required placeholder="you@example.com" class="w-full bg-slate-950/80 border border-white/10 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-cyan-400">
+                <label class="flex items-center justify-between glass-pill px-3 py-2.5 rounded-xl cursor-pointer">
+                    <span class="text-xs font-bold text-slate-200" data-i18n="alertsToggleLabel">Instant New-Release Email Alerts</span>
+                    <input id="emailAlertsCheck" type="checkbox" checked class="w-4 h-4 accent-emerald-400">
+                </label>
+                <div class="flex gap-2">
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-cyan-400 text-slate-950 font-extrabold text-xs">Save Preferences</button>
+                    <button type="button" id="signOutBtn" onclick="signOutUser()" class="hidden px-4 py-2.5 rounded-xl glass-pill text-xs font-bold text-rose-400">Sign Out</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- FEATURE 5/6: BLIND FRAME MODE MODAL -->
+    <div id="blindFrameModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md overflow-y-auto p-3 sm:p-6 flex items-center justify-center">
+        <div class="max-w-lg w-full glass-card rounded-3xl overflow-hidden border border-fuchsia-400/35 shadow-2xl shadow-fuchsia-950/40 my-auto">
+            <div class="p-4 sm:p-5 border-b border-white/10 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-fuchsia-400 animate-ping"></span>
+                    <h3 class="text-sm sm:text-base font-extrabold text-white">5/6 • <span data-i18n="blindModalTitle">Blind Frame Discovery</span></h3>
+                </div>
+                <button type="button" onclick="closeBlindFrameModal()" class="w-8 h-8 rounded-full glass-pill text-xs text-white hover:bg-white/15">✕</button>
+            </div>
+
+            <div class="p-4 sm:p-5 space-y-4">
+                <div id="blindCatChips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+
+                <div class="relative h-52 rounded-2xl overflow-hidden border border-white/15 bg-slate-950">
+                    <img id="blindPosterImg" src="" alt="Mystery Frame" class="w-full h-full object-cover blind-poster-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#080A0F] via-[#080A0F]/55 to-black/40"></div>
+
+                    <div id="blindCipherVeil" class="absolute inset-0 flex flex-col items-center justify-center text-center p-4 bg-slate-950/60 backdrop-blur-xl blind-veil-active">
+                        <div class="w-12 h-12 rounded-2xl glass-pill border-fuchsia-400/40 flex items-center justify-center text-fuchsia-300 mb-2">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                        </div>
+                        <div class="font-mono text-xs tracking-[0.25em] text-fuchsia-300 font-extrabold uppercase" data-i18n="blindEncryptedTag">IDENTITY ENCRYPTED</div>
+                        <p class="text-[11px] text-slate-300 mt-1 max-w-xs" data-i18n="blindEncryptedSub">Judge purely by premise, mood & pacing before revealing the title.</p>
+                    </div>
+
+                    <div class="absolute top-3 inset-x-3 flex items-center justify-between gap-2 z-10">
+                        <span id="blindCatBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border"></span>
+                        <span id="blindYearBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-extrabold glass-pill text-slate-300">????</span>
+                    </div>
+
+                    <div class="absolute bottom-3 inset-x-3 flex items-center justify-between gap-2 z-10">
+                        <span id="blindScoreBadge" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-slate-950/90 border border-amber-400/40 text-amber-300">★ 9.0+</span>
+                        <div id="blindTitlePill" class="px-3.5 py-1 rounded-full glass-card border border-fuchsia-400/40 max-w-[68%] text-center">
+                            <span id="blindTitleText" class="block text-xs font-mono font-extrabold text-fuchsia-200 truncate">████████ ████</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl p-3.5 border border-white/10 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-cyan-300" data-i18n="blindPremiseLabel">Spoiler-Free Hook Premise</span>
+                        <span id="blindHookBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold border"></span>
+                    </div>
+                    <p id="blindSynopsisText" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
+                    <div id="blindVibeTags" class="flex flex-wrap gap-1.5 pt-0.5"></div>
+                </div>
+
+                <div id="blindUnrevealedActions" class="grid grid-cols-2 gap-2.5">
+                    <button type="button" onclick="revealBlindFrame()" class="py-3 px-4 rounded-2xl bg-gradient-to-r from-fuchsia-500 to-cyan-400 text-slate-950 font-extrabold text-xs hover:opacity-95 transition shadow-lg shadow-fuchsia-500/20" data-i18n="btnRevealFrame">
+                        ✨ Reveal Frame
+                    </button>
+                    <button type="button" onclick="nextBlindMystery()" class="py-3 px-4 rounded-2xl glass-pill text-white font-extrabold text-xs hover:border-white/30 transition" data-i18n="btnNextMystery">
+                        🎲 Next Mystery
+                    </button>
+                </div>
+
+                <div id="blindRevealedActions" class="hidden grid grid-cols-2 gap-2.5">
+                    <button type="button" onclick="openRevealedDetails()" class="py-3 px-4 rounded-2xl bg-cyan-400 text-slate-950 font-extrabold text-xs hover:bg-cyan-300 transition" data-i18n="btnOpenDetails">
+                        Open Full Details
+                    </button>
+                    <button type="button" onclick="nextBlindMystery()" class="py-3 px-4 rounded-2xl glass-pill text-white font-extrabold text-xs hover:border-white/30 transition" data-i18n="btnNextMystery">
+                        🎲 Next Mystery
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FEATURE 6/6: SHADOW TASTE CARD GENERATOR MODAL -->
+    <div id="tasteCardModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md overflow-y-auto p-3 sm:p-6">
+        <div class="max-w-3xl mx-auto glass-card rounded-3xl overflow-hidden border border-cyan-400/35 shadow-2xl my-2">
+            <div class="p-4 sm:p-5 border-b border-white/10 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
+                    <h3 class="text-sm sm:text-base font-extrabold text-white">6/6 • <span data-i18n="tasteModalTitle">Shadow Taste Card Studio</span></h3>
+                </div>
+                <button type="button" onclick="closeTasteCardModal()" class="w-8 h-8 rounded-full glass-pill text-xs text-white hover:bg-white/15">✕</button>
+            </div>
+
+            <div class="p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
+                <div class="space-y-3.5">
+                    <div class="glass-card rounded-2xl p-3.5 border border-white/10 space-y-2.5">
+                        <label class="block text-[11px] font-extrabold uppercase tracking-wider text-cyan-300" data-i18n="tasteHandleLabel">Curator Handle</label>
+                        <input id="tasteHandleInput" type="text" maxlength="24" oninput="updateTasteCardPreview()" placeholder="@ShadowCurator" class="w-full bg-slate-950/80 border border-white/10 rounded-xl px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-cyan-400">
+                    </div>
+
+                    <div id="tasteWorldSelectors" class="space-y-2.5"></div>
+
+                    <div class="glass-card rounded-2xl p-3.5 border border-emerald-400/25 flex items-center justify-between gap-2">
+                        <div>
+                            <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400" data-i18n="tastePersonaLabel">Auto-Computed Critic Persona</div>
+                            <div id="tastePersonaTitle" class="text-sm font-extrabold text-emerald-300 mt-0.5">Hidden Gem Hunter</div>
+                        </div>
+                        <button type="button" onclick="autoFillTasteFromFavorites()" class="glass-pill px-3 py-1.5 rounded-xl text-[11px] font-bold text-cyan-300 hover:border-cyan-400/50" data-i18n="tasteAutoFillBtn">Auto-Pick Top</button>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5 pt-1">
+                        <button type="button" onclick="downloadTasteCardPng()" class="py-3 px-4 rounded-2xl bg-gradient-to-r from-cyan-400 via-emerald-400 to-fuchsia-500 text-slate-950 font-extrabold text-xs hover:opacity-95 transition shadow-lg shadow-cyan-500/20" data-i18n="btnDownloadPng">
+                            ⬇️ Export 1080×1350 PNG
+                        </button>
+                        <button type="button" onclick="shareTasteCardSummary()" class="py-3 px-4 rounded-2xl glass-pill text-white font-extrabold text-xs hover:border-white/30 transition" data-i18n="btnShareCard">
+                            📤 Share / Copy Card
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex flex-col items-center space-y-2">
+                    <div class="w-full max-w-[330px] rounded-3xl overflow-hidden border border-white/15 shadow-2xl bg-[#080A0F]">
+                        <canvas id="tasteCardCanvas" width="1080" height="1350" class="w-full h-auto block"></canvas>
+                    </div>
+                    <span class="text-[11px] font-bold text-slate-400">1080 × 1350 px • Story & Discord Ready</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- SIDE-BY-SIDE COMPARISON ARENA MODAL -->
+    <div id="compareModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md overflow-y-auto p-3 sm:p-6">
+        <div class="max-w-4xl mx-auto glass-card rounded-3xl overflow-hidden border border-fuchsia-400/35 shadow-2xl my-2">
+            <div class="p-4 sm:p-5 border-b border-white/10 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-fuchsia-400"></span>
+                    <h3 class="text-sm sm:text-base font-extrabold text-white" data-i18n="compareModalTitle">Head-to-Head Comparison Arena (Up to 3 Titles)</h3>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="clearCompareList()" class="glass-pill px-3 py-1 rounded-xl text-[11px] font-bold text-rose-300 hover:border-rose-400/40" data-i18n="btnClearCompare">Clear</button>
+                    <button type="button" onclick="closeCompareModal()" class="w-8 h-8 rounded-full glass-pill text-xs text-white hover:bg-white/15">✕</button>
+                </div>
+            </div>
+            <div id="compareBody" class="p-4 sm:p-6"></div>
+        </div>
+    </div>
+
+    <!-- CLOUD-FREE JSON BACKUP & RESTORE MODAL -->
+    <div id="backupModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="max-w-md w-full glass-card rounded-3xl p-5 border border-emerald-400/30 space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-base font-extrabold text-white" data-i18n="backupModalTitle">Backup & Sync Your Archive</h3>
+                <button type="button" onclick="closeBackupModal()" class="w-8 h-8 rounded-full glass-pill text-xs text-white">✕</button>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed" data-i18n="backupModalDesc">Export your custom titles, reviews, watchlist statuses, progress shields, and taste profile as a portable JSON file—or import a backup on any device.</p>
+            <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" onclick="exportArchiveJson()" class="py-3 px-3 rounded-2xl bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 font-extrabold text-xs hover:opacity-95 transition" data-i18n="btnExportJson">⬇️ Export JSON</button>
+                <label class="py-3 px-3 rounded-2xl glass-pill text-center text-white font-extrabold text-xs cursor-pointer hover:border-cyan-400/50 transition flex items-center justify-center">
+                    <span data-i18n="btnImportJson">⬆️ Import JSON</span>
+                    <input type="file" accept=".json,application/json" onchange="importArchiveJson(event)" class="hidden">
+                </label>
+            </div>
+            <div class="pt-2 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-400">
+                <span data-i18n="pwaInstallHint">Installable PWA Ready</span>
+                <button type="button" onclick="resetDemoDataConfirm()" class="text-rose-400 hover:underline font-bold" data-i18n="btnResetDefault">Reset Default Catalog</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST FEEDBACK -->
+    <div id="toastBox" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 glass-card px-4 py-2 rounded-full border border-cyan-400/40 text-xs font-bold text-cyan-200 shadow-xl"></div>
+
+<script>
+// ============================================================================
+// 1. SECURITY SHIELD (XSS Escaping, Input Validation & Rate Limiting)
+// ============================================================================
+const SecurityShield = {
+    _actions: [],
+    esc(str) {
+        return String(str ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    },
+    cleanText(str, max = 250) {
+        return String(str ?? '').replace(/[\u0000-\u001F\u007F]/g, '').trim().slice(0, max);
+    },
+    safeUrl(url) {
+        if (!url) return '';
+        try {
+            const u = new URL(url);
+            return (u.protocol === 'https:' || u.protocol === 'http:') ? u.href : '';
+        } catch { return ''; }
+    },
+    allowAction(limit = 12, windowMs = 60000) {
+        const now = Date.now();
+        this._actions = this._actions.filter(t => now - t < windowMs);
+        if (this._actions.length >= limit) return false;
+        this._actions.push(now);
+        return true;
+    }
+};
+
+// ============================================================================
+// 2. CATEGORY DEFINITIONS, FALLBACK SVG & BILINGUAL DICTIONARY (EN / AR)
+// ============================================================================
+const CATEGORIES = {
+    all:    { color: '#00F0FF', en: 'All',    ar: 'الكل' },
+    games:  { color: '#10B981', en: 'Games',  ar: 'ألعاب' },
+    movies: { color: '#F43F5E', en: 'Movies', ar: 'أفلام' },
+    series: { color: '#F59E0B', en: 'Series', ar: 'مسلسلات' },
+    anime:  { color: '#D946EF', en: 'Anime',  ar: 'أنمي' },
+    books:  { color: '#00F0FF', en: 'Books',  ar: 'كتب' }
+};
+
+function posterFallbackSvg(color) {
+    return `data:image/svg+xml;utf8,${encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240">
+            <defs>
+                <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#090D16"/>
+                    <stop offset="100%" stop-color="${color}" stop-opacity="0.26"/>
+                </linearGradient>
+            </defs>
+            <rect width="400" height="240" fill="url(#g)"/>
+            <polygon points="200,45 255,145 145,145" fill="none" stroke="${color}" stroke-width="3" stroke-opacity="0.65"/>
+        </svg>`
+    )}`;
+}
+
+const TASTE_WORLDS = ['games', 'movies', 'series', 'anime', 'books'];
+
+const I18N = {
+    en: {
+        heroBadge: 'UNIFIED CRITIC & COMMUNITY ARCHIVE',
+        heroTitle: 'Every World. Every Score. One Frame.',
+        heroSub: 'Compare global critic benchmarks against real player & viewer consensus across Games, Movies, Series, Anime, and Books—with cross-media timelines and smart spoiler shields.',
+        btnCategories: '2x3 Categories',
+        btnBlindFrame: 'Blind Frame',
+        btnTasteCard: 'Taste Card',
+        btnAlerts: 'Email Alerts',
+        tasteBannerTag: 'Shadow Taste Card Studio',
+        tasteBannerSub: 'Generate a shareable 1080×1350 PNG card showcasing your #1 pick from each of the 5 worlds.',
+        sortCritics: 'Top Critics',
+        sortCommunity: 'Community Score',
+        sortUniverse: 'Cross-Media First',
+        sortYear: 'Year (Newest)',
+        emptyTitle: 'No titles match this filter',
+        emptySub: 'Try clearing your search or switching categories.',
+        securityBadge: 'Security Shield Active',
+        navHome: 'Home',
+        navCategories: 'Categories',
+        navFavorites: 'Favorites',
+        navAdd: 'Add',
+        reviewsHeading: 'Community Reviews',
+        addReviewTitle: 'Write a Review',
+        yourScoreLabel: 'Score:',
+        spoilerPointLabel: 'Spoiler Point (0% = Spoiler-Free)',
+        publishBtn: 'Publish Review',
+        addTitleHeading: 'Add Title to Archive',
+        saveTitleBtn: 'Save Title',
+        authModalTitle: 'Account & Email Alerts',
+        authModalDesc: 'Sign in optionally to sync your taste profile and receive instant email alerts when new titles drop.',
+        alertsToggleLabel: 'Instant New-Release Email Alerts',
+        clashTitle: 'Critic vs. Crowd Clash Radar',
+        criticsLbl: 'Critics',
+        crowdLbl: 'Crowd',
+        sideCritics: 'Side with Critics',
+        sideCrowd: 'Side with Crowd',
+        universeTitle: 'Cross-Media Universe Timeline',
+        startHere: 'Start Here',
+        peakEntry: 'Peak Adaptation',
+        shieldTitle: 'Progress-Locked Spoiler Shield',
+        shieldSub: 'Reviews beyond your current progress are automatically blurred.',
+        preset0: '0% Not Started',
+        preset50: '50% Midpoint',
+        preset100: '100% Finished',
+        revealBtn: 'Reveal Anyway',
+        spoilerFree: 'Spoiler-Free',
+        saveFav: 'Save',
+        savedFav: 'Saved',
+        hookTitle: 'The Hook Meter (Pacing Analyzer)',
+        hookIgnitionBadge: 'Instant Ignition',
+        hookRule3Badge: '3-Ep / Chapter Rule',
+        hookSlowBadge: 'Slow-Burn Payoff',
+        hookMarkerLbl: 'Hook Point',
+        fillerRatioLbl: 'Filler / Drag Ratio',
+        voteInstant: 'Hooks Immediately',
+        voteBuildUp: 'Needs Early Patience',
+        voteSlowBurn: 'Slow Burn',
+        blindModalTitle: 'Blind Frame Discovery',
+        blindEncryptedTag: 'IDENTITY ENCRYPTED',
+        blindEncryptedSub: 'Judge purely by premise, mood & pacing before revealing the title.',
+        blindPremiseLabel: 'Spoiler-Free Hook Premise',
+        btnRevealFrame: '✨ Reveal Frame',
+        btnNextMystery: '🎲 Next Mystery',
+        btnOpenDetails: 'Open Full Details',
+        tasteModalTitle: 'Shadow Taste Card Studio',
+        tasteHandleLabel: 'Curator Handle',
+        tastePersonaLabel: 'Auto-Computed Critic Persona',
+        tasteAutoFillBtn: 'Auto-Pick Top',
+        btnDownloadPng: '⬇️ Export 1080×1350 PNG',
+        btnShareCard: '📤 Share / Copy Card',
+        rateLimitMsg: 'Too many requests. Please wait a moment.',
+        btnCompare: 'Compare',
+        btnBackup: 'Sync / Backup',
+        filterAllStatus: 'All Statuses',
+        filterInProgress: 'In Progress',
+        filterCompleted: 'Completed',
+        filterPlanned: 'Watchlist / Plan',
+        filterHiddenGems: 'Hidden Gems',
+        sortDelta: 'Biggest Clash Gap',
+        compareModalTitle: 'Head-to-Head Comparison Arena (Up to 3 Titles)',
+        btnClearCompare: 'Clear All',
+        backupModalTitle: 'Backup & Sync Your Archive',
+        backupModalDesc: 'Export your custom titles, reviews, watchlist statuses, progress shields, and taste profile as a portable JSON file—or import a backup on any device.',
+        btnExportJson: '⬇️ Export JSON',
+        btnImportJson: '⬆️ Import JSON',
+        pwaInstallHint: 'Offline-Ready PWA',
+        btnResetDefault: 'Reset Default Catalog',
+        similarHeading: 'More From This World & Genre'
+    },
+    ar: {
+        heroBadge: 'أرشيف النقاد والجمهور الموحد',
+        heroTitle: 'كل العوالم. كل التقييمات. في إطار واحد.',
+        heroSub: 'قارن تقييمات النقاد العالميين مع آراء الجمهور في الألعاب والأفلام والمسلسلات والأنمي والكتب مع شجرة العوالم المترابطة ودرع الحرق الذكي.',
+        btnCategories: 'قوائم 2×3',
+        btnBlindFrame: 'اكتشاف أعمى',
+        btnTasteCard: 'بصمة ذوقك',
+        btnAlerts: 'إشعارات البريد',
+        tasteBannerTag: 'استوديو بطاقة بصمة الذوق',
+        tasteBannerSub: 'صمّم وصدّر صورة 1080×1350 PNG تعرض اختيارك الأول من كل عالم من العوالم الخمسة.',
+        sortCritics: 'تقييم النقاد',
+        sortCommunity: 'تقييم الجمهور',
+        sortUniverse: 'العوالم المترابطة',
+        sortYear: 'سنة الإصدار',
+        emptyTitle: 'لا توجد أعمال مطابقة',
+        emptySub: 'جرّب مسح البحث أو اختيار قائمة أخرى.',
+        securityBadge: 'درع الحماية نشط',
+        navHome: 'الرئيسية',
+        navCategories: 'القوائم',
+        navFavorites: 'المفضلة',
+        navAdd: 'إضافة',
+        reviewsHeading: 'مراجعات المجتمع',
+        addReviewTitle: 'أضف مراجعتك',
+        yourScoreLabel: 'تقييمك:',
+        spoilerPointLabel: 'نقطة الحرق (0% = بدون حرق)',
+        publishBtn: 'نشر المراجعة',
+        addTitleHeading: 'إضافة عمل جديد',
+        saveTitleBtn: 'حفظ العمل',
+        authModalTitle: 'الحساب وإشعارات البريد',
+        authModalDesc: 'سجّل دخولك اختيارياً لحفظ قائمتك وتلقي تنبيهات فورية على بريدك عند إضافة أي عمل جديد.',
+        alertsToggleLabel: 'تنبيهات البريد الفورية للإضافات الجديدة',
+        clashTitle: 'رادار الفجوة: النقاد ضد الجمهور',
+        criticsLbl: 'النقاد',
+        crowdLbl: 'الجمهور',
+        sideCritics: 'مع النقاد',
+        sideCrowd: 'مع الجمهور',
+        universeTitle: 'شجرة العوالم المترابطة',
+        startHere: 'ابدأ من هنا',
+        peakEntry: 'النسخة الأعلى تقييماً',
+        shieldTitle: 'درع الحرق الذكي حسب تقدمك',
+        shieldSub: 'يتم تشويش أي مراجعة تتجاوز نسبة تقدمك تلقائياً لحمايتك من الحرق.',
+        preset0: '0% لم أبدأ',
+        preset50: '50% المنتصف',
+        preset100: '100% أنهيته',
+        revealBtn: 'اكشف الحرق',
+        spoilerFree: 'بدون حرق',
+        saveFav: 'حفظ',
+        savedFav: 'محفوظ',
+        hookTitle: 'مقياس الإيقاع ونقطة الحماس',
+        hookIgnitionBadge: 'إشعال فوري',
+        hookRule3Badge: 'قاعدة أول 3 حلقات/فصول',
+        hookSlowBadge: 'تصاعد هادئ متقن',
+        hookMarkerLbl: 'نقطة الحماس',
+        fillerRatioLbl: 'نسبة التمطيط والفلر',
+        voteInstant: 'يشد من البداية',
+        voteBuildUp: 'يحتاج صبر بالبداية',
+        voteSlowBurn: 'إيقاع بطيء متصاعد',
+        blindModalTitle: 'وضع الاكتشاف الأعمى',
+        blindEncryptedTag: 'الهوية مشفّرة بالكامل',
+        blindEncryptedSub: 'احكم على العمل من القصة والجو العام والإيقاع فقط قبل كشف اسمه.',
+        blindPremiseLabel: 'جوهر القصة بدون حرق',
+        btnRevealFrame: '✨ اكشف العمل',
+        btnNextMystery: '🎲 عمل غامض آخر',
+        btnOpenDetails: 'فتح التفاصيل الكاملة',
+        tasteModalTitle: 'استوديو بطاقة بصمة الذوق',
+        tasteHandleLabel: 'اسمك أو لقبك',
+        tastePersonaLabel: 'لقبك النقدي المحسوب تلقائياً',
+        tasteAutoFillBtn: 'اختيار تلقائي',
+        btnDownloadPng: '⬇️ تحميل 1080×1350 PNG',
+        btnShareCard: '📤 مشاركة / نسخ البطاقة',
+        rateLimitMsg: 'تم تجاوز الحد المسموح. انتظر قليلاً.',
+        btnCompare: 'مقارنة',
+        btnBackup: 'نسخ احتياطي',
+        filterAllStatus: 'كل الحالات',
+        filterInProgress: 'قيد المتابعة',
+        filterCompleted: 'مكتمل',
+        filterPlanned: 'قائمة المشاهدة',
+        filterHiddenGems: 'جواهر مظلومة',
+        sortDelta: 'أكبر فجوة نقدية',
+        compareModalTitle: 'ساحة المقارنة المباشرة (حتى 3 أعمال)',
+        btnClearCompare: 'مسح الكل',
+        backupModalTitle: 'مزامنة ونسخ الأرشيف احتياطياً',
+        backupModalDesc: 'صدّر أعمالك المضافة، مراجعاتك، حالات المتابعة، دروع الحرق، وبصمة ذوقك في ملف JSON محمول أو استعدها على أي جهاز.',
+        btnExportJson: '⬇️ تصدير JSON',
+        btnImportJson: '⬆️ استيراد JSON',
+        pwaInstallHint: 'تطبيق ويب جاهز للعمل',
+        btnResetDefault: 'استعادة الأرشيف الافتراضي',
+        similarHeading: 'أعمال مشابهة قد تعجبك'
+    }
+};
+
+// ============================================================================
+// 3. FULL 64-TITLE CATALOG
+// ============================================================================
+const SERIES_SEED = [
+    ['tt_bb', 'Breaking Bad', 'بريكنغ باد', 2008, 9.8, 9.5, '96%', 9.6, '87', 8.7, 8, 4, 'Albuquerque Crime Saga', 2, true, ['tt_bb', 'tt_bcs'], 'A chemistry teacher turns to manufacturing methamphetamine to secure his family’s future.', 'يتحول مدرس كيمياء إلى تصنيع الميثامفيتامين لتأمين مستقبل عائلته.'],
+    ['tt_bcs', 'Better Call Saul', 'من الأفضل الاتصال بسول', 2015, 9.6, 9.0, '98%', 9.8, '86', 8.6, 45, 8, 'Albuquerque Crime Saga', 1, false, ['tt_bb', 'tt_bcs'], 'Jimmy McGill’s gradual transformation into criminal lawyer Saul Goodman.', 'التحول التدريجي للمحامي جيمي ماكغيل إلى سول غودمان.'],
+    ['tt_soprano', 'The Sopranos', 'آل سوبرانو', 1999, 9.7, 9.2, '92%', 9.2, '94', 9.4, 15, 7, null, 1, false, [], 'New Jersey mob boss Tony Soprano balances family life and psychiatric therapy.', 'زعيم المافيا توني سوبرانو يوازن بين العائلة والضغوط النفسية.'],
+    ['tt_wire', 'The Wire', 'ذا واير', 2002, 9.6, 9.3, '94%', 9.4, '91', 9.1, 35, 9, null, 1, false, [], 'Baltimore’s institutions—law enforcement, docks, city hall, and schools—examined in depth.', 'نظرة عميقة على مؤسسات بالتيمور والعدالة والمجتمع في صراع مستمر.'],
+    ['tt_got', 'Game of Thrones', 'صراع العروش', 2011, 9.1, 9.2, '89%', 8.9, '86', 8.6, 12, 12, null, 1, false, [], 'Noble houses wage a brutal war for control of the Iron Throne of Westeros.', 'تتصارع العائلات النبيلة في صراع دموي للسيطرة على العرش الحديدي.'],
+    ['tt_hotd', 'House of the Dragon', 'آل التنين', 2022, 8.7, 8.4, '84%', 8.4, '69', 6.9, 18, 10, null, 1, false, [], 'Civil war erupts within House Targaryen over succession to the throne.', 'حرب أهلية تشتعل داخل بيت تارغاريان حول خلافة العرش.'],
+    ['tt_chernobyl', 'Chernobyl', 'تشرنوبيل', 2019, 9.7, 9.3, '95%', 9.5, '82', 8.2, 5, 2, null, 1, false, [], 'The brave men and women who sacrificed to contain the 1986 nuclear disaster.', 'قصة التضحيات لكشف واحتواء كارثة مفاعل تشرنوبيل النووية عام 1986.'],
+    ['tt_bob', 'Band of Brothers', 'فرقة الإخوة', 2001, 9.7, 9.4, '97%', 9.7, '87', 8.7, 8, 3, null, 1, false, [], 'Easy Company of the 506th Parachute Infantry Regiment fights across WWII Europe.', 'رحلة سرية إيزي القتالية عبر أوروبا خلال الحرب العالمية الثانية.'],
+    ['tt_td1', 'True Detective', 'المحقق الحقيقي', 2014, 9.3, 8.9, '84%', 8.4, '76', 7.6, 14, 6, null, 1, false, [], 'Two detectives’ lives collide across years as they hunt a ritualistic killer.', 'حياة محققين تتشابك عبر السنوات أثناء مطاردة قاتل غامض.'],
+    ['tt_fargo', 'Fargo', 'فارغو', 2014, 9.1, 8.9, '93%', 9.3, '85', 8.5, 16, 8, null, 1, false, [], 'Anthology crime tales filled with dark humor, bad decisions, and escalating chaos.', 'حكايات جريمة متجددة تمزج بين الكوميديا السوداء والتصعيد غير المتوقع.'],
+    ['tt_severance', 'Severance', 'سيفيرانس', 2022, 9.5, 8.7, '97%', 9.7, '83', 8.3, 12, 4, null, 1, false, [], 'Office workers undergo a surgical procedure separating work memories from personal life.', 'موظفون يخضعون لإجراء يفصل ذاكرة العمل كلياً عن حياتهم الشخصية.'],
+    ['tt_dark', 'Dark', 'دارك', 2017, 9.5, 8.7, '95%', 9.5, '81', 8.1, 15, 3, null, 1, false, [], 'Missing children in a German town expose a multi-generational time-travel conspiracy.', 'اختفاء أطفال في بلدة ألمانية يكشف أسراراً معقدة عبر الزمن.'],
+    ['tt_mrrobot', 'Mr. Robot', 'مستر روبوت', 2015, 9.3, 8.5, '89%', 8.9, '79', 7.9, 14, 7, null, 1, false, [], 'A cybersecurity engineer and vigilante hacker is drawn into an underground revolution.', 'مهندس أمن سيبراني ومخترق ينخرط في صراع سري ضد كبرى الشركات.'],
+    ['tt_st', 'Stranger Things', 'أشياء غريبة', 2016, 8.9, 8.7, '91%', 9.1, '76', 7.6, 8, 11, null, 1, false, [], 'Kids in small-town Indiana uncover supernatural mysteries and secret government experiments.', 'مجموعة أصدقاء يواجهون قوى خارقة وأسراراً غامضة في بلدة هادئة.'],
+    ['tt_tlou_tv', 'The Last of Us (Series)', 'ذا لاست أوف أس (المسلسل)', 2023, 9.2, 8.7, '96%', 9.6, '84', 8.4, 5, 6, 'The Last of Us', 2, false, ['tt_tlou_game', 'tt_tlou_tv'], 'Hardened survivor Joel escorts Ellie across a ravaged post-pandemic America.', 'يرافق الناجي جويل الفتاة إيلي عبر أمريكا المدمرة بعد الجائحة.'],
+    ['tt_silo', 'Silo', 'سيلو', 2023, 8.6, 8.1, '88%', 8.8, '74', 7.4, 24, 12, null, 1, false, [], 'Ten thousand people live in a giant underground silo governed by strict rules.', 'يعيش عشرة آلاف شخص في صومعة عملاقة تحت الأرض تحكمها قواعد صارمة.'],
+    ['tt_3bp', '3 Body Problem', 'مشكلة الأجسام الثلاثة', 2024, 8.5, 7.5, '79%', 7.9, '70', 7.0, 22, 10, null, 1, false, [], 'Fateful decisions across decades echo into the present as humanity faces a cosmic threat.', 'قرارات مصيرية عبر العقود تمتد إلى الحاضر أمام تهديد كوني مجهول.'],
+    ['tt_westworld', 'Westworld', 'وست وورلد', 2016, 8.7, 8.5, '80%', 8.0, '74', 7.4, 18, 14, null, 1, false, [], 'Android hosts in a futuristic theme park begin gaining consciousness.', 'روبوتات متطورة في متنزه مستقبلي تبدأ باستعادة وعيها الحقيقي.'],
+    ['tt_bm', 'Black Mirror', 'المرآة السوداء', 2011, 8.9, 8.7, '83%', 8.3, '75', 7.5, 10, 9, null, 1, false, [], 'Standalone sci-fi thrillers exploring the dark side of modern technology.', 'حلقات مستقلة تكشف الجوانب المظلمة للتكنولوجيا وتأثيرها على البشر.'],
+    ['tt_from', 'From', 'فروم', 2022, 9.0, 7.8, '96%', 9.6, '72', 7.2, 12, 8, null, 1, false, [], 'Anyone who enters a nightmarish town cannot leave while surviving nocturnal horrors.', 'كل من يدخل بلدة غامضة يعلق فيها ويواجه كوابيس ليلية لا ترحم.'],
+    ['tt_pb', 'Peaky Blinders', 'بيكي بلايندرز', 2013, 9.3, 8.8, '93%', 9.3, '77', 7.7, 14, 7, null, 1, false, [], 'Tommy Shelby leads a ruthless gang in post-WWI Birmingham.', 'تومي شيلبي يقود عصابة طموحة في برمنغهام بعد الحرب العالمية الأولى.'],
+    ['tt_vikings', 'Vikings', 'فايكنغز', 2013, 8.9, 8.5, '93%', 9.3, '75', 7.5, 15, 13, null, 1, false, [], 'Ragnar Lothbrok rises from farmer to legendary Norse explorer and king.', 'صعود راغنار لوثبروك من مزارع إلى مستكشف وملك أسطوري للشمال.'],
+    ['tt_prison', 'Prison Break', 'بريزون بريك', 2005, 8.8, 8.3, '59%', 5.9, '65', 6.5, 6, 16, null, 1, false, [], 'An engineer devises an intricate plan to break his innocent brother out of prison.', 'مهندس يخطط بدقة لتهريب شقيقه البريء من سجن شديد الحراسة.'],
+    ['tt_sherlock', 'Sherlock', 'شيرلوك', 2010, 9.1, 9.1, '78%', 7.8, '85', 8.5, 8, 6, null, 1, false, [], 'Modern-day London detective Sherlock Holmes solves baffling cases with John Watson.', 'شيرلوك هولمز وجون واتسون يحلان أخطر القضايا الغامضة في لندن الحديثة.'],
+    ['tt_mindhunter', 'Mindhunter', 'مايند هنتر', 2017, 9.2, 8.6, '97%', 9.7, '79', 7.9, 25, 7, null, 1, false, [], 'FBI agents pioneer criminal profiling by interviewing imprisoned serial killers.', 'عملاء في مكتب التحقيقات يطورون علم النفس الجنائي عبر مقابلة أخطر المجرمين.'],
+    ['tt_dexter', 'Dexter', 'ديكستر', 2006, 8.9, 8.7, '72%', 7.2, '77', 7.7, 10, 14, null, 1, false, [], 'A Miami blood-spatter analyst leads a secret double life as a vigilante.', 'محلل أدلة جنائية في ميامي يعيش حياة مزدوجة سرية ليلاً.'],
+    ['tt_hannibal', 'Hannibal', 'هانيبال', 2013, 9.1, 8.5, '92%', 9.2, '77', 7.7, 16, 6, null, 1, false, [], 'An FBI profiler forms a dangerous bond with a brilliant psychiatrist.', 'محقق جنائي يبني علاقة خطيرة مع طبيب نفسي لامع وذكي.'],
+    ['tt_narcos', 'Narcos', 'ناركوس', 2015, 9.0, 8.8, '89%', 8.9, '77', 7.7, 10, 8, null, 1, false, [], 'The rise and fall of Pablo Escobar and Colombia’s powerful drug cartels.', 'صعود وسقوط بابلو إسكوبار وكارتلات المخدرات في كولومبيا.'],
+    ['tt_ozark', 'Ozark', 'أوزارك', 2017, 8.9, 8.5, '82%', 8.2, '77', 7.7, 18, 9, null, 1, false, [], 'A financial advisor relocates his family to the Ozarks to launder money for a cartel.', 'مستشار مالي ينقل عائلته إلى الأوزارك لتبييض الأموال لصالح كارتل خطير.'],
+    ['tt_boys', 'The Boys', 'ذا بويز', 2019, 8.8, 8.7, '93%', 9.3, '77', 7.7, 8, 9, null, 1, false, [], 'A gritty squad takes on corrupt, celebrity-obsessed superheroes.', 'فرقة جريئة تواجه أبطالاً خارقين فاسدين تتحكم بهم الشهرة والسلطة.'],
+    ['tt_daredevil', 'Daredevil', 'ديرديفيل', 2015, 9.2, 8.6, '92%', 9.2, '75', 7.5, 12, 8, null, 1, false, [], 'Blinded lawyer Matt Murdock fights crime in Hell’s Kitchen by night.', 'المحامي الكفيف مات موردوك يحارب الجريمة في حي هيلز كيتشن.'],
+    ['tt_penguin', 'The Penguin', 'البطريق', 2024, 9.2, 8.8, '95%', 9.5, '72', 7.2, 10, 5, null, 1, false, [], 'Oz Cobb fights for control of Gotham’s criminal underworld after the flood.', 'أوز كوب يتصارع للسيطرة على عالم الجريمة في غوثام.'],
+    ['tt_loki', 'Loki', 'لوكي', 2021, 8.6, 8.2, '88%', 8.8, '74', 7.4, 16, 10, null, 1, false, [], 'Loki navigates timelines and the Time Variance Authority across the multiverse.', 'لوكي يتنقل بين الجداول الزمنية ومؤسسة التباين الزمني.'],
+    ['tt_andor', 'Andor', 'أندور', 2022, 9.1, 8.4, '96%', 9.6, '74', 7.4, 30, 8, null, 1, false, [], 'Cassian Andor’s grounded journey into the rebellion against galactic tyranny.', 'رحلة كاسيان أندور الواقعية نحو الانضمام للثورة ضد الاستبداد.'],
+    ['tt_mando', 'The Mandalorian', 'ذا ماندالوريان', 2019, 8.8, 8.7, '90%', 9.0, '70', 7.0, 7, 12, null, 1, false, [], 'A lone bounty hunter protects a mysterious child across the outer rim.', 'صائد جوائز وحيد يحمي طفلاً غامضاً في أطراف المجرة.'],
+    ['tt_witcher_tv', 'The Witcher (Series)', 'ذا ويتشر (المسلسل)', 2019, 7.4, 8.0, '80%', 8.0, '64', 6.4, 26, 22, 'The Witcher Continent', 3, false, ['tt_witcher_book', 'tt_witcher_game', 'tt_witcher_tv'], 'Monster hunter Geralt of Rivia navigates destiny, magic, and war.', 'صائد الوحوش جيرالت من ريفيا يواجه المصير والسحر والحروب.'],
+    ['tt_arcane', 'Arcane', 'أركين', 2021, 9.7, 9.0, '100%', 10.0, '86', 8.6, 15, 2, 'Runeterra Universe', 2, true, ['tt_lol', 'tt_arcane'], 'Sisters Vi and Jinx stand on opposite sides of a war between Piltover and Zaun.', 'الشقيقتان فاي وجينكس تقفان في طرفي حرب بين بيلتوفر وزون.'],
+    ['tt_squid', 'Squid Game', 'لعبة الحبار', 2021, 8.6, 8.0, '95%', 9.5, '69', 6.9, 9, 7, null, 1, false, [], 'Cash-strapped players compete in deadly children’s games for a massive prize.', 'متسابقون مثقلون بالديون يخوضون ألعاباً مميتة من أجل جائزة ضخمة.'],
+    ['tt_lcdp', 'Money Heist', 'لا كاسا دي بابيل', 2017, 8.5, 8.2, '85%', 8.5, '68', 6.8, 8, 15, null, 1, false, [], 'A criminal mastermind orchestrates the biggest heist in Spanish history.', 'عقل مدبر يخطط لأكبر عملية سرقة في التاريخ بأسلوب محكم.'],
+    ['tt_aib', 'Alice in Borderland', 'أليس في بوردرلاند', 2020, 8.8, 7.7, '88%', 8.8, '70', 7.0, 7, 6, null, 1, false, [], 'Players trapped in a deserted Tokyo must survive high-stakes mind and action games.', 'عالقون في طوكيو مهجورة يضطرون لخوض ألعاب بقاء ذهنية ودموية.'],
+    ['tt_kingdom', 'Kingdom', 'كينغدوم', 2019, 8.9, 8.3, '98%', 9.8, '78', 7.8, 10, 4, null, 1, false, [], 'A crown prince investigates a mysterious plague spreading in Joseon Korea.', 'ولي عهد يحقق في وباء غامض ينتشر في مملكة جوسون التاريخية.'],
+    ['tt_shogun', 'Shōgun', 'شوغون', 2024, 9.4, 8.6, '99%', 9.9, '85', 8.5, 12, 4, null, 1, false, [], 'Political intrigue and samurai honor collide in feudal Japan.', 'مكائد سياسية وشرف الساموراي في اليابان الإقطاعية.'],
+    ['tt_qgb', 'The Queen’s Gambit', 'مناورة الملكة', 2020, 9.1, 8.5, '96%', 9.6, '79', 7.9, 10, 3, null, 1, false, [], 'An orphan chess prodigy rises through competitive tournaments while battling addiction.', 'عبقرية شطرنج يتيمة تشق طريقها نحو القمة وسط تحديات نفسية.'],
+    ['tt_succession', 'Succession', 'الخلافة', 2018, 9.3, 8.9, '88%', 8.8, '84', 8.4, 24, 8, null, 1, false, [], 'Siblings fight for control of a global media empire as their aging patriarch wavers.', 'أشقاء يتصارعون على إمبراطورية إعلامية عالمية مع تراجع نفوذ الأب.'],
+    ['tt_bear', 'The Bear', 'ذا بير', 2022, 9.0, 8.6, '95%', 9.5, '88', 8.8, 12, 6, null, 1, false, [], 'A young fine-dining chef returns to Chicago to run his family’s sandwich shop.', 'طاهٍ موهوب يعود إلى شيكاغو لإدارة مطعم عائلته وسط ضغوط عالية.'],
+    ['tt_fallout', 'Fallout', 'فالآوت', 2024, 8.8, 8.4, '94%', 9.4, '73', 7.3, 9, 7, null, 1, false, [], 'A vault dweller emerges into a retro-futuristic wasteland two centuries after nuclear war.', 'سكان ملجأ يخرجون إلى أرض قاحلة بعد قرنين من حرب نووية.'],
+    ['tt_lost', 'Lost', 'لوست', 2004, 8.6, 8.3, '86%', 8.6, '78', 7.8, 6, 18, null, 1, false, [], 'Survivors of a plane crash confront mysteries and secrets on a remote island.', 'ناجون من تحطم طائرة يواجهون ألغازاً غامضة على جزيرة منعزلة.'],
+    ['tt_friends', 'Friends', 'فريندز', 1994, 9.1, 8.9, '78%', 7.8, '65', 6.5, 5, 12, null, 1, false, [], 'Six close friends navigate adulthood, romance, and careers in Manhattan.', 'ستة أصدقاء يواجهون تحديات الحياة والعمل والصداقة في نيويورك.'],
+    ['tt_office', 'The Office (US)', 'ذا أوفيس', 2005, 9.2, 9.0, '81%', 8.1, '66', 6.6, 15, 11, null, 1, false, [], 'Mockumentary look at the daily routines and humor of Dunder Mifflin’s branch.', 'نظرة كوميدية وثائقية على يوميات موظفي مكتب في أجواء ساخرة.']
+];
+
+const EXTRA_SEED = [
+    ['tt_witcher_game', 'games', 'The Witcher 3: Wild Hunt', 'ذا ويتشر 3: الصيد البري', 2015, 'https://upload.wikimedia.org/wikipedia/en/0/0c/Witcher_3_cover_art.jpg', 9.8, [{ s: 'IGN', v: '9.3/10', n: 9.3 }, { s: 'OpenCritic', v: '92%', n: 9.2 }, { s: 'Metacritic', v: '93', n: 9.3 }], 24, 10, 'The Witcher Continent', 2, false, ['tt_witcher_book', 'tt_witcher_game', 'tt_witcher_tv'], 'Geralt of Rivia hunts across a war-torn open world in search of Ciri.', 'يجوب صائد الوحوش جيرالت قارة تمزقها الحروب بحثاً عن سيري.'],
+    ['tt_tlou_game', 'games', 'The Last of Us Part I', 'ذا لاست أوف أس الجزء الأول', 2013, 'https://upload.wikimedia.org/wikipedia/en/4/46/Video_Game_Cover_-_The_Last_of_Us.jpg', 9.7, [{ s: 'IGN', v: '10/10', n: 10.0 }, { s: 'OpenCritic', v: '94%', n: 9.4 }, { s: 'Metacritic', v: '95', n: 9.5 }], 5, 4, 'The Last of Us', 1, true, ['tt_tlou_game', 'tt_tlou_tv'], 'Emotional storytelling and brutal survival gameplay across post-apocalyptic America.', 'سرد عاطفي وبقاء قاسٍ في عالم ما بعد الكارثة.'],
+    ['tt_lol', 'games', 'League of Legends', 'ليج أوف ليجندز', 2009, 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/League_of_Legends_2019_vector.svg/512px-League_of_Legends_2019_vector.svg.png', 7.9, [{ s: 'IGN', v: '9.2/10', n: 9.2 }, { s: 'Esports', v: '95%', n: 9.5 }, { s: 'Metacritic', v: '78', n: 7.8 }], 28, 18, 'Runeterra Universe', 1, false, ['tt_lol', 'tt_arcane'], 'Competitive 5v5 strategy game set in the world of Runeterra.', 'لعبة تنافسية جماعية تدور أحداثها في عالم رونتيرا.'],
+    ['tt_elden', 'games', 'Elden Ring', 'إلدن رينغ', 2022, 'https://upload.wikimedia.org/wikipedia/en/b/b9/Elden_Ring_Box_art.jpg', 9.6, [{ s: 'IGN', v: '10/10', n: 10.0 }, { s: 'OpenCritic', v: '96%', n: 9.6 }, { s: 'Metacritic', v: '96', n: 9.6 }], 12, 5, null, 1, false, [], 'Vast dark-fantasy open world crafted by FromSoftware and George R. R. Martin.', 'عالم مفتوح فانتازي مظلم بتحديات ملحمية واستكشاف حر.'],
+    ['tt_rdr2', 'games', 'Red Dead Redemption 2', 'ريد ديد ريدمبشن 2', 2018, 'https://upload.wikimedia.org/wikipedia/en/4/44/Red_Dead_Redemption_II.jpg', 9.8, [{ s: 'IGN', v: '10/10', n: 10.0 }, { s: 'OpenCritic', v: '97%', n: 9.7 }, { s: 'Metacritic', v: '97', n: 9.7 }], 20, 9, null, 1, false, [], 'Arthur Morgan and the Van der Linde gang at the twilight of the American frontier.', 'آرثر مورغان وعصابة فان دير ليند في نهاية عصر الغرب الأمريكي.'],
+    ['tt_dune_mov', 'movies', 'Dune: Part Two', 'كثيب: الجزء الثاني', 2024, 'https://upload.wikimedia.org/wikipedia/en/5/52/Dune_Part_Two_poster.jpeg', 9.4, [{ s: 'IMDb', v: '8.5/10', n: 8.5 }, { s: 'Rotten', v: '92%', n: 9.2 }, { s: 'Metacritic', v: '79', n: 7.9 }], 10, 5, 'Dune Chronicles', 2, false, ['tt_dune_book', 'tt_dune_mov'], 'Paul Atreides unites with the Fremen on Arrakis in an epic sci-fi showdown.', 'يتحد بول أتريديس مع الفريمن على كوكب أراكيس الصحراوي.'],
+    ['tt_interstellar', 'movies', 'Interstellar', 'بين النجوم', 2014, 'https://upload.wikimedia.org/wikipedia/en/b/bc/Interstellar_film_poster.jpg', 9.5, [{ s: 'IMDb', v: '8.7/10', n: 8.7 }, { s: 'Rotten', v: '73%', n: 7.3 }, { s: 'Metacritic', v: '74', n: 7.4 }], 14, 6, null, 1, false, [], 'Explorers travel through a wormhole in space to ensure humanity’s survival.', 'مستكشفون يعبرون ثقباً دودياً في الفضاء بحثاً عن مستقبل للبشرية.'],
+    ['tt_darkknight', 'movies', 'The Dark Knight', 'فارس الظلام', 2008, 'https://upload.wikimedia.org/wikipedia/en/1/1c/The_Dark_Knight_%282008_film%29.jpg', 9.7, [{ s: 'IMDb', v: '9.0/10', n: 9.0 }, { s: 'Rotten', v: '94%', n: 9.4 }, { s: 'Metacritic', v: '84', n: 8.4 }], 5, 3, null, 1, false, [], 'Batman faces the chaotic Joker in a tense crime thriller in Gotham City.', 'باتمان يواجه الجوكر في صراع نفسي وأمني مشوق في غوثام.'],
+    ['tt_parasite', 'movies', 'Parasite', 'طفيلي', 2019, 'https://upload.wikimedia.org/wikipedia/en/5/53/Parasite_%282019_film%29.jpg', 9.2, [{ s: 'IMDb', v: '8.5/10', n: 8.5 }, { s: 'Rotten', v: '99%', n: 9.9 }, { s: 'Metacritic', v: '96', n: 9.6 }], 12, 4, null, 1, false, [], 'Greed and class discrimination threaten a newly formed symbiotic relationship.', 'الفوارق الطبقية والطموح يشعلان صراعاً غير متوقع بين عائلتين.'],
+    ['tt_aot', 'anime', 'Attack on Titan', 'هجوم العمالقة', 2013, 'https://cdn.myanimelist.net/images/anime/10/47347l.jpg', 9.7, [{ s: 'MAL', v: '8.55/10', n: 8.6 }, { s: 'AniList', v: '85%', n: 8.5 }, { s: 'IMDb', v: '9.1/10', n: 9.1 }], 5, 3, 'Attack on Titan', 2, false, ['tt_aot_manga', 'tt_aot'], 'Humanity fights for survival behind giant walls against man-eating Titans.', 'تقاتل البشرية للبقاء خلف أسوار عملاقة في مواجهة العمالقة.'],
+    ['tt_fmab', 'anime', 'Fullmetal Alchemist: Brotherhood', 'الخيميائي المعدني: الأخوة', 2009, 'https://cdn.myanimelist.net/images/anime/1208/94745l.jpg', 9.8, [{ s: 'MAL', v: '9.10/10', n: 9.1 }, { s: 'AniList', v: '91%', n: 9.1 }, { s: 'IMDb', v: '9.1/10', n: 9.1 }], 7, 3, null, 1, false, [], 'Two brothers search for the Philosopher’s Stone to restore their bodies after an alchemy failure.', 'شقيقان يبحثان عن حجر الفيلسوف لاستعادة جسديهما بعد تجربة خيميائية.'],
+    ['tt_dune_book', 'books', 'Dune (Novel)', 'رواية كثيب', 1965, 'https://upload.wikimedia.org/wikipedia/en/d/de/Dune-Frank_Herbert_%281965%29_First_edition.jpg', 9.4, [{ s: 'Goodreads', v: '4.27/5', n: 8.5 }, { s: 'StoryGraph', v: '4.35/5', n: 8.7 }, { s: 'Critics', v: '95', n: 9.5 }], 42, 14, 'Dune Chronicles', 1, true, ['tt_dune_book', 'tt_dune_mov'], 'Frank Herbert’s landmark sci-fi novel on the desert planet Arrakis.', 'رواية الخيال العلمي الخالدة لفرانك هربرت على كوكب أراكيس.'],
+    ['tt_witcher_book', 'books', 'The Last Wish (Witcher)', 'الأمنية الأخيرة (ذا ويتشر)', 1993, 'https://upload.wikimedia.org/wikipedia/en/b/b3/The_Last_Wish_UK_cover.jpg', 9.2, [{ s: 'Goodreads', v: '4.17/5', n: 8.3 }, { s: 'StoryGraph', v: '4.25/5', n: 8.5 }, { s: 'Critics', v: '88', n: 8.8 }], 12, 6, 'The Witcher Continent', 1, true, ['tt_witcher_book', 'tt_witcher_game', 'tt_witcher_tv'], 'Short stories introducing Geralt of Rivia and the dark fantasy world of the Continent.', 'مجموعة قصص تقدم جيرالت من ريفيا وعالم القارة المظلم.'],
+    ['tt_aot_manga', 'books', 'Attack on Titan (Manga)', 'مانجا هجوم العمالقة', 2009, 'https://upload.wikimedia.org/wikipedia/en/d/d6/Shingeki_no_Kyojin_manga_volume_1.jpg', 9.4, [{ s: 'MAL', v: '8.54/10', n: 8.5 }, { s: 'Goodreads', v: '4.45/5', n: 8.9 }, { s: 'Critics', v: '91', n: 9.1 }], 6, 2, 'Attack on Titan', 1, true, ['tt_aot_manga', 'tt_aot'], 'Hajime Isayama’s complete dark fantasy manga of war, freedom, and mysteries.', 'مانجا هاجيمي إيساياما الكاملة عن الحرية والحروب والأسرار.'],
+    ['tt_1984', 'books', '1984', '١٩٨٤', 1949, 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/1984_first_edition_cover.jpg/440px-1984_first_edition_cover.jpg', 9.3, [{ s: 'Goodreads', v: '4.19/5', n: 8.4 }, { s: 'StoryGraph', v: '4.22/5', n: 8.4 }, { s: 'Critics', v: '94', n: 9.4 }], 14, 5, null, 1, false, [], 'George Orwell’s dystopian classic on surveillance, truth, and authoritarian power.', 'رواية جورج أورويل الشهيرة حول المراقبة والسلطة والحرية.']
+];
+
+const INITIAL_CATALOG = [
+    ...SERIES_SEED.map(([id, title, arTitle, year, community, imdbN, rtStr, rtN, mcStr, mcN, hookPoint, fillerPct, universe, universeOrder, startHere, links, descEn, descAr]) => ({
+        id, cat: 'series', title, arTitle, year,
+        img: posterFallbackSvg(CATEGORIES.series.color),
+        universe, universeOrder, startHere, links,
+        hookPoint, fillerPct,
+        hookVotes: { instant: hookPoint < 18 ? 76 : 24, buildUp: hookPoint >= 18 && hookPoint < 35 ? 58 : 22, slowBurn: hookPoint >= 35 ? 64 : 10 },
+        critics: [{ s: 'IMDb', v: `${imdbN.toFixed(1)}/10`, n: imdbN }, { s: 'Rotten', v: rtStr, n: rtN }, { s: 'Metacritic', v: mcStr, n: mcN }],
+        community, descEn, descAr,
+        reviews: [
+            { user: 'ShadowCritic', score: community, spoilerAt: 0, text: 'Consistent writing, memorable performances, and strong pacing overall.' },
+            { user: 'MidwayViewer', score: Number(Math.max(7.5, community - 0.3).toFixed(1)), spoilerAt: 55, text: 'Mid-run turning point raises the stakes significantly.' }
+        ]
+    })),
+    ...EXTRA_SEED.map(([id, cat, title, arTitle, year, img, community, critics, hookPoint, fillerPct, universe, universeOrder, startHere, links, descEn, descAr]) => ({
+        id, cat, title, arTitle, year, img,
+        universe, universeOrder, startHere, links,
+        hookPoint, fillerPct,
+        hookVotes: { instant: hookPoint < 18 ? 82 : 25, buildUp: hookPoint >= 18 && hookPoint < 35 ? 55 : 18, slowBurn: hookPoint >= 35 ? 62 : 9 },
+        critics, community, descEn, descAr,
+        reviews: [
+            { user: 'ArchiveMember', score: community, spoilerAt: 0, text: 'Essential entry in its medium with strong craft and replay/re-watch value.' }
+        ]
+    }))
+];
+
+// ============================================================================
+// 4. APPLICATION STATE & PERSISTENCE (Step 2: Pagination State Included)
+// ============================================================================
+let state = {
+    lang: localStorage.getItem('sf_lang') || 'en',
+    theme: localStorage.getItem('sf_theme') || 'dark',
+    category: 'all',
+    statusFilter: 'all',
+    navTab: 'home',
+    sort: 'critics',
+    search: '',
+    pageSize: 24,
+    currentPage: 1,
+    loadedPages: 1,
+    hero2x3Open: false,
+    items: JSON.parse(localStorage.getItem('sf_catalog_v64') || 'null') || INITIAL_CATALOG,
+    favorites: JSON.parse(localStorage.getItem('sf_favs_v64') || '["tt_bb","tt_witcher_game","tt_arcane","tt_darkknight","tt_aot","tt_dune_book"]'),
+    statusMap: JSON.parse(localStorage.getItem('sf_status_v64') || '{"tt_bb":"completed","tt_elden":"playing","tt_dune_mov":"completed","tt_aot":"completed","tt_severance":"playing"}'),
+    notesMap: JSON.parse(localStorage.getItem('sf_notes_v64') || '{}'),
+    compareList: JSON.parse(localStorage.getItem('sf_compare_v64') || '[]'),
+    clashVotes: JSON.parse(localStorage.getItem('sf_clash_v64') || '{}'),
+    hookVotesMap: JSON.parse(localStorage.getItem('sf_hook_v64') || '{}'),
+    progressMap: JSON.parse(localStorage.getItem('sf_prog_v64') || '{}'),
+    tastePicks: JSON.parse(localStorage.getItem('sf_taste_v64') || '{"games":"tt_witcher_game","movies":"tt_darkknight","series":"tt_bb","anime":"tt_aot","books":"tt_dune_book"}'),
+    tasteHandle: localStorage.getItem('sf_taste_handle') || '@ShadowCurator',
+    user: JSON.parse(localStorage.getItem('sf_user_v64') || 'null'),
+    activeItemId: null,
+    focusedCardIndex: -1,
+    blindCategory: 'all',
+    blindCurrentId: null,
+    blindRevealed: false,
+    blindSeenIds: []
+};
+
+function persist() {
+    try {
+        localStorage.setItem('sf_lang', state.lang);
+        localStorage.setItem('sf_theme', state.theme);
+        localStorage.setItem('sf_catalog_v64', JSON.stringify(state.items));
+        localStorage.setItem('sf_favs_v64', JSON.stringify(state.favorites));
+        localStorage.setItem('sf_status_v64', JSON.stringify(state.statusMap));
+        localStorage.setItem('sf_notes_v64', JSON.stringify(state.notesMap));
+        localStorage.setItem('sf_compare_v64', JSON.stringify(state.compareList));
+        localStorage.setItem('sf_clash_v64', JSON.stringify(state.clashVotes));
+        localStorage.setItem('sf_hook_v64', JSON.stringify(state.hookVotesMap));
+        localStorage.setItem('sf_prog_v64', JSON.stringify(state.progressMap));
+        localStorage.setItem('sf_taste_v64', JSON.stringify(state.tastePicks));
+        localStorage.setItem('sf_taste_handle', state.tasteHandle);
+        if (state.user) localStorage.setItem('sf_user_v64', JSON.stringify(state.user));
+        else localStorage.removeItem('sf_user_v64');
+    } catch { /* Ignore quota errors */ }
+}
+
+function showToast(msg) {
+    const el = document.getElementById('toastBox');
+    el.textContent = msg;
+    el.classList.remove('hidden');
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2500);
+}
+
+// ============================================================================
+// 5. VIEWPORT-THROTTLED POSTER ENGINE
+// ============================================================================
+const PosterEngine = {
+    cache: JSON.parse(localStorage.getItem('sf_poster_cache_v64') || '{}'),
+    queue: [],
+    activeWorkers: 0,
+    maxWorkers: 2,
+    observer: null,
+    init() {
+        if (this.observer) this.observer.disconnect();
+        if (!('IntersectionObserver' in window)) return;
+        this.observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                const img = entry.target;
+                this.observer.unobserve(img);
+                const id = img.dataset.itemId;
+                const title = img.dataset.title;
+                const cat = img.dataset.cat;
+                if (this.cache[id]) {
+                    img.src = this.cache[id];
+                    return;
+                }
+                this.queue.push({ id, title, cat, img });
+                this.drainQueue();
+            });
+        }, { rootMargin: '140px' });
+        document.querySelectorAll('img[data-item-id]').forEach(img => this.observer.observe(img));
+    },
+    drainQueue() {
+        while (this.activeWorkers < this.maxWorkers && this.queue.length > 0) {
+            const job = this.queue.shift();
+            this.activeWorkers++;
+            this.fetchCover(job).finally(() => {
+                setTimeout(() => {
+                    this.activeWorkers--;
+                    this.drainQueue();
+                }, 250);
+            });
+        }
+    },
+    async fetchCover({ id, title, cat, img }) {
+        try {
+            let foundUrl = '';
+            const q = encodeURIComponent(title);
+            if (cat === 'series') {
+                const res = await fetch(`https://api.tvmaze.com/singlesearch/shows?q=${q}`);
+                if (res.ok) {
+                    const data = await res.json();
+                    foundUrl = SecurityShield.safeUrl(data?.image?.medium || data?.image?.original);
+                }
+            } else if (cat === 'anime') {
+                const res = await fetch(`https://api.jikan.moe/v4/anime?q=${q}&limit=1`);
+                if (res.ok) {
+                    const data = await res.json();
+                    foundUrl = SecurityShield.safeUrl(data?.data?.[0]?.images?.jpg?.image_url);
+                }
+            } else {
+                const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${q}`);
+                if (res.ok) {
+                    const data = await res.json();
+                    foundUrl = SecurityShield.safeUrl(data?.thumbnail?.source);
+                }
+                if (!foundUrl && cat === 'books') {
+                    const olRes = await fetch(`https://openlibrary.org/search.json?title=${q}&limit=1`);
+                    if (olRes.ok) {
+                        const olData = await olRes.json();
+                        const coverId = olData?.docs?.[0]?.cover_i;
+                        if (coverId) foundUrl = SecurityShield.safeUrl(`https://covers.openlibrary.org/b/id/${coverId}-L.jpg`);
+                    }
+                }
+            }
+            if (foundUrl) {
+                this.cache[id] = foundUrl;
+                try { localStorage.setItem('sf_poster_cache_v64', JSON.stringify(this.cache)); } catch {}
+                if (img && img.isConnected) img.src = foundUrl;
+            }
+        } catch { /* Geometric dark gradient fallback remains active */ }
+    }
+};
+
+// ============================================================================
+// 6. PAGINATION HELPERS & RENDERING PIPELINE (Steps 2 & 3)
+// ============================================================================
+function resetPagination() {
+    state.currentPage = 1;
+    state.loadedPages = 1;
+}
+
+function loadMoreItems() {
+    const total = getFilteredItems().length;
+    const totalPages = Math.max(1, Math.ceil(total / state.pageSize));
+    if (state.loadedPages < totalPages) {
+        state.loadedPages += 1;
+        renderGrid();
+    }
+}
+
+function goToCatalogPage(page) {
+    const total = getFilteredItems().length;
+    const totalPages = Math.max(1, Math.ceil(total / state.pageSize));
+    const target = Math.min(totalPages, Math.max(1, page));
+    state.currentPage = target;
+    state.loadedPages = target;
+    renderGrid();
+    document.getElementById('activeCategoryHeading')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function renderPaginationControls(totalItems, shownEnd) {
+    const wrap = document.getElementById('paginationControls');
+    const summary = document.getElementById('paginationSummary');
+    const loadBtn = document.getElementById('loadMoreBtn');
+    const pagesWrap = document.getElementById('pageNumbersWrap');
+    if (!wrap) return;
+
+    const totalPages = Math.max(1, Math.ceil(totalItems / state.pageSize));
+    if (totalItems <= state.pageSize) {
+        wrap.classList.add('hidden');
+        wrap.classList.remove('flex');
+        return;
+    }
+
+    wrap.classList.remove('hidden');
+    wrap.classList.add('flex');
+
+    const startShown = (state.currentPage - 1) * state.pageSize + 1;
+    summary.textContent = state.lang === 'ar'
+        ? `عرض ${startShown}–${shownEnd} من أصل ${totalItems} عمل (صفحة ${state.loadedPages} من ${totalPages})`
+        : `Showing ${startShown}–${shownEnd} of ${totalItems} titles (Page ${state.loadedPages} of ${totalPages})`;
+
+    const hasMore = state.loadedPages < totalPages;
+    loadBtn.classList.toggle('hidden', !hasMore);
+    loadBtn.textContent = state.lang === 'ar'
+        ? `+ عرض المزيد (${Math.min(state.pageSize, totalItems - shownEnd)})`
+        : `+ Load More (${Math.min(state.pageSize, totalItems - shownEnd)})`;
+
+    let btns = '';
+    const prevDisabled = state.currentPage <= 1;
+    btns += `<button type="button" ${prevDisabled ? 'disabled' : `onclick="goToCatalogPage(${state.currentPage - 1})"`} class="glass-pill px-3 py-1.5 rounded-xl text-xs font-bold ${prevDisabled ? 'opacity-40 cursor-not-allowed text-slate-500' : 'text-slate-200 hover:border-cyan-400/50'}">${state.lang === 'ar' ? 'السابق' : 'Prev'}</button>`;
+
+    for (let p = 1; p <= totalPages; p++) {
+        if (totalPages > 7 && p !== 1 && p !== totalPages && Math.abs(p - state.loadedPages) > 1) {
+            if (p === 2 || p === totalPages - 1) {
+                btns += `<span class="px-1.5 text-xs text-slate-500">…</span>`;
+            }
+            continue;
+        }
+        const active = p >= state.currentPage && p <= state.loadedPages;
+        btns += `<button type="button" onclick="goToCatalogPage(${p})" class="glass-pill w-8 h-8 rounded-xl text-xs font-extrabold transition ${active ? 'bg-cyan-400 text-slate-950 border-cyan-400' : 'text-slate-300 hover:border-white/30'}">${p}</button>`;
+    }
+
+    const nextDisabled = state.loadedPages >= totalPages;
+    btns += `<button type="button" ${nextDisabled ? 'disabled' : `onclick="goToCatalogPage(${state.loadedPages + 1})"`} class="glass-pill px-3 py-1.5 rounded-xl text-xs font-bold ${nextDisabled ? 'opacity-40 cursor-not-allowed text-slate-500' : 'text-slate-200 hover:border-cyan-400/50'}">${state.lang === 'ar' ? 'التالي' : 'Next'}</button>`;
+
+    pagesWrap.innerHTML = btns;
+}
+
+function getCriticAvg(item) {
+    if (!item.critics || !item.critics.length) return item.community;
+    const sum = item.critics.reduce((acc, c) => acc + c.n, 0);
+    return Number((sum / item.critics.length).toFixed(1));
+}
+
+function getHookAnalytics(item) {
+    const base = item.hookVotes || { instant: 50, buildUp: 25, slowBurn: 15 };
+    const saved = state.hookVotesMap[item.id] || { choice: null };
+    const counts = {
+        instant: base.instant + (saved.choice === 'instant' ? 1 : 0),
+        buildUp: base.buildUp + (saved.choice === 'buildUp' ? 1 : 0),
+        slowBurn: base.slowBurn + (saved.choice === 'slowBurn' ? 1 : 0)
+    };
+    const total = Math.max(1, counts.instant + counts.buildUp + counts.slowBurn);
+    const pcts = {
+        instant: Math.round((counts.instant / total) * 100),
+        buildUp: Math.round((counts.buildUp / total) * 100),
+        slowBurn: Math.max(0, 100 - Math.round((counts.instant / total) * 100) - Math.round((counts.buildUp / total) * 100))
+    };
+    const dynamicPoint = Math.min(92, Math.max(5, Math.round((pcts.instant * 6 + pcts.buildUp * 26 + pcts.slowBurn * 52) / 100)));
+    return { counts, pcts, dynamicPoint, choice: saved.choice, fillerPct: item.fillerPct ?? 8 };
+}
+
+function buildCategoryCardsHtml(closeOnSelect = false) {
+    return Object.entries(CATEGORIES).map(([key, meta]) => {
+        const count = key === 'all' ? state.items.length : state.items.filter(i => i.cat === key).length;
+        const label = state.lang === 'ar' ? meta.ar : meta.en;
+        const active = state.category === key && state.navTab === 'home';
+        const afterClick = closeOnSelect ? 'closeCategoriesModal();' : '';
+        return `
+        <button type="button" onclick="selectCategory('${key}'); ${afterClick}" class="glass-pill rounded-2xl p-3.5 text-left hover:scale-[1.02] transition flex flex-col justify-between gap-2" style="border-color:${active ? meta.color : meta.color + '44'}; box-shadow:${active ? '0 0 16px ' + meta.color + '33' : 'none'};">
+            <span class="w-2.5 h-2.5 rounded-full" style="background:${meta.color}; box-shadow:0 0 8px ${meta.color};"></span>
+            <div>
+                <div class="text-xs sm:text-sm font-extrabold text-white">${SecurityShield.esc(label)}</div>
+                <div class="text-[11px] font-bold text-slate-400">${count} ${state.lang === 'ar' ? 'عمل' : 'titles'}</div>
+            </div>
+        </button>
+        `;
+    }).join('');
+}
+
+function toggleHero2x3Grid() {
+    state.hero2x3Open = !state.hero2x3Open;
+    const panel = document.getElementById('hero2x3Panel');
+    const grid = document.getElementById('hero2x3Grid');
+    panel.classList.toggle('hidden', !state.hero2x3Open);
+    if (state.hero2x3Open) {
+        grid.innerHTML = buildCategoryCardsHtml(false);
+    }
+}
+
+function renderCategoryPills() {
+    const wrap = document.getElementById('categoryPills');
+    wrap.innerHTML = Object.entries(CATEGORIES).map(([key, meta]) => {
+        const active = state.category === key && state.navTab === 'home';
+        const label = state.lang === 'ar' ? meta.ar : meta.en;
+        const glowStyle = active
+            ? `border-color:${meta.color}; background:rgba(16,20,30,0.92); box-shadow:0 0 18px ${meta.color}44; color:#FFFFFF;`
+            : `color:#CBD5E1;`;
+        return `
+            <button type="button" onclick="selectCategory('${key}')" style="${glowStyle}" class="glass-pill px-3.5 py-2 rounded-2xl text-xs font-extrabold flex items-center gap-2 shrink-0">
+                <span class="w-2 h-2 rounded-full" style="background:${meta.color}; box-shadow:0 0 8px ${meta.color};"></span>
+                <span>${SecurityShield.esc(label)}</span>
+            </button>
+        `;
+    }).join('');
+}
+
+function getFilteredItems() {
+    let list = [...state.items];
+    if (state.navTab === 'favorites') {
+        list = list.filter(i => state.favorites.includes(i.id));
+    }
+    if (state.category !== 'all') {
+        list = list.filter(i => i.cat === state.category);
+    }
+    if (state.statusFilter !== 'all') {
+        if (state.statusFilter === 'gems') {
+            list = list.filter(i => (i.community - getCriticAvg(i)) >= 0.7);
+        } else {
+            list = list.filter(i => state.statusMap[i.id] === state.statusFilter);
+        }
+    }
+    if (state.search.trim()) {
+        const q = state.search.toLowerCase();
+        list = list.filter(i =>
+            i.title.toLowerCase().includes(q) ||
+            (i.arTitle && i.arTitle.toLowerCase().includes(q)) ||
+            (i.universe && i.universe.toLowerCase().includes(q)) ||
+            i.cat.toLowerCase().includes(q) ||
+            String(i.year).includes(q)
+        );
+    }
+    if (state.sort === 'critics') list.sort((a, b) => getCriticAvg(b) - getCriticAvg(a));
+    else if (state.sort === 'community') list.sort((a, b) => b.community - a.community);
+    else if (state.sort === 'delta') list.sort((a, b) => Math.abs(b.community - getCriticAvg(b)) - Math.abs(a.community - getCriticAvg(a)));
+    else if (state.sort === 'universe') list.sort((a, b) => (b.links?.length || 0) - (a.links?.length || 0));
+    else if (state.sort === 'year') list.sort((a, b) => b.year - a.year);
+    return list;
+}
+
+function renderGrid() {
+    try {
+        const allItems = getFilteredItems();
+        const grid = document.getElementById('mediaGrid');
+        const empty = document.getElementById('emptyState');
+        const catMeta = CATEGORIES[state.category] || CATEGORIES.all;
+
+        document.getElementById('favTasteBanner').classList.toggle('hidden', state.navTab !== 'favorites');
+        document.getElementById('sectionAccentBar').style.backgroundColor = catMeta.color;
+        document.getElementById('activeCategoryHeading').textContent =
+            state.navTab === 'favorites'
+                ? (state.lang === 'ar' ? 'المفضلة' : 'Favorites')
+                : (state.lang === 'ar' ? catMeta.ar : catMeta.en);
+        document.getElementById('catalogCountBadge').textContent = allItems.length;
+
+        const footerCount = document.getElementById('footerTotalCount');
+        if (footerCount) {
+            footerCount.textContent = `${state.items.length} Titles • All 6 Features Active`;
+        }
+
+        if (!allItems.length) {
+            grid.innerHTML = '';
+            empty.classList.remove('hidden');
+            renderPaginationControls(0, 0);
+            return;
+        }
+        empty.classList.add('hidden');
+
+        const startIdx = (state.currentPage - 1) * state.pageSize;
+        const endIdx = Math.min(allItems.length, state.loadedPages * state.pageSize);
+        const items = allItems.slice(startIdx, endIdx);
+
+        renderHeroStats();
+        syncCompareBadges();
+
+        grid.innerHTML = items.map((item, cardIdx) => {
+            const meta = CATEGORIES[item.cat] || CATEGORIES.all;
+            const catLabel = state.lang === 'ar' ? meta.ar : meta.en;
+            const displayTitle = state.lang === 'ar' && item.arTitle ? item.arTitle : item.title;
+            const isFav = state.favorites.includes(item.id);
+            const isCompared = state.compareList.includes(item.id);
+            const userStatus = state.statusMap[item.id];
+            const statusLabels = {
+                playing: state.lang === 'ar' ? '▶ قيد المتابعة' : '▶ Active',
+                completed: state.lang === 'ar' ? '✓ مكتمل' : '✓ Done',
+                planned: state.lang === 'ar' ? '⏳ مخطط' : '⏳ Planned'
+            };
+            const hasUniverse = item.links && item.links.length > 1;
+            const fallback = posterFallbackSvg(meta.color);
+            const resolvedImg = PosterEngine.cache[item.id] || SecurityShield.safeUrl(item.img) || fallback;
+            const hookInfo = getHookAnalytics(item);
+            const isSlowBurn = hookInfo.dynamicPoint >= 35;
+            const hookCardBadge = isSlowBurn
+                ? (state.lang === 'ar' ? '🐢 تصاعد هادئ' : '🐢 Slow Burn')
+                : (state.lang === 'ar' ? '⚡ حماس فوري' : '⚡ Instant Hook');
+            const hookCardStyle = isSlowBurn
+                ? 'bg-amber-950/85 border-amber-400/40 text-amber-300'
+                : 'bg-fuchsia-950/85 border-fuchsia-400/40 text-fuchsia-300';
+
+            return `
+            <article data-card-idx="${cardIdx}" data-item-id="${item.id}" onclick="openDetailModal('${item.id}')" class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between cursor-pointer hover:border-white/25 transition-all group ${state.focusedCardIndex === cardIdx ? 'card-focused' : ''}">
+                <div class="relative h-48 w-full poster-skeleton overflow-hidden keep-white">
+                    <img data-item-id="${item.id}" data-title="${SecurityShield.esc(item.title)}" data-cat="${item.cat}" src="${resolvedImg}" onerror="this.onerror=null;this.src='${fallback}'" alt="${SecurityShield.esc(displayTitle)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#080A0F] via-[#080A0F]/35 to-black/30"></div>
+
+                    <div class="absolute top-3 inset-x-3 flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="event.stopPropagation(); toggleFavorite('${item.id}')" aria-label="Bookmark" class="w-8 h-8 rounded-full bg-slate-950/80 border border-white/15 flex items-center justify-center ${isFav ? 'text-amber-400 border-amber-400/50' : 'text-slate-200 hover:text-white'}">
+                                <svg class="w-4 h-4" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+                            </button>
+                            <button type="button" onclick="event.stopPropagation(); toggleCompareItem('${item.id}')" aria-label="Compare" title="Compare" class="w-8 h-8 rounded-full bg-slate-950/80 border ${isCompared ? 'border-fuchsia-400 text-fuchsia-300 bg-fuchsia-950/80' : 'border-white/15 text-slate-200 hover:text-fuchsia-300'} flex items-center justify-center text-xs font-extrabold">
+                                ⚖
+                            </button>
+                        </div>
+                        <div class="flex items-center gap-1.5 flex-wrap justify-end">
+                            ${userStatus ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-950/90 border border-emerald-400/45 text-emerald-300">${statusLabels[userStatus]}</span>` : ''}
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold border ${hookCardStyle}">${hookCardBadge}</span>
+                            ${hasUniverse ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-cyan-950/85 border border-cyan-400/40 text-cyan-300">Universe (${item.links.length})</span>` : ''}
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border" style="background:rgba(10,14,22,0.88); border-color:${meta.color}66; color:${meta.color};">${SecurityShield.esc(catLabel)}</span>
+                        </div>
+                    </div>
+
+                    <div class="absolute bottom-2.5 inset-x-3 flex items-center justify-between gap-2">
+                        <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-slate-950/85 border border-amber-400/40 text-amber-300 shrink-0">★ ${item.community.toFixed(1)}</span>
+                        <div class="px-3 py-1 rounded-full bg-slate-950/80 border border-white/15 max-w-[58%] text-center">
+                            <span class="block text-xs font-extrabold text-white truncate">${SecurityShield.esc(displayTitle)}</span>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-950/85 border border-white/10 text-slate-300 shrink-0">${item.year}</span>
+                    </div>
+                </div>
+
+                <div class="p-4 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="text-sm font-extrabold text-white truncate">${SecurityShield.esc(displayTitle)}</h3>
+                        <span class="text-[11px] font-bold text-slate-400 shrink-0">${SecurityShield.esc(item.title)}</span>
+                    </div>
+                    <div class="space-y-1.5">
+                        ${item.critics.map(c => `
+                            <div class="flex items-center justify-between text-xs bg-slate-950/60 border border-white/5 rounded-xl px-3 py-1.5">
+                                <span class="font-extrabold text-white">${SecurityShield.esc(c.v)}</span>
+                                <span class="text-slate-400 font-semibold">${SecurityShield.esc(c.s)}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            </article>
+            `;
+        }).join('');
+
+        renderPaginationControls(allItems.length, endIdx);
+        PosterEngine.init();
+    } catch (err) {
+        console.error('Grid render error:', err);
+    }
+}
+
+// ============================================================================
+// 7. DETAIL MODAL + FEATURES 1/6, 2/6, 3/6, 4/6
+// ============================================================================
+function openDetailModal(id) {
+    const item = state.items.find(i => i.id === id);
+    if (!item) return;
+    state.activeItemId = id;
+    const meta = CATEGORIES[item.cat] || CATEGORIES.all;
+    const displayTitle = state.lang === 'ar' && item.arTitle ? item.arTitle : item.title;
+    const displayDesc = state.lang === 'ar' && item.descAr ? item.descAr : item.descEn;
+    const fallback = posterFallbackSvg(meta.color);
+
+    const coverEl = document.getElementById('modalCoverImg');
+    coverEl.src = PosterEngine.cache[item.id] || SecurityShield.safeUrl(item.img) || fallback;
+    coverEl.onerror = function() { this.src = fallback; };
+
+    const catBadge = document.getElementById('modalCatBadge');
+    catBadge.textContent = state.lang === 'ar' ? meta.ar : meta.en;
+    catBadge.style.backgroundColor = `${meta.color}22`;
+    catBadge.style.color = meta.color;
+    catBadge.style.border = `1px solid ${meta.color}66`;
+
+    document.getElementById('modalYearBadge').textContent = item.year;
+    document.getElementById('modalTitle').textContent = displayTitle;
+    document.getElementById('modalSynopsis').textContent = displayDesc;
+    updateModalFavButton();
+
+    document.getElementById('modalCriticBars').innerHTML = item.critics.map(c => `
+        <div class="glass-pill rounded-2xl p-2.5 text-center">
+            <div class="text-xs sm:text-sm font-extrabold text-white">${SecurityShield.esc(c.v)}</div>
+            <div class="text-[10px] font-bold text-slate-400 mt-0.5">${SecurityShield.esc(c.s)}</div>
+        </div>
+    `).join('');
+
+    renderModalPersonalTracker(item);
+    renderClashRadar(item);
+    renderHookMeter(item);
+    renderUniverseTimeline(item);
+    renderSpoilerShield(item);
+    renderReviews(item);
+    renderSimilarRecommendations(item);
+
+    document.getElementById('revSpoilerRange').value = 0;
+    updateNewReviewSpoilerLabel(0);
+    document.getElementById('detailModal').classList.remove('hidden');
+}
+
+function closeDetailModal() {
+    document.getElementById('detailModal').classList.add('hidden');
+    state.activeItemId = null;
+}
+
+function updateModalFavButton() {
+    const t = I18N[state.lang];
+    const isFav = state.favorites.includes(state.activeItemId);
+    const btn = document.getElementById('modalFavBtn');
+    btn.innerHTML = isFav
+        ? `<span class="text-amber-400">★</span> <span>${t.savedFav}</span>`
+        : `<span>☆</span> <span>${t.saveFav}</span>`;
+}
+
+function toggleCurrentModalFav() {
+    if (!state.activeItemId) return;
+    toggleFavorite(state.activeItemId);
+    updateModalFavButton();
+}
+
+function renderClashRadar(item) {
+    const t = I18N[state.lang];
+    const criticAvg = getCriticAvg(item);
+    const crowdAvg = Number(item.community.toFixed(1));
+    const delta = Number((crowdAvg - criticAvg).toFixed(1));
+
+    let badgeText = state.lang === 'ar' ? 'توافق متوازن' : 'Balanced Consensus';
+    let badgeClass = 'bg-cyan-400/15 text-cyan-300 border-cyan-400/40';
+    if (delta >= 0.7) {
+        badgeText = state.lang === 'ar' ? '💎 جوهرة مظلومة' : '💎 Hidden Gem';
+        badgeClass = 'bg-emerald-400/15 text-emerald-300 border-emerald-400/40';
+    } else if (delta <= -0.7) {
+        badgeText = state.lang === 'ar' ? '📢 نفخة إعلامية' : '📢 Overhyped';
+        badgeClass = 'bg-rose-400/15 text-rose-300 border-rose-400/40';
+    } else if (criticAvg >= 8.8 && crowdAvg >= 8.8) {
+        badgeText = state.lang === 'ar' ? '👑 إجماع أسطوري' : '👑 Unanimous Peak';
+        badgeClass = 'bg-amber-400/15 text-amber-300 border-amber-400/40';
+    } else if (Math.abs(delta) >= 0.4) {
+        badgeText = state.lang === 'ar' ? '⚡ انقسام في الآراء' : '⚡ Polarizing Split';
+        badgeClass = 'bg-fuchsia-400/15 text-fuchsia-300 border-fuchsia-400/40';
+    }
+
+    const voteRec = state.clashVotes[item.id] || { critics: 14, crowd: 29, choice: null };
+    const totalVotes = voteRec.critics + voteRec.crowd;
+    const crowdPct = Math.round((voteRec.crowd / totalVotes) * 100);
+    const criticPct = 100 - crowdPct;
+
+    document.getElementById('clashRadarBox').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-cyan-300">1/6 • ${t.clashTitle}</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border ${badgeClass}">${badgeText}</span>
+        </div>
+        <div class="grid grid-cols-2 gap-3 text-xs">
+            <div class="bg-slate-950/70 rounded-xl p-2.5 border border-white/5">
+                <div class="flex justify-between font-bold text-slate-300 mb-1">
+                    <span>${t.criticsLbl}</span>
+                    <span class="text-white">${criticAvg}/10</span>
+                </div>
+                <div class="h-2 rounded-full bg-slate-800 overflow-hidden">
+                    <div class="h-full bg-cyan-400 rounded-full" style="width:${criticAvg * 10}%"></div>
+                </div>
+            </div>
+            <div class="bg-slate-950/70 rounded-xl p-2.5 border border-white/5">
+                <div class="flex justify-between font-bold text-slate-300 mb-1">
+                    <span>${t.crowdLbl}</span>
+                    <span class="text-amber-300">${crowdAvg}/10</span>
+                </div>
+                <div class="h-2 rounded-full bg-slate-800 overflow-hidden">
+                    <div class="h-full bg-amber-400 rounded-full" style="width:${crowdAvg * 10}%"></div>
+                </div>
+            </div>
+        </div>
+        <div class="flex items-center gap-2 pt-0.5">
+            <button type="button" onclick="voteClash('${item.id}','critics')" class="flex-1 py-2 px-3 rounded-xl text-[11px] font-extrabold border transition ${voteRec.choice === 'critics' ? 'bg-cyan-400 text-slate-950 border-cyan-400' : 'glass-pill text-slate-200 hover:border-cyan-400/50'}">
+                ${t.sideCritics} (${criticPct}%)
+            </button>
+            <button type="button" onclick="voteClash('${item.id}','crowd')" class="flex-1 py-2 px-3 rounded-xl text-[11px] font-extrabold border transition ${voteRec.choice === 'crowd' ? 'bg-amber-400 text-slate-950 border-amber-400' : 'glass-pill text-slate-200 hover:border-amber-400/50'}">
+                ${t.sideCrowd} (${crowdPct}%)
+            </button>
+        </div>
+    `;
+}
+
+function voteClash(itemId, side) {
+    if (!SecurityShield.allowAction()) return showToast(I18N[state.lang].rateLimitMsg);
+    const item = state.items.find(i => i.id === itemId);
+    if (!item) return;
+    const rec = state.clashVotes[itemId] || { critics: 14, crowd: 29, choice: null };
+    if (rec.choice === side) return;
+    if (rec.choice) rec[rec.choice] = Math.max(1, rec[rec.choice] - 1);
+    rec[side] += 1;
+    rec.choice = side;
+    state.clashVotes[itemId] = rec;
+    persist();
+    renderClashRadar(item);
+}
+
+function renderHookMeter(item) {
+    const t = I18N[state.lang];
+    const h = getHookAnalytics(item);
+    let badgeLabel = t.hookIgnitionBadge;
+    let badgeStyle = 'bg-emerald-400/15 text-emerald-300 border-emerald-400/40';
+    if (h.dynamicPoint >= 35) {
+        badgeLabel = t.hookSlowBadge;
+        badgeStyle = 'bg-amber-400/15 text-amber-300 border-amber-400/40';
+    } else if (h.dynamicPoint >= 18) {
+        badgeLabel = t.hookRule3Badge;
+        badgeStyle = 'bg-fuchsia-400/15 text-fuchsia-300 border-fuchsia-400/40';
+    }
+
+    document.getElementById('hookMeterBox').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-fuchsia-300">4/6 • ${t.hookTitle}</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border ${badgeStyle}">${badgeLabel}</span>
+        </div>
+        <div class="bg-slate-950/70 rounded-xl p-3 border border-white/5 space-y-2">
+            <div class="flex items-center justify-between text-[11px] font-bold">
+                <span class="text-slate-300">${t.hookMarkerLbl}: <strong class="text-fuchsia-300">${h.dynamicPoint}%</strong></span>
+                <span class="text-slate-400">0% ──────── 100%</span>
+            </div>
+            <div class="relative h-3 rounded-full bg-slate-800">
+                <div class="h-full rounded-full" style="width:100%; background:linear-gradient(90deg, #10B981 0%, #D946EF 50%, #F59E0B 100%); opacity:0.85;"></div>
+                <div style="left:calc(${h.dynamicPoint}% - 11px);" class="absolute -top-1.5 w-6 h-6 rounded-full bg-slate-950 border-2 border-fuchsia-400 flex items-center justify-center text-[11px]">⚡</div>
+            </div>
+        </div>
+        <div class="bg-slate-950/70 rounded-xl p-2.5 border border-white/5 space-y-1.5">
+            <div class="flex items-center justify-between text-[11px] font-bold">
+                <span class="text-slate-300">${t.fillerRatioLbl}</span>
+                <span class="text-cyan-300 font-extrabold">${h.fillerPct}%</span>
+            </div>
+            <div class="h-1.5 rounded-full bg-slate-800 overflow-hidden">
+                <div class="h-full bg-cyan-400 rounded-full" style="width:${Math.min(100, h.fillerPct)}%"></div>
+            </div>
+        </div>
+        <div class="grid grid-cols-3 gap-2 pt-0.5">
+            <button type="button" onclick="voteHookPacing('${item.id}', 'instant')" class="py-2 px-2 rounded-xl text-[10px] sm:text-[11px] font-extrabold border transition text-center ${h.choice === 'instant' ? 'bg-emerald-400 text-slate-950 border-emerald-400' : 'glass-pill text-slate-200 hover:border-emerald-400/50'}">
+                <div>⚡ ${t.voteInstant}</div>
+                <div class="opacity-80 mt-0.5">${h.pcts.instant}%</div>
+            </button>
+            <button type="button" onclick="voteHookPacing('${item.id}', 'buildUp')" class="py-2 px-2 rounded-xl text-[10px] sm:text-[11px] font-extrabold border transition text-center ${h.choice === 'buildUp' ? 'bg-fuchsia-400 text-slate-950 border-fuchsia-400' : 'glass-pill text-slate-200 hover:border-fuchsia-400/50'}">
+                <div>⏳ ${t.voteBuildUp}</div>
+                <div class="opacity-80 mt-0.5">${h.pcts.buildUp}%</div>
+            </button>
+            <button type="button" onclick="voteHookPacing('${item.id}', 'slowBurn')" class="py-2 px-2 rounded-xl text-[10px] sm:text-[11px] font-extrabold border transition text-center ${h.choice === 'slowBurn' ? 'bg-amber-400 text-slate-950 border-amber-400' : 'glass-pill text-slate-200 hover:border-amber-400/50'}">
+                <div>🐢 ${t.voteSlowBurn}</div>
+                <div class="opacity-80 mt-0.5">${h.pcts.slowBurn}%</div>
+            </button>
+        </div>
+    `;
+}
+
+function voteHookPacing(itemId, choice) {
+    if (!SecurityShield.allowAction()) return showToast(I18N[state.lang].rateLimitMsg);
+    const item = state.items.find(i => i.id === itemId);
+    if (!item) return;
+    state.hookVotesMap[itemId] = { choice };
+    persist();
+    renderHookMeter(item);
+    renderGrid();
+}
+
+function renderUniverseTimeline(item) {
+    const box = document.getElementById('universeTimelineBox');
+    if (!item.links || item.links.length < 2) {
+        box.classList.add('hidden');
+        return;
+    }
+    box.classList.remove('hidden');
+    const t = I18N[state.lang];
+    const linkedEntries = item.links
+        .map(lid => state.items.find(x => x.id === lid))
+        .filter(Boolean)
+        .sort((a, b) => (a.universeOrder || 1) - (b.universeOrder || 1));
+    const peakScore = Math.max(...linkedEntries.map(e => e.community));
+
+    box.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-300">2/6 • ${t.universeTitle}</span>
+            <span class="text-[11px] font-bold text-slate-400">${SecurityShield.esc(item.universe || '')}</span>
+        </div>
+        <div class="h-1 w-full rounded-full timeline-line opacity-80"></div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            ${linkedEntries.map(entry => {
+                const meta = CATEGORIES[entry.cat] || CATEGORIES.all;
+                const isCurrent = entry.id === item.id;
+                const isPeak = entry.community === peakScore;
+                const eTitle = state.lang === 'ar' && entry.arTitle ? entry.arTitle : entry.title;
+                const eCat = state.lang === 'ar' ? meta.ar : meta.en;
+                return `
+                <button type="button" onclick="openDetailModal('${entry.id}')" class="text-left rounded-2xl p-3 border transition flex flex-col justify-between gap-1.5 ${isCurrent ? 'bg-cyan-400/15 border-cyan-400' : 'bg-slate-950/70 border-white/10 hover:border-white/30'}">
+                    <div class="flex flex-wrap items-center gap-1">
+                        <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full" style="background:${meta.color}22; color:${meta.color};">${SecurityShield.esc(eCat)}</span>
+                        ${entry.startHere ? `<span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300">${t.startHere}</span>` : ''}
+                        ${isPeak ? `<span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300">👑 ${t.peakEntry}</span>` : ''}
+                    </div>
+                    <div class="text-xs font-extrabold text-white line-clamp-1">${SecurityShield.esc(eTitle)}</div>
+                    <div class="text-[11px] font-bold text-slate-400">${entry.year} • ★ ${entry.community.toFixed(1)}</div>
+                </button>
+                `;
+            }).join('')}
+        </div>
+    `;
+}
+
+function renderSpoilerShield(item) {
+    const t = I18N[state.lang];
+    const prog = Number.isFinite(state.progressMap[item.id]) ? state.progressMap[item.id] : 25;
+    document.getElementById('spoilerShieldBox').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-amber-300">3/6 • ${t.shieldTitle}</span>
+                <p class="text-[11px] text-slate-400 mt-0.5">${t.shieldSub}</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/40 text-xs font-extrabold text-amber-300">${prog}%</span>
+        </div>
+        <input type="range" min="0" max="100" step="5" value="${prog}" oninput="setTitleProgress('${item.id}', this.value)" class="w-full cursor-pointer">
+        <div class="grid grid-cols-3 gap-2">
+            <button type="button" onclick="setTitleProgress('${item.id}', 0)" class="py-1.5 px-2 rounded-xl text-[11px] font-extrabold border transition ${prog === 0 ? 'bg-amber-400 text-slate-950 border-amber-400' : 'glass-pill text-slate-300'}">${t.preset0}</button>
+            <button type="button" onclick="setTitleProgress('${item.id}', 50)" class="py-1.5 px-2 rounded-xl text-[11px] font-extrabold border transition ${prog === 50 ? 'bg-amber-400 text-slate-950 border-amber-400' : 'glass-pill text-slate-300'}">${t.preset50}</button>
+            <button type="button" onclick="setTitleProgress('${item.id}', 100)" class="py-1.5 px-2 rounded-xl text-[11px] font-extrabold border transition ${prog === 100 ? 'bg-amber-400 text-slate-950 border-amber-400' : 'glass-pill text-slate-300'}">${t.preset100}</button>
+        </div>
+    `;
+}
+
+function setTitleProgress(itemId, val) {
+    const item = state.items.find(i => i.id === itemId);
+    if (!item) return;
+    state.progressMap[itemId] = Math.min(100, Math.max(0, parseInt(val, 10) || 0));
+    persist();
+    renderSpoilerShield(item);
+    renderReviews(item);
+}
+
+function renderReviews(item) {
+    const t = I18N[state.lang];
+    const prog = Number.isFinite(state.progressMap[item.id]) ? state.progressMap[item.id] : 25;
+    let lockedCount = 0;
+
+    document.getElementById('reviewsList').innerHTML = item.reviews.map((r, idx) => {
+        const sp = Number(r.spoilerAt) || 0;
+        const locked = sp > prog;
+        if (locked) lockedCount++;
+        const badge = sp === 0
+            ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">${t.spoilerFree}</span>`
+            : `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">Spoiler @ ${sp}%</span>`;
+
+        return `
+        <div class="relative bg-slate-950/75 border ${locked ? 'border-amber-400/35' : 'border-white/10'} rounded-2xl p-3.5 overflow-hidden">
+            <div class="flex items-center justify-between gap-2 mb-1.5 flex-wrap">
+                <span class="text-xs font-extrabold text-white">${SecurityShield.esc(r.user)}</span>
+                <div class="flex items-center gap-1.5">
+                    ${badge}
+                    <span class="text-xs font-extrabold text-amber-300">★ ${Number(r.score).toFixed(1)}</span>
+                </div>
+            </div>
+            <div class="relative">
+                <p id="rev-text-${idx}" class="text-xs text-slate-300 leading-relaxed ${locked ? 'spoiler-blur py-2' : ''}">${SecurityShield.esc(r.text)}</p>
+                ${locked ? `
+                <div id="rev-lock-${idx}" class="absolute inset-0 flex items-center justify-between gap-2 bg-slate-900/90 backdrop-blur-md border border-amber-400/30 rounded-xl px-3 py-1.5">
+                    <span class="text-[11px] font-extrabold text-amber-300">🔒 Spoiler @ ${sp}% (${prog}%)</span>
+                    <button type="button" onclick="revealSingleSpoiler(${idx})" class="px-2.5 py-1 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold shrink-0">${t.revealBtn}</button>
+                </div>` : ''}
+            </div>
+        </div>
+        `;
+    }).join('');
+
+    document.getElementById('lockedReviewsCounter').textContent = `${lockedCount}/${item.reviews.length} ${state.lang === 'ar' ? 'محجوب' : 'Locked'}`;
+}
+
+function revealSingleSpoiler(idx) {
+    document.getElementById(`rev-text-${idx}`)?.classList.add('unlocked');
+    document.getElementById(`rev-lock-${idx}`)?.classList.add('hidden');
+}
+
+function updateNewReviewSpoilerLabel(val) {
+    const v = parseInt(val, 10) || 0;
+    document.getElementById('revSpoilerVal').textContent = v === 0 ? '0% (Safe)' : `${v}%`;
+}
+
+function submitReview(e) {
+    e.preventDefault();
+    if (!SecurityShield.allowAction()) return showToast(I18N[state.lang].rateLimitMsg);
+    const item = state.items.find(i => i.id === state.activeItemId);
+    if (!item) return;
+    const author = SecurityShield.cleanText(document.getElementById('revAuthor').value, 28) || (state.user?.email.split('@')[0] || 'Shadow Member');
+    const score = Math.min(10, Math.max(1, parseFloat(document.getElementById('revScore').value) || 9));
+    const spoilerAt = Math.min(100, Math.max(0, parseInt(document.getElementById('revSpoilerRange').value, 10) || 0));
+    const text = SecurityShield.cleanText(document.getElementById('revComment').value, 280);
+    if (!text) return;
+
+    item.reviews.unshift({ user: author, score, spoilerAt, text });
+    item.community = Number(((item.community * 10 + score) / 11).toFixed(1));
+    persist();
+    document.getElementById('revComment').value = '';
+    openDetailModal(item.id);
+    renderGrid();
+    showToast(state.lang === 'ar' ? 'تم نشر مراجعتك بنجاح!' : 'Review published!');
+}
+
+// ============================================================================
+// 8. NAVIGATION, MODALS & LANGUAGE CONTROLS
+// ============================================================================
+function selectCategory(cat) {
+    state.category = cat;
+    state.navTab = 'home';
+    resetPagination();
+    updateNavStyles();
+    renderCategoryPills();
+    renderGrid();
+    if (state.hero2x3Open) {
+        document.getElementById('hero2x3Grid').innerHTML = buildCategoryCardsHtml(false);
+    }
+}
+
+function setNavTab(tab) {
+    state.navTab = tab;
+    resetPagination();
+    updateNavStyles();
+    renderGrid();
+}
+
+function updateNavStyles() {
+    document.getElementById('nav-home').classList.toggle('text-cyan-400', state.navTab === 'home');
+    document.getElementById('nav-home').classList.toggle('text-slate-300', state.navTab !== 'home');
+    document.getElementById('nav-favs').classList.toggle('text-amber-400', state.navTab === 'favorites');
+    document.getElementById('nav-favs').classList.toggle('text-slate-300', state.navTab !== 'favorites');
+    document.getElementById('favNavBadge').classList.toggle('hidden', state.favorites.length === 0);
+}
+
+function toggleFavorite(id) {
+    const idx = state.favorites.indexOf(id);
+    if (idx > -1) state.favorites.splice(idx, 1);
+    else state.favorites.push(id);
+    persist();
+    updateNavStyles();
+    renderGrid();
+}
+
+function handleSort(val) {
+    state.sort = val;
+    resetPagination();
+    renderGrid();
+}
+
+function toggleSearchBar() {
+    const wrap = document.getElementById('searchBarWrap');
+    wrap.classList.toggle('hidden');
+    if (!wrap.classList.contains('hidden')) document.getElementById('searchInput').focus();
+}
+
+function handleSearch(val) {
+    state.search = val;
+    resetPagination();
+    renderSearchSuggestions();
+    renderGrid();
+}
+
+function clearSearch() {
+    state.search = '';
+    resetPagination();
+    document.getElementById('searchInput').value = '';
+    document.getElementById('searchBarWrap').classList.add('hidden');
+    renderGrid();
+}
+
+function resetToHome() {
+    state.category = 'all';
+    state.navTab = 'home';
+    state.search = '';
+    resetPagination();
+    document.getElementById('searchInput').value = '';
+    document.getElementById('searchBarWrap').classList.add('hidden');
+    updateNavStyles();
+    renderCategoryPills();
+    renderGrid();
+}
+
+function openCategoriesModal() {
+    document.getElementById('categoriesGrid2x3').innerHTML = buildCategoryCardsHtml(true);
+    document.getElementById('categoriesModal').classList.remove('hidden');
+}
+
+function closeCategoriesModal() {
+    document.getElementById('categoriesModal').classList.add('hidden');
+}
+
+function openAddModal() {
+    document.getElementById('addTitleModal').classList.remove('hidden');
+}
+
+function closeAddModal() {
+    document.getElementById('addTitleModal').classList.add('hidden');
+}
+
+function submitNewTitle(e) {
+    e.preventDefault();
+    if (!SecurityShield.allowAction()) return showToast(I18N[state.lang].rateLimitMsg);
+    const title = SecurityShield.cleanText(document.getElementById('newTitleName').value, 60);
+    const cat = document.getElementById('newTitleCat').value;
+    const year = Math.min(2030, Math.max(1950, parseInt(document.getElementById('newTitleYear').value, 10) || 2024));
+    const img = SecurityShield.safeUrl(document.getElementById('newTitleImg').value);
+    const desc = SecurityShield.cleanText(document.getElementById('newTitleDesc').value, 220);
+    if (!title || !desc) return;
+
+    const newItem = {
+        id: 'tt_custom_' + Date.now(),
+        cat, title, arTitle: title, year, img,
+        universe: null, links: [],
+        hookPoint: 15, fillerPct: 8, hookVotes: { instant: 12, buildUp: 8, slowBurn: 4 },
+        critics: [{ s: 'Community', v: '9.0/10', n: 9.0 }],
+        community: 9.0, descEn: desc, descAr: desc,
+        reviews: [{ user: 'Curator', score: 9.0, spoilerAt: 0, text: 'Added to Shadow Frame archive.' }]
+    };
+    state.items.unshift(newItem);
+    resetPagination();
+    persist();
+    e.target.reset();
+    closeAddModal();
+    renderCategoryPills();
+    renderGrid();
+    showToast(state.lang === 'ar' ? 'تمت إضافة العمل بنجاح!' : 'Title added to archive!');
+}
+
+function openAuthModal() {
+    if (state.user) {
+        document.getElementById('userEmailInput').value = state.user.email;
+        document.getElementById('emailAlertsCheck').checked = !!state.user.alerts;
+        document.getElementById('signOutBtn').classList.remove('hidden');
+    } else {
+        document.getElementById('signOutBtn').classList.add('hidden');
+    }
+    document.getElementById('authModal').classList.remove('hidden');
+}
+
+function closeAuthModal() {
+    document.getElementById('authModal').classList.add('hidden');
+}
+
+function saveUserAuth(e) {
+    e.preventDefault();
+    const email = SecurityShield.cleanText(document.getElementById('userEmailInput').value, 80);
+    const alerts = document.getElementById('emailAlertsCheck').checked;
+    state.user = { email, alerts };
+    persist();
+    syncAuthUi();
+    closeAuthModal();
+    showToast(state.lang === 'ar' ? 'تم حفظ الحساب والإشعارات!' : 'Account & email alerts saved!');
+}
+
+function signOutUser() {
+    state.user = null;
+    persist();
+    syncAuthUi();
+    closeAuthModal();
+}
+
+function syncAuthUi() {
+    const lbl = document.getElementById('authBtnLabel');
+    if (state.user) lbl.textContent = state.user.email.split('@')[0];
+    else lbl.textContent = state.lang === 'ar' ? 'دخول' : 'Sign In';
+}
+
+// ============================================================================
+// 9. FEATURE 5/6: BLIND FRAME MODE
+// ============================================================================
+function deriveBlindVibes(item) {
+    const isAr = state.lang === 'ar';
+    const tags = [];
+    const hookInfo = getHookAnalytics(item);
+
+    if (hookInfo.fillerPct <= 6) tags.push(isAr ? '⚡ بدون تمطيط' : '⚡ Zero Filler');
+    else if (hookInfo.dynamicPoint >= 35) tags.push(isAr ? '🕯️ تصاعد درامي عميق' : '🕯️ Slow-Burn Depth');
+    else tags.push(isAr ? '🔥 إيقاع مشدود' : '🔥 Tight Pacing');
+
+    const descLower = (item.descEn || '').toLowerCase();
+    if (/mind|time|memory|secret|conspiracy|detective|killer|mystery|hacker/.test(descLower)) {
+        tags.push(isAr ? '🧠 حبكة ذكية وغموض' : '🧠 Mind-Bending');
+    }
+    if (/war|survive|brutal|cartel|mob|dark|crime|deadly/.test(descLower)) {
+        tags.push(isAr ? '🌑 أجواء مظلمة وجريئة' : '🌑 Dark & Gritty');
+    }
+    if (/family|father|brother|sister|love|grief|emotional|orphan/.test(descLower)) {
+        tags.push(isAr ? '💫 بُعد إنساني وعاطفي' : '💫 Emotional Core');
+    }
+    if (item.community >= 9.3) {
+        tags.push(isAr ? '👑 تحفة جماهيرية' : '👑 Crowd Masterpiece');
+    }
+    if (item.links && item.links.length > 1) {
+        tags.push(isAr ? '🌐 عالم متعدد الوسائط' : '🌐 Cross-Media World');
+    }
+    return tags.slice(0, 4);
+}
+
+function openBlindFrameModal() {
+    state.blindCategory = 'all';
+    state.blindRevealed = false;
+    renderBlindCategoryChips();
+    pickNextBlindCandidate();
+    document.getElementById('blindFrameModal').classList.remove('hidden');
+}
+
+function closeBlindFrameModal() {
+    document.getElementById('blindFrameModal').classList.add('hidden');
+}
+
+function setBlindCategory(cat) {
+    state.blindCategory = cat;
+    state.blindSeenIds = [];
+    renderBlindCategoryChips();
+    pickNextBlindCandidate();
+}
+
+function renderBlindCategoryChips() {
+    const wrap = document.getElementById('blindCatChips');
+    if (!wrap) return;
+    wrap.innerHTML = Object.entries(CATEGORIES).map(([key, meta]) => {
+        const active = state.blindCategory === key;
+        const label = state.lang === 'ar' ? meta.ar : meta.en;
+        const style = active
+            ? `border-color:${meta.color}; background:rgba(16,20,30,0.95); box-shadow:0 0 12px ${meta.color}44; color:#FFFFFF;`
+            : `color:#CBD5E1;`;
+        return `
+            <button type="button" onclick="setBlindCategory('${key}')" style="${style}" class="glass-pill px-3 py-1.5 rounded-xl text-[11px] font-extrabold flex items-center gap-1.5 shrink-0">
+                <span class="w-1.5 h-1.5 rounded-full" style="background:${meta.color};"></span>
+                <span>${SecurityShield.esc(label)}</span>
+            </button>
+        `;
+    }).join('');
+}
+
+function pickNextBlindCandidate() {
+    const pool = state.blindCategory === 'all'
+        ? state.items
+        : state.items.filter(i => i.cat === state.blindCategory);
+    if (!pool.length) return;
+
+    let unseen = pool.filter(i => !state.blindSeenIds.includes(i.id));
+    if (!unseen.length) {
+        state.blindSeenIds = state.blindCurrentId ? [state.blindCurrentId] : [];
+        unseen = pool.filter(i => !state.blindSeenIds.includes(i.id));
+        if (!unseen.length) unseen = pool;
+    }
+
+    const chosen = unseen[Math.floor(Math.random() * unseen.length)];
+    state.blindCurrentId = chosen.id;
+    state.blindSeenIds.push(chosen.id);
+    state.blindRevealed = false;
+    renderBlindFrameCard();
+}
+
+function renderBlindFrameCard() {
+    const item = state.items.find(i => i.id === state.blindCurrentId);
+    if (!item) return;
+
+    const meta = CATEGORIES[item.cat] || CATEGORIES.all;
+    const catLabel = state.lang === 'ar' ? meta.ar : meta.en;
+    const displayTitle = state.lang === 'ar' && item.arTitle ? item.arTitle : item.title;
+    const displayDesc = state.lang === 'ar' && item.descAr ? item.descAr : item.descEn;
+    const fallback = posterFallbackSvg(meta.color);
+
+    const imgEl = document.getElementById('blindPosterImg');
+    imgEl.src = PosterEngine.cache[item.id] || SecurityShield.safeUrl(item.img) || fallback;
+    imgEl.onerror = function() { this.src = fallback; };
+    imgEl.className = state.blindRevealed
+        ? 'w-full h-full object-cover blind-poster-revealed'
+        : 'w-full h-full object-cover blind-poster-hidden';
+
+    document.getElementById('blindCipherVeil').classList.toggle('hidden', state.blindRevealed);
+
+    const catBadge = document.getElementById('blindCatBadge');
+    catBadge.textContent = catLabel;
+    catBadge.style.backgroundColor = 'rgba(10,14,22,0.88)';
+    catBadge.style.borderColor = `${meta.color}66`;
+    catBadge.style.color = meta.color;
+
+    document.getElementById('blindYearBadge').textContent = state.blindRevealed ? String(item.year) : '????';
+
+    const criticAvg = getCriticAvg(item);
+    const tierScore = Math.max(criticAvg, item.community);
+    document.getElementById('blindScoreBadge').textContent = state.blindRevealed
+        ? `★ ${item.community.toFixed(1)} • Critics ${criticAvg}`
+        : `★ ${Math.floor(tierScore)}.0+ Tier`;
+
+    const titleText = document.getElementById('blindTitleText');
+    titleText.textContent = state.blindRevealed ? displayTitle : '████████ ████';
+    titleText.className = state.blindRevealed
+        ? 'block text-xs sm:text-sm font-extrabold text-white truncate'
+        : 'block text-xs font-mono font-extrabold text-fuchsia-200 truncate';
+
+    const hookInfo = getHookAnalytics(item);
+    const isSlowBurn = hookInfo.dynamicPoint >= 35;
+    const hookBadge = document.getElementById('blindHookBadge');
+    hookBadge.textContent = isSlowBurn
+        ? (state.lang === 'ar' ? '🐢 تصاعد هادئ' : '🐢 Slow Burn')
+        : (state.lang === 'ar' ? '⚡ حماس فوري' : '⚡ Instant Hook');
+    hookBadge.className = isSlowBurn
+        ? 'px-2.5 py-0.5 rounded-full text-[10px] font-extrabold border bg-amber-950/85 border-amber-400/40 text-amber-300'
+        : 'px-2.5 py-0.5 rounded-full text-[10px] font-extrabold border bg-fuchsia-950/85 border-fuchsia-400/40 text-fuchsia-300';
+
+    document.getElementById('blindSynopsisText').textContent = displayDesc;
+
+    const vibes = deriveBlindVibes(item);
+    document.getElementById('blindVibeTags').innerHTML = vibes.map(v => `
+        <span class="px-2.5 py-1 rounded-full text-[11px] font-bold glass-pill text-slate-200 border border-white/10">${SecurityShield.esc(v)}</span>
+    `).join('');
+
+    document.getElementById('blindUnrevealedActions').classList.toggle('hidden', state.blindRevealed);
+    document.getElementById('blindRevealedActions').classList.toggle('hidden', !state.blindRevealed);
+}
+
+function revealBlindFrame() {
+    if (state.blindRevealed) return;
+    state.blindRevealed = true;
+    renderBlindFrameCard();
+}
+
+function nextBlindMystery() {
+    pickNextBlindCandidate();
+}
+
+function openRevealedDetails() {
+    const id = state.blindCurrentId;
+    closeBlindFrameModal();
+    if (id) openDetailModal(id);
+}
+
+// ============================================================================
+// 10. FEATURE 6/6: SHADOW TASTE CARD GENERATOR
+// ============================================================================
+function openTasteCardModal() {
+    ensureValidTastePicks();
+    const handleInput = document.getElementById('tasteHandleInput');
+    if (state.user && (!state.tasteHandle || state.tasteHandle === '@ShadowCurator')) {
+        state.tasteHandle = '@' + state.user.email.split('@')[0];
+    }
+    handleInput.value = state.tasteHandle;
+    renderTasteWorldSelectors();
+    updateTasteCardPreview();
+    document.getElementById('tasteCardModal').classList.remove('hidden');
+}
+
+function closeTasteCardModal() {
+    document.getElementById('tasteCardModal').classList.add('hidden');
+}
+
+function ensureValidTastePicks() {
+    TASTE_WORLDS.forEach(w => {
+        const pool = state.items.filter(i => i.cat === w);
+        if (!pool.length) return;
+        const currentExists = pool.some(i => i.id === state.tastePicks[w]);
+        if (!currentExists) {
+            const favMatch = pool.find(i => state.favorites.includes(i.id));
+            state.tastePicks[w] = (favMatch || pool[0]).id;
+        }
+    });
+}
+
+function autoFillTasteFromFavorites() {
+    TASTE_WORLDS.forEach(w => {
+        const pool = state.items.filter(i => i.cat === w);
+        if (!pool.length) return;
+        const favPool = pool.filter(i => state.favorites.includes(i.id));
+        const candidates = favPool.length ? favPool : pool;
+        candidates.sort((a, b) => b.community - a.community);
+        state.tastePicks[w] = candidates[0].id;
+    });
+    persist();
+    renderTasteWorldSelectors();
+    updateTasteCardPreview();
+    showToast(state.lang === 'ar' ? 'تم اختيار أفضل 5 أعمال تلقائياً!' : 'Auto-picked your top 5 worlds!');
+}
+
+function renderTasteWorldSelectors() {
+    const wrap = document.getElementById('tasteWorldSelectors');
+    if (!wrap) return;
+    wrap.innerHTML = TASTE_WORLDS.map(w => {
+        const meta = CATEGORIES[w];
+        const wLabel = state.lang === 'ar' ? meta.ar : meta.en;
+        const pool = state.items.filter(i => i.cat === w);
+        const selectedId = state.tastePicks[w];
+        return `
+            <div class="glass-card rounded-2xl p-2.5 border flex items-center justify-between gap-2" style="border-color:${meta.color}44;">
+                <div class="flex items-center gap-2 shrink-0">
+                    <span class="w-2.5 h-2.5 rounded-full" style="background:${meta.color}; box-shadow:0 0 8px ${meta.color};"></span>
+                    <span class="text-xs font-extrabold text-white">${SecurityShield.esc(wLabel)}</span>
+                </div>
+                <select onchange="setTastePick('${w}', this.value)" class="bg-slate-950/90 border border-white/10 rounded-xl px-2.5 py-1.5 text-xs font-bold text-slate-100 max-w-[65%] focus:outline-none">
+                    ${pool.map(item => {
+                        const label = state.lang === 'ar' && item.arTitle ? item.arTitle : item.title;
+                        return `<option value="${item.id}" ${item.id === selectedId ? 'selected' : ''}>${SecurityShield.esc(label)} (★${item.community.toFixed(1)})</option>`;
+                    }).join('')}
+                </select>
+            </div>
+        `;
+    }).join('');
+}
+
+function setTastePick(world, itemId) {
+    state.tastePicks[world] = itemId;
+    persist();
+    updateTasteCardPreview();
+}
+
+function computeCriticPersona() {
+    const chosen = TASTE_WORLDS.map(w => state.items.find(i => i.id === state.tastePicks[w])).filter(Boolean);
+    if (!chosen.length) {
+        return { en: 'Shadow Explorer', ar: 'مستكشف الظلال', avgScore: '9.4', deltaAvg: '+0.4' };
+    }
+    const avgCrowd = chosen.reduce((s, x) => s + x.community, 0) / chosen.length;
+    const avgCritic = chosen.reduce((s, x) => s + getCriticAvg(x), 0) / chosen.length;
+    const delta = avgCrowd - avgCritic;
+    const avgHook = chosen.reduce((s, x) => s + getHookAnalytics(x).dynamicPoint, 0) / chosen.length;
+
+    let persona = { en: 'Grand Archivist', ar: 'أمين الأرشيف الأعظم' };
+    if (delta >= 0.45) {
+        persona = { en: 'Hidden Gem Hunter', ar: 'صائد الجواهر المخفية' };
+    } else if (avgHook >= 22) {
+        persona = { en: 'Slow-Burn Connoisseur', ar: 'متذوق الحبكات العميقة' };
+    } else if (avgCrowd >= 9.6 && avgCritic >= 9.0) {
+        persona = { en: 'Unforgiving Perfectionist', ar: 'ناقد لا يرضى إلا بالكمال' };
+    } else if (delta <= -0.25) {
+        persona = { en: 'Prestige Cinema Purist', ar: 'صاحب الذائقة النخبوية' };
+    }
+
+    return {
+        en: persona.en,
+        ar: persona.ar,
+        avgScore: avgCrowd.toFixed(1),
+        deltaAvg: (delta >= 0 ? '+' : '') + delta.toFixed(1)
+    };
+}
+
+function drawRoundedRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+}
+
+function updateTasteCardPreview() {
+    const rawHandle = document.getElementById('tasteHandleInput')?.value || state.tasteHandle;
+    state.tasteHandle = SecurityShield.cleanText(rawHandle, 24) || '@ShadowCurator';
+    persist();
+
+    const persona = computeCriticPersona();
+    const personaEl = document.getElementById('tastePersonaTitle');
+    if (personaEl) {
+        personaEl.textContent = state.lang === 'ar' ? persona.ar : persona.en;
+    }
+
+    const canvas = document.getElementById('tasteCardCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const W = 1080;
+    const H = 1350;
+
+    ctx.fillStyle = '#080A0F';
+    ctx.fillRect(0, 0, W, H);
+
+    const g1 = ctx.createRadialGradient(160, 140, 20, 160, 140, 520);
+    g1.addColorStop(0, 'rgba(0, 240, 255, 0.22)');
+    g1.addColorStop(1, 'rgba(0, 240, 255, 0)');
+    ctx.fillStyle = g1;
+    ctx.fillRect(0, 0, W, H);
+
+    const g2 = ctx.createRadialGradient(920, 1180, 20, 920, 1180, 560);
+    g2.addColorStop(0, 'rgba(217, 70, 239, 0.22)');
+    g2.addColorStop(1, 'rgba(217, 70, 239, 0)');
+    ctx.fillStyle = g2;
+    ctx.fillRect(0, 0, W, H);
+
+    drawRoundedRect(ctx, 44, 44, W - 88, H - 88, 44);
+    ctx.fillStyle = 'rgba(16, 20, 30, 0.86)';
+    ctx.fill();
+    const borderGrad = ctx.createLinearGradient(44, 44, W - 44, H - 44);
+    borderGrad.addColorStop(0, 'rgba(0, 240, 255, 0.55)');
+    borderGrad.addColorStop(0.5, 'rgba(16, 185, 129, 0.45)');
+    borderGrad.addColorStop(1, 'rgba(217, 70, 239, 0.55)');
+    ctx.strokeStyle = borderGrad;
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    const lx = 96, ly = 96, ls = 76;
+    drawRoundedRect(ctx, lx, ly, ls, ls, 18);
+    ctx.fillStyle = 'rgba(10, 14, 24, 0.95)';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.save();
+    ctx.translate(lx + ls / 2, ly + ls / 2);
+    ctx.strokeStyle = '#00F0FF';
+    ctx.lineWidth = 3.5;
+    ctx.beginPath();
+    ctx.moveTo(0, -20);
+    ctx.lineTo(19, 15);
+    ctx.lineTo(-19, 15);
+    ctx.closePath();
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '800 34px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText('SHADOW', 192, 132);
+    ctx.fillStyle = '#00F0FF';
+    ctx.fillText('FRAME', 356, 132);
+
+    ctx.fillStyle = '#94A3B8';
+    ctx.font = '700 18px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText('FIVE-WORLD TASTE SIGNATURE', 192, 162);
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#E2E8F0';
+    ctx.font = '800 24px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText(state.tasteHandle, W - 96, 142);
+
+    drawRoundedRect(ctx, 88, 208, W - 176, 124, 28);
+    ctx.fillStyle = 'rgba(8, 12, 20, 0.82)';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(16, 185, 129, 0.42)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#10B981';
+    ctx.font = '800 18px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText('CRITIC ARCHETYPE', 124, 252);
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '800 38px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText(persona.en.toUpperCase(), 124, 302);
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#FBBF24';
+    ctx.font = '800 34px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText(`★ ${persona.avgScore}`, W - 124, 274);
+    ctx.fillStyle = '#94A3B8';
+    ctx.font = '700 18px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText(`Crowd Delta ${persona.deltaAvg}`, W - 124, 304);
+
+    let rowY = 368;
+    const rowH = 152;
+    const rowGap = 20;
+
+    TASTE_WORLDS.forEach(w => {
+        const meta = CATEGORIES[w];
+        const item = state.items.find(i => i.id === state.tastePicks[w]) || state.items.find(i => i.cat === w);
+        drawRoundedRect(ctx, 88, rowY, W - 176, rowH, 26);
+        ctx.fillStyle = 'rgba(14, 18, 28, 0.88)';
+        ctx.fill();
+        ctx.strokeStyle = meta.color + '66';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        drawRoundedRect(ctx, 110, rowY + 24, 10, rowH - 48, 5);
+        ctx.fillStyle = meta.color;
+        ctx.fill();
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = meta.color;
+        ctx.font = '800 19px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(meta.en.toUpperCase(), 144, rowY + 48);
+
+        if (item) {
+            let displayName = item.title;
+            if (displayName.length > 30) displayName = displayName.slice(0, 29) + '…';
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = '800 32px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText(displayName, 144, rowY + 94);
+
+            const subInfo = item.universe ? `${item.year}  •  ${item.universe}` : `${item.year}  •  Critics ${getCriticAvg(item)}/10`;
+            ctx.fillStyle = '#94A3B8';
+            ctx.font = '600 20px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText(subInfo, 144, rowY + 128);
+
+            drawRoundedRect(ctx, W - 256, rowY + 44, 136, 64, 20);
+            ctx.fillStyle = 'rgba(251, 191, 36, 0.14)';
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(251, 191, 36, 0.45)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#FBBF24';
+            ctx.font = '800 30px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText(`★ ${item.community.toFixed(1)}`, W - 188, rowY + 86);
+        }
+
+        rowY += rowH + rowGap;
+    });
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#64748B';
+    ctx.font = '700 20px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText('Every World. Every Score. One Frame.', 96, H - 78);
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#10B981';
+    ctx.font = '800 20px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText('● SHADOW FRAME VERIFIED', W - 96, H - 78);
+}
+
+function downloadTasteCardPng() {
+    updateTasteCardPreview();
+    const canvas = document.getElementById('tasteCardCanvas');
+    if (!canvas) return;
+    try {
+        const dataUrl = canvas.toDataURL('image/png');
+        const link = document.createElement('a');
+        link.download = `shadow-frame-taste-card-${Date.now()}.png`;
+        link.href = dataUrl;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast(state.lang === 'ar' ? 'تم تصدير بطاقة بصمة الذوق PNG!' : '1080×1350 PNG Taste Card exported!');
+    } catch {
+        showToast(state.lang === 'ar' ? 'تعذر التصدير المباشر' : 'Export unavailable in sandbox');
+    }
+}
+
+function shareTasteCardSummary() {
+    const persona = computeCriticPersona();
+    const lines = TASTE_WORLDS.map(w => {
+        const item = state.items.find(i => i.id === state.tastePicks[w]);
+        return item ? `• ${CATEGORIES[w].en}: ${item.title} (★${item.community.toFixed(1)})` : '';
+    }).filter(Boolean).join('\n');
+    const text = `SHADOW FRAME — ${state.tasteHandle}\nArchetype: ${persona.en} (★${persona.avgScore})\n${lines}`;
+
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+        document.execCommand('copy');
+        showToast(state.lang === 'ar' ? 'تم نسخ بطاقة ذوقك للمشاركة!' : 'Taste Card copied to clipboard!');
+    } catch {
+        showToast('Copied!');
+    }
+    document.body.removeChild(ta);
+}
+
+// ============================================================================
+// 11. LANGUAGE & STARTUP INITIALIZATION
+// ============================================================================
+function toggleLanguage() {
+    state.lang = state.lang === 'en' ? 'ar' : 'en';
+    persist();
+    applyLanguage();
+}
+
+function applyLanguage() {
+    const isAr = state.lang === 'ar';
+    document.documentElement.lang = state.lang;
+    document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+    document.getElementById('langLabel').textContent = isAr ? 'EN' : 'AR';
+
+    const dict = I18N[state.lang];
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+    });
+
+    syncAuthUi();
+    renderCategoryPills();
+    renderGrid();
+    if (state.hero2x3Open) {
+        document.getElementById('hero2x3Grid').innerHTML = buildCategoryCardsHtml(false);
+    }
+    if (!document.getElementById('blindFrameModal').classList.contains('hidden')) {
+        renderBlindCategoryChips();
+        renderBlindFrameCard();
+    }
+    if (!document.getElementById('tasteCardModal').classList.contains('hidden')) {
+        renderTasteWorldSelectors();
+        updateTasteCardPreview();
+    }
+}
+
+async function mergeTmdbCatalog() {
+    try {
+        const res = await fetch(`./data/tmdb.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+
+        const movies = Array.isArray(data.movies) ? data.movies : [];
+        const series = Array.isArray(data.series) ? data.series : [];
+
+        const mapEntry = (item, cat) => {
+            const rating = Number(item.rating || 8.0);
+            const year = item.release_date ? parseInt(item.release_date.slice(0, 4), 10) : 2025;
+            return {
+                id: `tmdb_${cat}_${item.id}`,
+                cat,
+                title: item.title_en || item.title_ar || 'Untitled',
+                arTitle: item.title_ar || item.title_en || 'بدون عنوان',
+                year: Number.isFinite(year) ? year : 2025,
+                img: SecurityShield.safeUrl(item.poster) || posterFallbackSvg(CATEGORIES[cat].color),
+                universe: null,
+                links: [],
+                hookPoint: 15,
+                fillerPct: 8,
+                hookVotes: { instant: 60, buildUp: 25, slowBurn: 15 },
+                critics: [{ s: 'TMDB', v: `${rating.toFixed(1)}/10`, n: rating }],
+                community: rating,
+                descEn: item.overview_en || item.overview_ar || '',
+                descAr: item.overview_ar || item.overview_en || '',
+                reviews: [
+                    { user: 'TMDB Sync', score: rating, spoilerAt: 0, text: 'Synced automatically from TMDB catalog.' }
+                ]
+            };
+        };
+
+        const incoming = [
+            ...movies.map(m => mapEntry(m, 'movies')),
+            ...series.map(s => mapEntry(s, 'series'))
+        ];
+
+        if (!incoming.length) return;
+
+        const existingIds = new Set(state.items.map(i => i.id));
+        const freshItems = incoming.filter(i => !existingIds.has(i.id));
+        if (freshItems.length) {
+            state.items = [...freshItems, ...state.items];
+            persist();
+            renderCategoryPills();
+            renderGrid();
+        }
+    } catch (err) {
+        console.error('TMDB catalog merge error:', err);
+    }
+}
+
+
+// ============================================================================
+// 12. V3 PRO ENHANCEMENTS: THEME, STATS, WATCHLIST, COMPARE, SIMILAR, BACKUP, PWA & SHORTCUTS
+// ============================================================================
+function applyTheme() {
+    const isLight = state.theme === 'light';
+    document.documentElement.classList.toggle('light', isLight);
+    document.documentElement.classList.toggle('dark', !isLight);
+    const sun = document.getElementById('themeIconSun');
+    const moon = document.getElementById('themeIconMoon');
+    if (sun && moon) {
+        sun.classList.toggle('hidden', !isLight);
+        moon.classList.toggle('hidden', isLight);
+    }
+    const metaTheme = document.getElementById('themeColorMeta');
+    if (metaTheme) metaTheme.setAttribute('content', isLight ? '#F1F5F9' : '#080A0F');
+}
+
+function toggleTheme() {
+    state.theme = state.theme === 'dark' ? 'light' : 'dark';
+    persist();
+    applyTheme();
+    showToast(state.lang === 'ar'
+        ? (state.theme === 'light' ? 'تم تفعيل الوضع النهاري' : 'تم تفعيل الوضع الليلي')
+        : (state.theme === 'light' ? 'Light theme activated' : 'Obsidian dark theme activated'));
+}
+
+function handleStatusFilter(val) {
+    state.statusFilter = val;
+    resetPagination();
+    renderGrid();
+}
+
+function renderHeroStats() {
+    const strip = document.getElementById('heroStatsStrip');
+    if (!strip) return;
+    const isAr = state.lang === 'ar';
+    const totalTitles = state.items.length;
+    const completedCount = Object.values(state.statusMap).filter(s => s === 'completed').length;
+    const activeCount = Object.values(state.statusMap).filter(s => s === 'playing').length;
+    const gemsCount = state.items.filter(i => (i.community - getCriticAvg(i)) >= 0.7).length;
+
+    const cards = [
+        { label: isAr ? 'إجمالي الأرشيف' : 'Archive Catalog', val: totalTitles, accent: '#00F0FF', action: "resetToHome()" },
+        { label: isAr ? 'قيد المتابعة' : 'Active / Playing', val: activeCount, accent: '#10B981', action: "quickFilterStatus('playing')" },
+        { label: isAr ? 'أعمال مكتملة' : 'Completed', val: completedCount, accent: '#F59E0B', action: "quickFilterStatus('completed')" },
+        { label: isAr ? 'جواهر الجمهور' : 'Hidden Gems', val: gemsCount, accent: '#D946EF', action: "quickFilterStatus('gems')" }
+    ];
+
+    strip.innerHTML = cards.map(c => `
+        <button type="button" onclick="${c.action}" class="glass-pill rounded-2xl px-3 py-2 text-left hover:border-white/30 transition flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold text-slate-400 truncate">${c.label}</span>
+            <span class="text-sm font-extrabold" style="color:${c.accent};">${c.val}</span>
+        </button>
+    `).join('');
+}
+
+function quickFilterStatus(statusVal) {
+    state.statusFilter = statusVal;
+    const sel = document.getElementById('statusFilterSelect');
+    if (sel) sel.value = statusVal;
+    resetPagination();
+    renderGrid();
+}
+
+function renderSearchSuggestions() {
+    const wrap = document.getElementById('searchSuggestions');
+    if (!wrap) return;
+    const q = state.search.trim().toLowerCase();
+    if (!q) {
+        wrap.classList.add('hidden');
+        wrap.innerHTML = '';
+        return;
+    }
+    const matches = state.items.filter(i =>
+        i.title.toLowerCase().includes(q) ||
+        (i.arTitle && i.arTitle.toLowerCase().includes(q)) ||
+        (i.universe && i.universe.toLowerCase().includes(q))
+    ).slice(0, 6);
+
+    if (!matches.length) {
+        wrap.classList.add('hidden');
+        return;
+    }
+    wrap.classList.remove('hidden');
+    wrap.innerHTML = matches.map(m => {
+        const meta = CATEGORIES[m.cat] || CATEGORIES.all;
+        const label = state.lang === 'ar' && m.arTitle ? m.arTitle : m.title;
+        return `
+            <button type="button" onclick="openDetailModal('${m.id}')" class="glass-pill px-2.5 py-1 rounded-xl text-[11px] font-bold text-slate-200 hover:border-cyan-400/50 flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full" style="background:${meta.color};"></span>
+                <span>${SecurityShield.esc(label)}</span>
+                <span class="text-amber-300">★${m.community.toFixed(1)}</span>
+            </button>
+        `;
+    }).join('');
+}
+
+function renderModalPersonalTracker(item) {
+    const isAr = state.lang === 'ar';
+    const currentStatus = state.statusMap[item.id] || '';
+    const statuses = [
+        { key: 'playing', label: isAr ? '▶ قيد المتابعة' : '▶ In Progress', activeClass: 'bg-emerald-400 text-slate-950 border-emerald-400' },
+        { key: 'completed', label: isAr ? '✓ مكتمل' : '✓ Completed', activeClass: 'bg-cyan-400 text-slate-950 border-cyan-400' },
+        { key: 'planned', label: isAr ? '⏳ قائمة المشاهدة' : '⏳ Watchlist', activeClass: 'bg-amber-400 text-slate-950 border-amber-400' }
+    ];
+
+    const pillsEl = document.getElementById('modalStatusPills');
+    if (pillsEl) {
+        pillsEl.innerHTML = statuses.map(s => `
+            <button type="button" onclick="setItemStatus('${item.id}', '${s.key}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold border transition ${currentStatus === s.key ? s.activeClass : 'glass-pill text-slate-300 hover:border-white/30'}">
+                ${s.label}
+            </button>
+        `).join('');
+    }
+
+    const isCompared = state.compareList.includes(item.id);
+    const cmpBtn = document.getElementById('modalCompareBtn');
+    if (cmpBtn) {
+        cmpBtn.innerHTML = isCompared
+            ? (isAr ? '⚖ مُضاف للمقارنة ✓' : '⚖ In Compare ✓')
+            : (isAr ? '⚖ أضف للمقارنة' : '⚖ Compare');
+    }
+
+    const noteInput = document.getElementById('modalPrivateNote');
+    if (noteInput) {
+        noteInput.placeholder = isAr ? 'ملاحظتك الشخصية الخاصة (حلقة، فصل، انطباع سريع)...' : 'Private personal note or episode/chapter bookmark...';
+        noteInput.value = state.notesMap[item.id] || '';
+    }
+}
+
+function setItemStatus(itemId, statusKey) {
+    if (state.statusMap[itemId] === statusKey) {
+        delete state.statusMap[itemId];
+    } else {
+        state.statusMap[itemId] = statusKey;
+    }
+    persist();
+    const item = state.items.find(i => i.id === itemId);
+    if (item) renderModalPersonalTracker(item);
+    renderGrid();
+}
+
+function saveCurrentModalNote(val) {
+    if (!state.activeItemId) return;
+    const cleaned = SecurityShield.cleanText(val, 160);
+    if (cleaned) state.notesMap[state.activeItemId] = cleaned;
+    else delete state.notesMap[state.activeItemId];
+    persist();
+}
+
+function toggleCompareItem(itemId) {
+    const idx = state.compareList.indexOf(itemId);
+    if (idx > -1) {
+        state.compareList.splice(idx, 1);
+    } else {
+        if (state.compareList.length >= 3) {
+            state.compareList.shift();
+        }
+        state.compareList.push(itemId);
+    }
+    persist();
+    syncCompareBadges();
+    renderGrid();
+    if (state.activeItemId === itemId) {
+        const item = state.items.find(i => i.id === itemId);
+        if (item) renderModalPersonalTracker(item);
+    }
+    showToast(state.lang === 'ar'
+        ? `ساحة المقارنة: ${state.compareList.length}/3 أعمال`
+        : `Compare Arena: ${state.compareList.length}/3 titles selected`);
+}
+
+function toggleCurrentModalCompare() {
+    if (state.activeItemId) toggleCompareItem(state.activeItemId);
+}
+
+function syncCompareBadges() {
+    const count = state.compareList.length;
+    const headerBadge = document.getElementById('compareHeaderBadge');
+    if (headerBadge) {
+        headerBadge.textContent = String(count);
+        headerBadge.classList.toggle('hidden', count === 0);
+    }
+    const heroCount = document.getElementById('heroCompareCount');
+    if (heroCount) heroCount.textContent = `${count}/3`;
+}
+
+function openCompareModal() {
+    renderCompareArena();
+    document.getElementById('compareModal').classList.remove('hidden');
+}
+
+function closeCompareModal() {
+    document.getElementById('compareModal').classList.add('hidden');
+}
+
+function clearCompareList() {
+    state.compareList = [];
+    persist();
+    syncCompareBadges();
+    renderCompareArena();
+    renderGrid();
+}
+
+function renderCompareArena() {
+    const body = document.getElementById('compareBody');
+    if (!body) return;
+    const isAr = state.lang === 'ar';
+    const selected = state.compareList.map(id => state.items.find(i => i.id === id)).filter(Boolean);
+
+    if (!selected.length) {
+        body.innerHTML = `
+            <div class="text-center py-10 space-y-3">
+                <p class="text-sm font-extrabold text-white">${isAr ? 'لم تختر أي أعمال للمقارنة بعد' : 'No titles selected for comparison yet'}</p>
+                <p class="text-xs text-slate-400 max-w-md mx-auto">${isAr ? 'اضغط على زر ⚖ في أي بطاقة أو داخل صفحة العمل لإضافة حتى 3 أعمال ومقارنتها جنباً إلى جنب.' : 'Tap the ⚖ button on any catalog card or inside a title modal to compare up to 3 titles side-by-side.'}</p>
+            </div>
+        `;
+        return;
+    }
+
+    const bestCrowd = Math.max(...selected.map(x => x.community));
+    const bestCritic = Math.max(...selected.map(x => getCriticAvg(x)));
+    const lowestFiller = Math.min(...selected.map(x => getHookAnalytics(x).fillerPct));
+
+    body.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-${selected.length} gap-3.5">
+            ${selected.map(item => {
+                const meta = CATEGORIES[item.cat] || CATEGORIES.all;
+                const title = isAr && item.arTitle ? item.arTitle : item.title;
+                const criticAvg = getCriticAvg(item);
+                const hook = getHookAnalytics(item);
+                const delta = Number((item.community - criticAvg).toFixed(1));
+                const fallback = posterFallbackSvg(meta.color);
+                const imgUrl = PosterEngine.cache[item.id] || SecurityShield.safeUrl(item.img) || fallback;
+                return `
+                <div class="glass-card rounded-2xl overflow-hidden border border-white/15 flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-36 bg-slate-900 keep-white">
+                            <img src="${imgUrl}" onerror="this.onerror=null;this.src='${fallback}'" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#080A0F] via-transparent to-black/30"></div>
+                            <button type="button" onclick="toggleCompareItem('${item.id}'); renderCompareArena();" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-slate-950/85 text-xs text-rose-300 border border-white/15">✕</button>
+                            <span class="absolute bottom-2 left-2.5 px-2 py-0.5 rounded-full text-[10px] font-extrabold" style="background:rgba(10,14,22,0.88); color:${meta.color};">${isAr ? meta.ar : meta.en} • ${item.year}</span>
+                        </div>
+                        <div class="p-3.5 space-y-2.5">
+                            <h4 class="text-sm font-extrabold text-white line-clamp-1">${SecurityShield.esc(title)}</h4>
+                            <div class="space-y-1.5 text-xs">
+                                <div class="flex justify-between items-center bg-slate-950/70 px-2.5 py-1.5 rounded-xl">
+                                    <span class="text-slate-400">${isAr ? 'الجمهور' : 'Community'}</span>
+                                    <span class="font-extrabold ${item.community === bestCrowd ? 'text-amber-300' : 'text-white'}">★ ${item.community.toFixed(1)} ${item.community === bestCrowd ? '👑' : ''}</span>
+                                </div>
+                                <div class="flex justify-between items-center bg-slate-950/70 px-2.5 py-1.5 rounded-xl">
+                                    <span class="text-slate-400">${isAr ? 'النقاد' : 'Critics Avg'}</span>
+                                    <span class="font-extrabold ${criticAvg === bestCritic ? 'text-cyan-300' : 'text-white'}">${criticAvg}/10 ${criticAvg === bestCritic ? '👑' : ''}</span>
+                                </div>
+                                <div class="flex justify-between items-center bg-slate-950/70 px-2.5 py-1.5 rounded-xl">
+                                    <span class="text-slate-400">${isAr ? 'فجوة الرأي' : 'Clash Delta'}</span>
+                                    <span class="font-extrabold ${delta >= 0 ? 'text-emerald-300' : 'text-rose-300'}">${delta >= 0 ? '+' : ''}${delta}</span>
+                                </div>
+                                <div class="flex justify-between items-center bg-slate-950/70 px-2.5 py-1.5 rounded-xl">
+                                    <span class="text-slate-400">${isAr ? 'نقطة الحماس' : 'Hook Point'}</span>
+                                    <span class="font-extrabold text-fuchsia-300">${hook.dynamicPoint}%</span>
+                                </div>
+                                <div class="flex justify-between items-center bg-slate-950/70 px-2.5 py-1.5 rounded-xl">
+                                    <span class="text-slate-400">${isAr ? 'نسبة التمطيط' : 'Filler Ratio'}</span>
+                                    <span class="font-extrabold ${hook.fillerPct === lowestFiller ? 'text-emerald-300' : 'text-slate-200'}">${hook.fillerPct}%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-3 pt-0">
+                        <button type="button" onclick="closeCompareModal(); openDetailModal('${item.id}')" class="w-full py-2 rounded-xl glass-pill text-xs font-extrabold text-cyan-300 hover:border-cyan-400/50">${isAr ? 'عرض التفاصيل' : 'Inspect Title'}</button>
+                    </div>
+                </div>
+                `;
+            }).join('')}
+        </div>
+    `;
+}
+
+function renderSimilarRecommendations(item) {
+    const box = document.getElementById('modalSimilarBox');
+    if (!box) return;
+    const t = I18N[state.lang];
+    const isAr = state.lang === 'ar';
+
+    const candidates = state.items.filter(other => other.id !== item.id).map(other => {
+        let score = 0;
+        if (item.universe && other.universe === item.universe) score += 50;
+        if (other.cat === item.cat) score += 25;
+        if (Math.abs(other.community - item.community) <= 0.4) score += 10;
+        if (Math.abs(other.year - item.year) <= 5) score += 5;
+        return { other, score };
+    }).sort((a, b) => b.score - a.score).slice(0, 3);
+
+    if (!candidates.length) {
+        box.innerHTML = '';
+        return;
+    }
+
+    box.innerHTML = `
+        <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-400">${t.similarHeading}</h4>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            ${candidates.map(({ other }) => {
+                const meta = CATEGORIES[other.cat] || CATEGORIES.all;
+                const oTitle = isAr && other.arTitle ? other.arTitle : other.title;
+                return `
+                <button type="button" onclick="openDetailModal('${other.id}')" class="glass-pill rounded-2xl p-2.5 text-left hover:border-cyan-400/45 transition flex flex-col justify-between gap-1">
+                    <div class="flex items-center justify-between gap-1">
+                        <span class="text-[10px] font-extrabold" style="color:${meta.color};">${isAr ? meta.ar : meta.en}</span>
+                        <span class="text-[10px] font-extrabold text-amber-300">★ ${other.community.toFixed(1)}</span>
+                    </div>
+                    <div class="text-xs font-extrabold text-white line-clamp-1">${SecurityShield.esc(oTitle)}</div>
+                </button>
+                `;
+            }).join('')}
+        </div>
+    `;
+}
+
+function openBackupModal() {
+    document.getElementById('backupModal').classList.remove('hidden');
+}
+
+function closeBackupModal() {
+    document.getElementById('backupModal').classList.add('hidden');
+}
+
+function exportArchiveJson() {
+    const payload = {
+        version: 'shadow-frame-v3',
+        exportedAt: new Date().toISOString(),
+        favorites: state.favorites,
+        statusMap: state.statusMap,
+        notesMap: state.notesMap,
+        progressMap: state.progressMap,
+        tastePicks: state.tastePicks,
+        tasteHandle: state.tasteHandle,
+        customItems: state.items.filter(i => i.id.startsWith('tt_custom_'))
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `shadow-frame-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast(state.lang === 'ar' ? 'تم تنزيل ملف النسخ الاحتياطي!' : 'Backup JSON exported!');
+}
+
+function importArchiveJson(e) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+        try {
+            const data = JSON.parse(String(reader.result || '{}'));
+            if (Array.isArray(data.favorites)) state.favorites = data.favorites;
+            if (data.statusMap && typeof data.statusMap === 'object') state.statusMap = data.statusMap;
+            if (data.notesMap && typeof data.notesMap === 'object') state.notesMap = data.notesMap;
+            if (data.progressMap && typeof data.progressMap === 'object') state.progressMap = data.progressMap;
+            if (data.tastePicks && typeof data.tastePicks === 'object') state.tastePicks = data.tastePicks;
+            if (typeof data.tasteHandle === 'string') state.tasteHandle = SecurityShield.cleanText(data.tasteHandle, 24);
+            if (Array.isArray(data.customItems)) {
+                const existingIds = new Set(state.items.map(i => i.id));
+                const fresh = data.customItems.filter(i => i && i.id && !existingIds.has(i.id));
+                state.items = [...fresh, ...state.items];
+            }
+            persist();
+            updateNavStyles();
+            renderCategoryPills();
+            renderGrid();
+            closeBackupModal();
+            showToast(state.lang === 'ar' ? 'تمت استعادة بياناتك بنجاح!' : 'Archive backup restored!');
+        } catch {
+            showToast(state.lang === 'ar' ? 'ملف JSON غير صالح' : 'Invalid backup JSON file');
+        }
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+}
+
+function resetDemoDataConfirm() {
+    localStorage.removeItem('sf_catalog_v64');
+    state.items = [...INITIAL_CATALOG];
+    persist();
+    resetPagination();
+    renderCategoryPills();
+    renderGrid();
+    closeBackupModal();
+    showToast(state.lang === 'ar' ? 'تمت استعادة الأرشيف الافتراضي' : 'Default catalog restored');
+}
+
+function initDynamicPwaManifest() {
+    try {
+        const manifest = {
+            name: 'SHADOW FRAME — Global Media Review Hub',
+            short_name: 'Shadow Frame',
+            start_url: './',
+            display: 'standalone',
+            background_color: '#080A0F',
+            theme_color: '#00F0FF',
+            icons: [{
+                src: "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="42" fill="#080A0F"/><polygon points="96,42 146,136 46,136" fill="none" stroke="#00F0FF" stroke-width="10"/></svg>'),
+                sizes: '192x192',
+                type: 'image/svg+xml'
+            }]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+        const link = document.getElementById('pwaManifestLink');
+        if (link) link.href = URL.createObjectURL(blob);
+    } catch { /* Ignore */ }
+}
+
+document.addEventListener('keydown', (e) => {
+    const tag = (e.target && e.target.tagName) || '';
+    const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+
+    if (e.key === 'Escape') {
+        closeDetailModal();
+        closeCategoriesModal();
+        closeAddModal();
+        closeAuthModal();
+        closeBlindFrameModal();
+        closeTasteCardModal();
+        closeCompareModal();
+        closeBackupModal();
+        return;
+    }
+
+    if (isTyping) return;
+
+    if (e.key === '/') {
+        e.preventDefault();
+        const wrap = document.getElementById('searchBarWrap');
+        if (wrap.classList.contains('hidden')) toggleSearchBar();
+        else document.getElementById('searchInput')?.focus();
+    } else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        const cards = document.querySelectorAll('#mediaGrid article');
+        if (!cards.length) return;
+        const step = e.key === 'ArrowRight' ? 1 : -1;
+        state.focusedCardIndex = Math.max(0, Math.min(cards.length - 1, state.focusedCardIndex + step));
+        cards.forEach((c, idx) => c.classList.toggle('card-focused', idx === state.focusedCardIndex));
+        cards[state.focusedCardIndex]?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    } else if (e.key === 'Enter' && state.focusedCardIndex >= 0) {
+        const cards = document.querySelectorAll('#mediaGrid article');
+        const targetCard = cards[state.focusedCardIndex];
+        const itemId = targetCard?.dataset?.itemId;
+        if (itemId) openDetailModal(itemId);
+    }
+});
+
+window.addEventListener('DOMContentLoaded', () => {
+    applyTheme();
+    initDynamicPwaManifest();
+    updateNavStyles();
+    applyLanguage();
+    mergeTmdbCatalog();
+});
+</script>
+</body>
+</html>
