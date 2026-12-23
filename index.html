@@ -6,10 +6,14 @@
     <!-- Content Security Policy: permits Tailwind CDN, Google Fonts, and trusted poster/API endpoints -->
     <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; connect-src 'self' https://api.tvmaze.com https://api.jikan.moe https://en.wikipedia.org https://openlibrary.org https://covers.openlibrary.org;">
     <meta name="theme-color" content="#080A0F" id="themeColorMeta">
+    <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Shadow Frame">
-    <link id="pwaManifestLink" rel="manifest" href="">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <meta name="description" content="Shadow Frame — Unified critic and community review & rating hub for Games, Movies, Series, Anime, and Books with cross-media timelines, spoiler shields, and taste cards.">
     <meta name="keywords" content="Shadow Frame, SHADOW FRAME, reviews, ratings, games, movies, series, anime, books, critic scores, spoiler shield">
     <meta name="robots" content="index, follow">
@@ -22,6 +26,7 @@
       "name": "Shadow Frame",
       "alternateName": ["SHADOW FRAME", "Shadow Frame Reviews", "SHADOW FRAME — Global Media Review Hub"],
       "url": "https://shadowframehub.github.io/",
+      "image": "https://shadowframehub.github.io/og-image.png",
       "description": "Unified critic and community review & rating hub for Games, Movies, Series, Anime, and Books.",
       "inLanguage": ["en", "ar"]
     }
@@ -32,6 +37,12 @@
     <meta property="og:title" content="Shadow Frame — Every World. Every Score. One Frame.">
     <meta property="og:description" content="Compare global critic benchmarks against community consensus across Games, Movies, Series, Anime, and Books.">
     <meta property="og:url" content="https://shadowframehub.github.io/">
+    <meta property="og:image" content="https://shadowframehub.github.io/og-image.png">
+    <meta property="og:image:secure_url" content="https://shadowframehub.github.io/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Shadow Frame — Every World. Every Score. One Frame.">
     <meta property="og:locale" content="en_US">
     <meta property="og:locale:alternate" content="ar_AR">
     
@@ -40,6 +51,8 @@
     <meta name="twitter:url" content="https://shadowframehub.github.io/">
     <meta name="twitter:title" content="Shadow Frame — Every World. Every Score. One Frame.">
     <meta name="twitter:description" content="Unified critic and community review & rating hub for Games, Movies, Series, Anime, and Books.">
+    <meta name="twitter:image" content="https://shadowframehub.github.io/og-image.png">
+    <meta name="twitter:image:alt" content="Shadow Frame — Every World. Every Score. One Frame.">
     <title>SHADOW FRAME — Global Media Review Hub</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -3310,25 +3323,16 @@ function resetDemoDataConfirm() {
     showToast(state.lang === 'ar' ? 'تمت استعادة الأرشيف الافتراضي' : 'Default catalog restored');
 }
 
-function initDynamicPwaManifest() {
-    try {
-        const manifest = {
-            name: 'SHADOW FRAME — Global Media Review Hub',
-            short_name: 'Shadow Frame',
-            start_url: './',
-            display: 'standalone',
-            background_color: '#080A0F',
-            theme_color: '#00F0FF',
-            icons: [{
-                src: "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="42" fill="#080A0F"/><polygon points="96,42 146,136 46,136" fill="none" stroke="#00F0FF" stroke-width="10"/></svg>'),
-                sizes: '192x192',
-                type: 'image/svg+xml'
-            }]
-        };
-        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-        const link = document.getElementById('pwaManifestLink');
-        if (link) link.href = URL.createObjectURL(blob);
-    } catch { /* Ignore */ }
+function registerServiceWorker() {
+    if (!('serviceWorker' in navigator)) return;
+    const isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+    if (location.protocol !== 'https:' && !isLocal) return;
+    const register = () => {
+        navigator.serviceWorker.register('/sw.js', { scope: '/' })
+            .catch(err => console.warn('Service worker registration failed:', err));
+    };
+    if (document.readyState === 'complete') register();
+    else window.addEventListener('load', register, { once: true });
 }
 
 document.addEventListener('keydown', (e) => {
@@ -3372,7 +3376,7 @@ document.addEventListener('keydown', (e) => {
 
 window.addEventListener('DOMContentLoaded', () => {
     applyTheme();
-    initDynamicPwaManifest();
+    registerServiceWorker();
     updateNavStyles();
     applyLanguage();
     mergeTmdbCatalog();
