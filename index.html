@@ -13,7 +13,7 @@
     <meta name="description" content="Shadow Frame — Unified critic and community review & rating hub for Games, Movies, Series, Anime, and Books with cross-media timelines, spoiler shields, and taste cards.">
     <meta name="keywords" content="Shadow Frame, SHADOW FRAME, reviews, ratings, games, movies, series, anime, books, critic scores, spoiler shield">
     <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://mohammedalshalby25-eng.github.io/SHADOW-FRAME-website/">
+    <link rel="canonical" href="https://shadowframehub.github.io/">
     <meta name="google-site-verification" content="nE5wWN7x9UEvtviAlxE0zGVGPQTW5-EV9QDP4fUmRYY" />
     <script type="application/ld+json">
     {
@@ -21,7 +21,7 @@
       "@type": "WebSite",
       "name": "Shadow Frame",
       "alternateName": ["SHADOW FRAME", "Shadow Frame Reviews", "SHADOW FRAME — Global Media Review Hub"],
-      "url": "https://mohammedalshalby25-eng.github.io/SHADOW-FRAME-website/",
+      "url": "https://shadowframehub.github.io/",
       "description": "Unified critic and community review & rating hub for Games, Movies, Series, Anime, and Books.",
       "inLanguage": ["en", "ar"]
     }
@@ -31,12 +31,13 @@
     <meta property="og:site_name" content="Shadow Frame">
     <meta property="og:title" content="Shadow Frame — Every World. Every Score. One Frame.">
     <meta property="og:description" content="Compare global critic benchmarks against community consensus across Games, Movies, Series, Anime, and Books.">
-    <meta property="og:url" content="https://mohammedalshalby25-eng.github.io/SHADOW-FRAME-website/">
+    <meta property="og:url" content="https://shadowframehub.github.io/">
     <meta property="og:locale" content="en_US">
     <meta property="og:locale:alternate" content="ar_AR">
     
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://shadowframehub.github.io/">
     <meta name="twitter:title" content="Shadow Frame — Every World. Every Score. One Frame.">
     <meta name="twitter:description" content="Unified critic and community review & rating hub for Games, Movies, Series, Anime, and Books.">
     <title>SHADOW FRAME — Global Media Review Hub</title>
@@ -326,7 +327,7 @@
                 <div class="flex items-center gap-2">
                     <span id="sectionAccentBar" class="w-1.5 h-5 rounded-full bg-cyan-400"></span>
                     <h2 id="activeCategoryHeading" class="text-base sm:text-lg font-extrabold text-white">All</h2>
-                    <span id="catalogCountBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold glass-pill text-slate-300">64</span>
+                    <span id="catalogCountBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold glass-pill text-slate-300">—</span>
                 </div>
 
                 <div class="flex items-center gap-1.5 flex-wrap justify-end">
@@ -374,7 +375,7 @@
             <div class="flex items-center gap-2">
                 <span class="font-bold text-slate-200">SHADOW FRAME</span>
                 <span>•</span>
-                <span id="footerTotalCount">64 Titles • All 6 Features Active</span>
+                <span id="footerTotalCount">All 6 Features Active</span>
             </div>
             <div class="glass-pill px-3.5 py-1.5 rounded-full flex items-center gap-2 text-emerald-400 font-bold">
                 <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -1046,6 +1047,109 @@ const INITIAL_CATALOG = [
 // ============================================================================
 // 4. APPLICATION STATE & PERSISTENCE (Step 2: Pagination State Included)
 // ============================================================================
+const SAFE_ID_RE = /^[a-zA-Z0-9_-]+$/;
+const BLOCKED_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+const VALID_MEDIA_CATS = ['games', 'movies', 'series', 'anime', 'books'];
+const VALID_STATUSES = new Set(['playing', 'completed', 'planned']);
+
+function isPlainObject(v) {
+    return Boolean(v) && typeof v === 'object' && !Array.isArray(v);
+}
+
+function safeJsonParse(raw, fallback) {
+    if (raw === null || raw === undefined || raw === '') return fallback;
+    try {
+        const parsed = JSON.parse(raw);
+        return parsed === null || parsed === undefined ? fallback : parsed;
+    } catch {
+        return fallback;
+    }
+}
+
+function cloneCatalog(list) {
+    return list.map(item => ({
+        ...item,
+        links: Array.isArray(item.links) ? [...item.links] : [],
+        hookVotes: item.hookVotes ? { ...item.hookVotes } : { instant: 50, buildUp: 25, slowBurn: 15 },
+        critics: Array.isArray(item.critics) ? item.critics.map(c => ({ ...c })) : [],
+        reviews: Array.isArray(item.reviews) ? item.reviews.map(r => ({ ...r })) : []
+    }));
+}
+
+function displayYear(year) {
+    const y = Number(year);
+    return Number.isFinite(y) && y > 0 ? String(y) : '—';
+}
+
+function formatScore(val) {
+    const n = Number(val);
+    return Number.isFinite(n) && n > 0 ? n.toFixed(1) : 'NR';
+}
+
+function sanitizeReview(r) {
+    if (!isPlainObject(r)) return null;
+    const user = SecurityShield.cleanText(r.user || 'Shadow Member', 28) || 'Shadow Member';
+    const rawScore = Number(r.score);
+    if (!Number.isFinite(rawScore)) return null;
+    const score = Number(Math.min(10, Math.max(0, rawScore)).toFixed(1));
+    const spoilerAt = Math.min(100, Math.max(0, parseInt(r.spoilerAt, 10) || 0));
+    const text = SecurityShield.cleanText(r.text || '', 280);
+    if (!text) return null;
+    return { user, score, spoilerAt, text };
+}
+
+function computeItemCommunity(baseRating, userReviews) {
+    const base = Number.isFinite(Number(baseRating)) && Number(baseRating) > 0 ? Number(baseRating) : 0;
+    const valid = Array.isArray(userReviews)
+        ? userReviews.filter(r => r && Number.isFinite(Number(r.score)) && Number(r.score) > 0)
+        : [];
+    if (!valid.length) return Number(base.toFixed(1));
+    const sum = valid.reduce((acc, r) => acc + Number(r.score), 0);
+    if (base > 0) return Number(((base * 10 + sum) / (10 + valid.length)).toFixed(1));
+    return Number((sum / valid.length).toFixed(1));
+}
+
+function loadInitialItemsAndTmdbReviews() {
+    const rawSavedReviews = safeJsonParse(localStorage.getItem('sf_tmdb_reviews_v64'), {});
+    const tmdbUserReviews = {};
+    if (isPlainObject(rawSavedReviews)) {
+        Object.entries(rawSavedReviews).forEach(([k, arr]) => {
+            if (BLOCKED_KEYS.has(k) || !k.startsWith('tmdb_') || !SAFE_ID_RE.test(k) || !Array.isArray(arr)) return;
+            const cleaned = arr.map(sanitizeReview).filter(r => r && r.score > 0);
+            if (cleaned.length) tmdbUserReviews[k] = cleaned;
+        });
+    }
+
+    const storedCatalog = safeJsonParse(localStorage.getItem('sf_catalog_v64'), null);
+    if (!Array.isArray(storedCatalog) || !storedCatalog.length) {
+        return { items: cloneCatalog(INITIAL_CATALOG), tmdbUserReviews };
+    }
+
+    const nonTmdb = [];
+    storedCatalog.forEach(entry => {
+        if (!isPlainObject(entry) || typeof entry.id !== 'string' || !entry.id) return;
+        if (entry.id.startsWith('tmdb_')) {
+            if (SAFE_ID_RE.test(entry.id) && Array.isArray(entry.reviews)) {
+                const migrated = entry.reviews
+                    .filter(r => r && r.user !== 'TMDB Sync')
+                    .map(sanitizeReview)
+                    .filter(r => r && r.score > 0);
+                if (migrated.length && !tmdbUserReviews[entry.id]) {
+                    tmdbUserReviews[entry.id] = migrated;
+                }
+            }
+            return;
+        }
+        if (!entry.title || !CATEGORIES[entry.cat] || entry.cat === 'all') return;
+        nonTmdb.push(entry);
+    });
+
+    const items = nonTmdb.length ? nonTmdb : cloneCatalog(INITIAL_CATALOG);
+    return { items, tmdbUserReviews };
+}
+
+const _initData = loadInitialItemsAndTmdbReviews();
+
 let state = {
     lang: localStorage.getItem('sf_lang') || 'en',
     theme: localStorage.getItem('sf_theme') || 'dark',
@@ -1058,17 +1162,19 @@ let state = {
     currentPage: 1,
     loadedPages: 1,
     hero2x3Open: false,
-    items: JSON.parse(localStorage.getItem('sf_catalog_v64') || 'null') || INITIAL_CATALOG,
-    favorites: JSON.parse(localStorage.getItem('sf_favs_v64') || '["tt_bb","tt_witcher_game","tt_arcane","tt_darkknight","tt_aot","tt_dune_book"]'),
-    statusMap: JSON.parse(localStorage.getItem('sf_status_v64') || '{"tt_bb":"completed","tt_elden":"playing","tt_dune_mov":"completed","tt_aot":"completed","tt_severance":"playing"}'),
-    notesMap: JSON.parse(localStorage.getItem('sf_notes_v64') || '{}'),
-    compareList: JSON.parse(localStorage.getItem('sf_compare_v64') || '[]'),
-    clashVotes: JSON.parse(localStorage.getItem('sf_clash_v64') || '{}'),
-    hookVotesMap: JSON.parse(localStorage.getItem('sf_hook_v64') || '{}'),
-    progressMap: JSON.parse(localStorage.getItem('sf_prog_v64') || '{}'),
-    tastePicks: JSON.parse(localStorage.getItem('sf_taste_v64') || '{"games":"tt_witcher_game","movies":"tt_darkknight","series":"tt_bb","anime":"tt_aot","books":"tt_dune_book"}'),
+    items: _initData.items,
+    tmdbUserReviews: _initData.tmdbUserReviews,
+    tmdbUpdatedAt: '',
+    favorites: safeJsonParse(localStorage.getItem('sf_favs_v64'), ['tt_bb','tt_witcher_game','tt_arcane','tt_darkknight','tt_aot','tt_dune_book']),
+    statusMap: safeJsonParse(localStorage.getItem('sf_status_v64'), { tt_bb:'completed', tt_elden:'playing', tt_dune_mov:'completed', tt_aot:'completed', tt_severance:'playing' }),
+    notesMap: safeJsonParse(localStorage.getItem('sf_notes_v64'), {}),
+    compareList: safeJsonParse(localStorage.getItem('sf_compare_v64'), []),
+    clashVotes: safeJsonParse(localStorage.getItem('sf_clash_v64'), {}),
+    hookVotesMap: safeJsonParse(localStorage.getItem('sf_hook_v64'), {}),
+    progressMap: safeJsonParse(localStorage.getItem('sf_prog_v64'), {}),
+    tastePicks: safeJsonParse(localStorage.getItem('sf_taste_v64'), { games:'tt_witcher_game', movies:'tt_darkknight', series:'tt_bb', anime:'tt_aot', books:'tt_dune_book' }),
     tasteHandle: localStorage.getItem('sf_taste_handle') || '@ShadowCurator',
-    user: JSON.parse(localStorage.getItem('sf_user_v64') || 'null'),
+    user: safeJsonParse(localStorage.getItem('sf_user_v64'), null),
     activeItemId: null,
     focusedCardIndex: -1,
     blindCategory: 'all',
@@ -1079,9 +1185,11 @@ let state = {
 
 function persist() {
     try {
+        const nonTmdbItems = state.items.filter(i => i && !String(i.id || '').startsWith('tmdb_'));
         localStorage.setItem('sf_lang', state.lang);
         localStorage.setItem('sf_theme', state.theme);
-        localStorage.setItem('sf_catalog_v64', JSON.stringify(state.items));
+        localStorage.setItem('sf_catalog_v64', JSON.stringify(nonTmdbItems));
+        localStorage.setItem('sf_tmdb_reviews_v64', JSON.stringify(state.tmdbUserReviews || {}));
         localStorage.setItem('sf_favs_v64', JSON.stringify(state.favorites));
         localStorage.setItem('sf_status_v64', JSON.stringify(state.statusMap));
         localStorage.setItem('sf_notes_v64', JSON.stringify(state.notesMap));
@@ -1107,8 +1215,44 @@ function showToast(msg) {
 // ============================================================================
 // 5. VIEWPORT-THROTTLED POSTER ENGINE
 // ============================================================================
+function itemNeedsAutoPoster(item) {
+    if (!item || String(item.id || '').startsWith('tmdb_')) return false;
+    if (PosterEngine.cache[item.id]) return false;
+    return !SecurityShield.safeUrl(item.img);
+}
+
+function getItemImageCandidates(item, fallback) {
+    const isTmdb = String(item?.id || '').startsWith('tmdb_');
+    const cached = (!isTmdb && item?.id) ? SecurityShield.safeUrl(PosterEngine.cache[item.id]) : '';
+    const backdrop = SecurityShield.safeUrl(item?.backdrop);
+    const poster = SecurityShield.safeUrl(item?.poster);
+    const rawImg = SecurityShield.safeUrl(item?.img);
+    const ordered = isTmdb
+        ? [backdrop, poster, rawImg].filter(Boolean)
+        : [cached, rawImg, backdrop, poster].filter(Boolean);
+    const unique = [...new Set(ordered)];
+    return {
+        primary: unique[0] || fallback,
+        fallbackPoster: unique[1] || '',
+        fallbackSvg: fallback
+    };
+}
+
+function handleImgFallback(imgEl) {
+    if (!imgEl) return;
+    const nextPoster = imgEl.dataset.fallbackPoster || '';
+    const svgFallback = imgEl.dataset.fallbackSvg || '';
+    if (nextPoster && imgEl.dataset.triedPoster !== '1') {
+        imgEl.dataset.triedPoster = '1';
+        imgEl.src = nextPoster;
+        return;
+    }
+    imgEl.onerror = null;
+    if (svgFallback) imgEl.src = svgFallback;
+}
+
 const PosterEngine = {
-    cache: JSON.parse(localStorage.getItem('sf_poster_cache_v64') || '{}'),
+    cache: safeJsonParse(localStorage.getItem('sf_poster_cache_v64'), {}),
     queue: [],
     activeWorkers: 0,
     maxWorkers: 2,
@@ -1122,6 +1266,7 @@ const PosterEngine = {
                 const img = entry.target;
                 this.observer.unobserve(img);
                 const id = img.dataset.itemId;
+                if (!id || String(id).startsWith('tmdb_')) return;
                 const title = img.dataset.title;
                 const cat = img.dataset.cat;
                 if (this.cache[id]) {
@@ -1132,7 +1277,7 @@ const PosterEngine = {
                 this.drainQueue();
             });
         }, { rootMargin: '140px' });
-        document.querySelectorAll('img[data-item-id]').forEach(img => this.observer.observe(img));
+        document.querySelectorAll('img[data-item-id][data-needs-poster="1"]').forEach(img => this.observer.observe(img));
     },
     drainQueue() {
         while (this.activeWorkers < this.maxWorkers && this.queue.length > 0) {
@@ -1147,6 +1292,7 @@ const PosterEngine = {
         }
     },
     async fetchCover({ id, title, cat, img }) {
+        if (!id || String(id).startsWith('tmdb_')) return;
         try {
             let foundUrl = '';
             const q = encodeURIComponent(title);
@@ -1293,7 +1439,7 @@ function buildCategoryCardsHtml(closeOnSelect = false) {
         const active = state.category === key && state.navTab === 'home';
         const afterClick = closeOnSelect ? 'closeCategoriesModal();' : '';
         return `
-        <button type="button" onclick="selectCategory('${key}'); ${afterClick}" class="glass-pill rounded-2xl p-3.5 text-left hover:scale-[1.02] transition flex flex-col justify-between gap-2" style="border-color:${active ? meta.color : meta.color + '44'}; box-shadow:${active ? '0 0 16px ' + meta.color + '33' : 'none'};">
+        <button type="button" onclick="selectCategory('${key}'); ${afterClick}" class="glass-pill rounded-2xl p-3.5 text-start hover:scale-[1.02] transition flex flex-col justify-between gap-2" style="border-color:${active ? meta.color : meta.color + '44'}; box-shadow:${active ? '0 0 16px ' + meta.color + '33' : 'none'};">
             <span class="w-2.5 h-2.5 rounded-full" style="background:${meta.color}; box-shadow:0 0 8px ${meta.color};"></span>
             <div>
                 <div class="text-xs sm:text-sm font-extrabold text-white">${SecurityShield.esc(label)}</div>
@@ -1321,9 +1467,9 @@ function renderCategoryPills() {
         const label = state.lang === 'ar' ? meta.ar : meta.en;
         const glowStyle = active
             ? `border-color:${meta.color}; background:rgba(16,20,30,0.92); box-shadow:0 0 18px ${meta.color}44; color:#FFFFFF;`
-            : `color:#CBD5E1;`;
+            : '';
         return `
-            <button type="button" onclick="selectCategory('${key}')" style="${glowStyle}" class="glass-pill px-3.5 py-2 rounded-2xl text-xs font-extrabold flex items-center gap-2 shrink-0">
+            <button type="button" onclick="selectCategory('${key}')" style="${glowStyle}" class="glass-pill ${active ? '' : 'text-slate-300'} px-3.5 py-2 rounded-2xl text-xs font-extrabold flex items-center gap-2 shrink-0">
                 <span class="w-2 h-2 rounded-full" style="background:${meta.color}; box-shadow:0 0 8px ${meta.color};"></span>
                 <span>${SecurityShield.esc(label)}</span>
             </button>
@@ -1341,7 +1487,7 @@ function getFilteredItems() {
     }
     if (state.statusFilter !== 'all') {
         if (state.statusFilter === 'gems') {
-            list = list.filter(i => (i.community - getCriticAvg(i)) >= 0.7);
+            list = list.filter(i => i.community > 0 && getCriticAvg(i) > 0 && (i.community - getCriticAvg(i)) >= 0.7);
         } else {
             list = list.filter(i => state.statusMap[i.id] === state.statusFilter);
         }
@@ -1353,14 +1499,14 @@ function getFilteredItems() {
             (i.arTitle && i.arTitle.toLowerCase().includes(q)) ||
             (i.universe && i.universe.toLowerCase().includes(q)) ||
             i.cat.toLowerCase().includes(q) ||
-            String(i.year).includes(q)
+            String(i.year || '').includes(q)
         );
     }
     if (state.sort === 'critics') list.sort((a, b) => getCriticAvg(b) - getCriticAvg(a));
     else if (state.sort === 'community') list.sort((a, b) => b.community - a.community);
     else if (state.sort === 'delta') list.sort((a, b) => Math.abs(b.community - getCriticAvg(b)) - Math.abs(a.community - getCriticAvg(a)));
     else if (state.sort === 'universe') list.sort((a, b) => (b.links?.length || 0) - (a.links?.length || 0));
-    else if (state.sort === 'year') list.sort((a, b) => b.year - a.year);
+    else if (state.sort === 'year') list.sort((a, b) => (b.year || 0) - (a.year || 0));
     return list;
 }
 
@@ -1381,8 +1527,16 @@ function renderGrid() {
 
         const footerCount = document.getElementById('footerTotalCount');
         if (footerCount) {
-            footerCount.textContent = `${state.items.length} Titles • All 6 Features Active`;
+            const syncDate = state.tmdbUpdatedAt && !Number.isNaN(Date.parse(state.tmdbUpdatedAt))
+                ? ` • TMDB: ${new Date(state.tmdbUpdatedAt).toISOString().slice(0, 10)}`
+                : '';
+            footerCount.textContent = state.lang === 'ar'
+                ? `${state.items.length} عمل • 6 ميزات فعّالة${syncDate}`
+                : `${state.items.length} Titles • All 6 Features Active${syncDate}`;
         }
+
+        renderHeroStats();
+        syncCompareBadges();
 
         if (!allItems.length) {
             grid.innerHTML = '';
@@ -1395,9 +1549,6 @@ function renderGrid() {
         const startIdx = (state.currentPage - 1) * state.pageSize;
         const endIdx = Math.min(allItems.length, state.loadedPages * state.pageSize);
         const items = allItems.slice(startIdx, endIdx);
-
-        renderHeroStats();
-        syncCompareBadges();
 
         grid.innerHTML = items.map((item, cardIdx) => {
             const meta = CATEGORIES[item.cat] || CATEGORIES.all;
@@ -1413,7 +1564,8 @@ function renderGrid() {
             };
             const hasUniverse = item.links && item.links.length > 1;
             const fallback = posterFallbackSvg(meta.color);
-            const resolvedImg = PosterEngine.cache[item.id] || SecurityShield.safeUrl(item.img) || fallback;
+            const imgInfo = getItemImageCandidates(item, fallback);
+            const needsAutoPoster = itemNeedsAutoPoster(item);
             const hookInfo = getHookAnalytics(item);
             const isSlowBurn = hookInfo.dynamicPoint >= 35;
             const hookCardBadge = isSlowBurn
@@ -1426,7 +1578,7 @@ function renderGrid() {
             return `
             <article data-card-idx="${cardIdx}" data-item-id="${item.id}" onclick="openDetailModal('${item.id}')" class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between cursor-pointer hover:border-white/25 transition-all group ${state.focusedCardIndex === cardIdx ? 'card-focused' : ''}">
                 <div class="relative h-48 w-full poster-skeleton overflow-hidden keep-white">
-                    <img data-item-id="${item.id}" data-title="${SecurityShield.esc(item.title)}" data-cat="${item.cat}" src="${resolvedImg}" onerror="this.onerror=null;this.src='${fallback}'" alt="${SecurityShield.esc(displayTitle)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <img data-item-id="${SecurityShield.esc(item.id)}" data-needs-poster="${needsAutoPoster ? '1' : '0'}" data-title="${SecurityShield.esc(item.title)}" data-cat="${item.cat}" data-fallback-poster="${SecurityShield.esc(imgInfo.fallbackPoster)}" data-fallback-svg="${imgInfo.fallbackSvg}" src="${SecurityShield.esc(imgInfo.primary)}" onerror="handleImgFallback(this)" alt="${SecurityShield.esc(displayTitle)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                     <div class="absolute inset-0 bg-gradient-to-t from-[#080A0F] via-[#080A0F]/35 to-black/30"></div>
 
                     <div class="absolute top-3 inset-x-3 flex items-center justify-between gap-2">
@@ -1447,11 +1599,11 @@ function renderGrid() {
                     </div>
 
                     <div class="absolute bottom-2.5 inset-x-3 flex items-center justify-between gap-2">
-                        <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-slate-950/85 border border-amber-400/40 text-amber-300 shrink-0">★ ${item.community.toFixed(1)}</span>
+                        <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-slate-950/85 border border-amber-400/40 text-amber-300 shrink-0">${item.community > 0 ? '★ ' + item.community.toFixed(1) : 'NR'}</span>
                         <div class="px-3 py-1 rounded-full bg-slate-950/80 border border-white/15 max-w-[58%] text-center">
                             <span class="block text-xs font-extrabold text-white truncate">${SecurityShield.esc(displayTitle)}</span>
                         </div>
-                        <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-950/85 border border-white/10 text-slate-300 shrink-0">${item.year}</span>
+                        <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-950/85 border border-white/10 text-slate-300 shrink-0">${displayYear(item.year)}</span>
                     </div>
                 </div>
 
@@ -1493,8 +1645,12 @@ function openDetailModal(id) {
     const fallback = posterFallbackSvg(meta.color);
 
     const coverEl = document.getElementById('modalCoverImg');
-    coverEl.src = PosterEngine.cache[item.id] || SecurityShield.safeUrl(item.img) || fallback;
-    coverEl.onerror = function() { this.src = fallback; };
+    const imgInfo = getItemImageCandidates(item, fallback);
+    coverEl.dataset.triedPoster = '0';
+    coverEl.dataset.fallbackPoster = imgInfo.fallbackPoster;
+    coverEl.dataset.fallbackSvg = imgInfo.fallbackSvg;
+    coverEl.onerror = function() { handleImgFallback(this); };
+    coverEl.src = imgInfo.primary;
 
     const catBadge = document.getElementById('modalCatBadge');
     catBadge.textContent = state.lang === 'ar' ? meta.ar : meta.en;
@@ -1502,7 +1658,7 @@ function openDetailModal(id) {
     catBadge.style.color = meta.color;
     catBadge.style.border = `1px solid ${meta.color}66`;
 
-    document.getElementById('modalYearBadge').textContent = item.year;
+    document.getElementById('modalYearBadge').textContent = displayYear(item.year);
     document.getElementById('modalTitle').textContent = displayTitle;
     document.getElementById('modalSynopsis').textContent = displayDesc;
     updateModalFavButton();
@@ -1555,7 +1711,10 @@ function renderClashRadar(item) {
 
     let badgeText = state.lang === 'ar' ? 'توافق متوازن' : 'Balanced Consensus';
     let badgeClass = 'bg-cyan-400/15 text-cyan-300 border-cyan-400/40';
-    if (delta >= 0.7) {
+    if (criticAvg === 0 && crowdAvg === 0) {
+        badgeText = state.lang === 'ar' ? '⏳ لم يُقيّم بعد' : '⏳ Unrated Yet';
+        badgeClass = 'bg-slate-500/15 text-slate-300 border-slate-400/40';
+    } else if (delta >= 0.7) {
         badgeText = state.lang === 'ar' ? '💎 جوهرة مظلومة' : '💎 Hidden Gem';
         badgeClass = 'bg-emerald-400/15 text-emerald-300 border-emerald-400/40';
     } else if (delta <= -0.7) {
@@ -1583,7 +1742,7 @@ function renderClashRadar(item) {
             <div class="bg-slate-950/70 rounded-xl p-2.5 border border-white/5">
                 <div class="flex justify-between font-bold text-slate-300 mb-1">
                     <span>${t.criticsLbl}</span>
-                    <span class="text-white">${criticAvg}/10</span>
+                    <span class="text-white">${criticAvg > 0 ? criticAvg + '/10' : 'NR'}</span>
                 </div>
                 <div class="h-2 rounded-full bg-slate-800 overflow-hidden">
                     <div class="h-full bg-cyan-400 rounded-full" style="width:${criticAvg * 10}%"></div>
@@ -1592,7 +1751,7 @@ function renderClashRadar(item) {
             <div class="bg-slate-950/70 rounded-xl p-2.5 border border-white/5">
                 <div class="flex justify-between font-bold text-slate-300 mb-1">
                     <span>${t.crowdLbl}</span>
-                    <span class="text-amber-300">${crowdAvg}/10</span>
+                    <span class="text-amber-300">${crowdAvg > 0 ? crowdAvg + '/10' : 'NR'}</span>
                 </div>
                 <div class="h-2 rounded-full bg-slate-800 overflow-hidden">
                     <div class="h-full bg-amber-400 rounded-full" style="width:${crowdAvg * 10}%"></div>
@@ -1645,9 +1804,9 @@ function renderHookMeter(item) {
         <div class="bg-slate-950/70 rounded-xl p-3 border border-white/5 space-y-2">
             <div class="flex items-center justify-between text-[11px] font-bold">
                 <span class="text-slate-300">${t.hookMarkerLbl}: <strong class="text-fuchsia-300">${h.dynamicPoint}%</strong></span>
-                <span class="text-slate-400">0% ──────── 100%</span>
+                <span dir="ltr" class="text-slate-400">0% ──────── 100%</span>
             </div>
-            <div class="relative h-3 rounded-full bg-slate-800">
+            <div dir="ltr" class="relative h-3 rounded-full bg-slate-800">
                 <div class="h-full rounded-full" style="width:100%; background:linear-gradient(90deg, #10B981 0%, #D946EF 50%, #F59E0B 100%); opacity:0.85;"></div>
                 <div style="left:calc(${h.dynamicPoint}% - 11px);" class="absolute -top-1.5 w-6 h-6 rounded-full bg-slate-950 border-2 border-fuchsia-400 flex items-center justify-center text-[11px]">⚡</div>
             </div>
@@ -1716,14 +1875,14 @@ function renderUniverseTimeline(item) {
                 const eTitle = state.lang === 'ar' && entry.arTitle ? entry.arTitle : entry.title;
                 const eCat = state.lang === 'ar' ? meta.ar : meta.en;
                 return `
-                <button type="button" onclick="openDetailModal('${entry.id}')" class="text-left rounded-2xl p-3 border transition flex flex-col justify-between gap-1.5 ${isCurrent ? 'bg-cyan-400/15 border-cyan-400' : 'bg-slate-950/70 border-white/10 hover:border-white/30'}">
+                <button type="button" onclick="openDetailModal('${entry.id}')" class="text-start rounded-2xl p-3 border transition flex flex-col justify-between gap-1.5 ${isCurrent ? 'bg-cyan-400/15 border-cyan-400' : 'bg-slate-950/70 border-white/10 hover:border-white/30'}">
                     <div class="flex flex-wrap items-center gap-1">
                         <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full" style="background:${meta.color}22; color:${meta.color};">${SecurityShield.esc(eCat)}</span>
                         ${entry.startHere ? `<span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300">${t.startHere}</span>` : ''}
                         ${isPeak ? `<span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300">👑 ${t.peakEntry}</span>` : ''}
                     </div>
                     <div class="text-xs font-extrabold text-white line-clamp-1">${SecurityShield.esc(eTitle)}</div>
-                    <div class="text-[11px] font-bold text-slate-400">${entry.year} • ★ ${entry.community.toFixed(1)}</div>
+                    <div class="text-[11px] font-bold text-slate-400">${displayYear(entry.year)} • ${entry.community > 0 ? '★ ' + entry.community.toFixed(1) : 'NR'}</div>
                 </button>
                 `;
             }).join('')}
@@ -1779,7 +1938,7 @@ function renderReviews(item) {
                 <span class="text-xs font-extrabold text-white">${SecurityShield.esc(r.user)}</span>
                 <div class="flex items-center gap-1.5">
                     ${badge}
-                    <span class="text-xs font-extrabold text-amber-300">★ ${Number(r.score).toFixed(1)}</span>
+                    <span class="text-xs font-extrabold text-amber-300">${Number(r.score) > 0 ? '★ ' + Number(r.score).toFixed(1) : 'NR'}</span>
                 </div>
             </div>
             <div class="relative">
@@ -1818,8 +1977,22 @@ function submitReview(e) {
     const text = SecurityShield.cleanText(document.getElementById('revComment').value, 280);
     if (!text) return;
 
-    item.reviews.unshift({ user: author, score, spoilerAt, text });
-    item.community = Number(((item.community * 10 + score) / 11).toFixed(1));
+    const newReview = { user: author, score: Number(score.toFixed(1)), spoilerAt, text };
+    if (String(item.id).startsWith('tmdb_')) {
+        if (!Array.isArray(state.tmdbUserReviews[item.id])) state.tmdbUserReviews[item.id] = [];
+        state.tmdbUserReviews[item.id].unshift(newReview);
+        const base = Number.isFinite(Number(item.baseCommunity)) ? Number(item.baseCommunity) : item.community;
+        item.reviews = [
+            ...state.tmdbUserReviews[item.id],
+            { user: 'TMDB Sync', score: base, spoilerAt: 0, text: 'Synced automatically from TMDB catalog.' }
+        ];
+        item.community = computeItemCommunity(base, state.tmdbUserReviews[item.id]);
+    } else {
+        item.reviews.unshift({ ...newReview, _user: true });
+        if (!Number.isFinite(Number(item.baseCommunity))) item.baseCommunity = item.community;
+        const userReviews = item.reviews.filter(r => r && r._user);
+        item.community = computeItemCommunity(item.baseCommunity, userReviews);
+    }
     persist();
     document.getElementById('revComment').value = '';
     openDetailModal(item.id);
@@ -1895,10 +2068,19 @@ function clearSearch() {
 
 function resetToHome() {
     state.category = 'all';
+    state.statusFilter = 'all';
     state.navTab = 'home';
     state.search = '';
     resetPagination();
-    document.getElementById('searchInput').value = '';
+    const sel = document.getElementById('statusFilterSelect');
+    if (sel) sel.value = 'all';
+    const si = document.getElementById('searchInput');
+    if (si) si.value = '';
+    const ss = document.getElementById('searchSuggestions');
+    if (ss) {
+        ss.classList.add('hidden');
+        ss.innerHTML = '';
+    }
     document.getElementById('searchBarWrap').classList.add('hidden');
     updateNavStyles();
     renderCategoryPills();
@@ -2048,9 +2230,9 @@ function renderBlindCategoryChips() {
         const label = state.lang === 'ar' ? meta.ar : meta.en;
         const style = active
             ? `border-color:${meta.color}; background:rgba(16,20,30,0.95); box-shadow:0 0 12px ${meta.color}44; color:#FFFFFF;`
-            : `color:#CBD5E1;`;
+            : '';
         return `
-            <button type="button" onclick="setBlindCategory('${key}')" style="${style}" class="glass-pill px-3 py-1.5 rounded-xl text-[11px] font-extrabold flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="setBlindCategory('${key}')" style="${style}" class="glass-pill ${active ? '' : 'text-slate-300'} px-3 py-1.5 rounded-xl text-[11px] font-extrabold flex items-center gap-1.5 shrink-0">
                 <span class="w-1.5 h-1.5 rounded-full" style="background:${meta.color};"></span>
                 <span>${SecurityShield.esc(label)}</span>
             </button>
@@ -2089,8 +2271,12 @@ function renderBlindFrameCard() {
     const fallback = posterFallbackSvg(meta.color);
 
     const imgEl = document.getElementById('blindPosterImg');
-    imgEl.src = PosterEngine.cache[item.id] || SecurityShield.safeUrl(item.img) || fallback;
-    imgEl.onerror = function() { this.src = fallback; };
+    const imgInfo = getItemImageCandidates(item, fallback);
+    imgEl.dataset.triedPoster = '0';
+    imgEl.dataset.fallbackPoster = imgInfo.fallbackPoster;
+    imgEl.dataset.fallbackSvg = imgInfo.fallbackSvg;
+    imgEl.onerror = function() { handleImgFallback(this); };
+    imgEl.src = imgInfo.primary;
     imgEl.className = state.blindRevealed
         ? 'w-full h-full object-cover blind-poster-revealed'
         : 'w-full h-full object-cover blind-poster-hidden';
@@ -2103,13 +2289,13 @@ function renderBlindFrameCard() {
     catBadge.style.borderColor = `${meta.color}66`;
     catBadge.style.color = meta.color;
 
-    document.getElementById('blindYearBadge').textContent = state.blindRevealed ? String(item.year) : '????';
+    document.getElementById('blindYearBadge').textContent = state.blindRevealed ? displayYear(item.year) : '????';
 
     const criticAvg = getCriticAvg(item);
     const tierScore = Math.max(criticAvg, item.community);
     document.getElementById('blindScoreBadge').textContent = state.blindRevealed
-        ? `★ ${item.community.toFixed(1)} • Critics ${criticAvg}`
-        : `★ ${Math.floor(tierScore)}.0+ Tier`;
+        ? `${item.community > 0 ? '★ ' + item.community.toFixed(1) : 'NR'} • Critics ${criticAvg > 0 ? criticAvg : 'NR'}`
+        : (tierScore > 0 ? `★ ${Math.floor(tierScore)}.0+ Tier` : 'Unrated Tier');
 
     const titleText = document.getElementById('blindTitleText');
     titleText.textContent = state.blindRevealed ? displayTitle : '████████ ████';
@@ -2217,7 +2403,7 @@ function renderTasteWorldSelectors() {
                 <select onchange="setTastePick('${w}', this.value)" class="bg-slate-950/90 border border-white/10 rounded-xl px-2.5 py-1.5 text-xs font-bold text-slate-100 max-w-[65%] focus:outline-none">
                     ${pool.map(item => {
                         const label = state.lang === 'ar' && item.arTitle ? item.arTitle : item.title;
-                        return `<option value="${item.id}" ${item.id === selectedId ? 'selected' : ''}>${SecurityShield.esc(label)} (★${item.community.toFixed(1)})</option>`;
+                        return `<option value="${SecurityShield.esc(item.id)}" ${item.id === selectedId ? 'selected' : ''}>${SecurityShield.esc(label)} (${item.community > 0 ? '★' + item.community.toFixed(1) : 'NR'})</option>`;
                     }).join('')}
                 </select>
             </div>
@@ -2403,7 +2589,8 @@ function updateTasteCardPreview() {
             ctx.font = '800 32px "Plus Jakarta Sans", sans-serif';
             ctx.fillText(displayName, 144, rowY + 94);
 
-            const subInfo = item.universe ? `${item.year}  •  ${item.universe}` : `${item.year}  •  Critics ${getCriticAvg(item)}/10`;
+            const cAvg = getCriticAvg(item);
+            const subInfo = item.universe ? `${displayYear(item.year)}  •  ${item.universe}` : `${displayYear(item.year)}  •  Critics ${cAvg > 0 ? cAvg + '/10' : 'NR'}`;
             ctx.fillStyle = '#94A3B8';
             ctx.font = '600 20px "Plus Jakarta Sans", sans-serif';
             ctx.fillText(subInfo, 144, rowY + 128);
@@ -2418,7 +2605,7 @@ function updateTasteCardPreview() {
             ctx.textAlign = 'center';
             ctx.fillStyle = '#FBBF24';
             ctx.font = '800 30px "Plus Jakarta Sans", sans-serif';
-            ctx.fillText(`★ ${item.community.toFixed(1)}`, W - 188, rowY + 86);
+            ctx.fillText(item.community > 0 ? `★ ${item.community.toFixed(1)}` : 'NR', W - 188, rowY + 86);
         }
 
         rowY += rowH + rowGap;
@@ -2457,9 +2644,9 @@ function shareTasteCardSummary() {
     const persona = computeCriticPersona();
     const lines = TASTE_WORLDS.map(w => {
         const item = state.items.find(i => i.id === state.tastePicks[w]);
-        return item ? `• ${CATEGORIES[w].en}: ${item.title} (★${item.community.toFixed(1)})` : '';
+        return item ? `• ${CATEGORIES[w].en}: ${item.title} (${item.community > 0 ? '★' + item.community.toFixed(1) : 'NR'})` : '';
     }).filter(Boolean).join('\n');
-    const text = `SHADOW FRAME — ${state.tasteHandle}\nArchetype: ${persona.en} (★${persona.avgScore})\n${lines}`;
+    const text = `SHADOW FRAME — ${state.tasteHandle}\nArchetype: ${persona.en} (★${persona.avgScore})\n${lines}\nhttps://shadowframehub.github.io/`;
 
     const ta = document.createElement('textarea');
     ta.value = text;
@@ -2516,31 +2703,63 @@ async function mergeTmdbCatalog() {
         const res = await fetch(`./data/tmdb.json?t=${Date.now()}`, { cache: 'no-store' });
         if (!res.ok) return;
         const data = await res.json();
+        if (!isPlainObject(data)) return;
 
         const movies = Array.isArray(data.movies) ? data.movies : [];
         const series = Array.isArray(data.series) ? data.series : [];
+        const seenIncoming = new Set();
 
         const mapEntry = (item, cat) => {
-            const rating = Number(item.rating || 8.0);
-            const year = item.release_date ? parseInt(item.release_date.slice(0, 4), 10) : 2025;
+            if (!isPlainObject(item)) return null;
+            const rawId = String(item.id ?? '').replace(/[^a-zA-Z0-9_-]/g, '');
+            if (!rawId) return null;
+            const id = `tmdb_${cat}_${rawId}`;
+            if (seenIncoming.has(id)) return null;
+            seenIncoming.add(id);
+
+            const parsedRating = Number(item.rating);
+            const hasRating = Number.isFinite(parsedRating) && parsedRating > 0;
+            const baseRating = hasRating ? Number(Math.min(10, parsedRating).toFixed(1)) : 0;
+
+            const rawYear = typeof item.release_date === 'string' && /^\d{4}/.test(item.release_date)
+                ? parseInt(item.release_date.slice(0, 4), 10)
+                : 0;
+            const year = Number.isFinite(rawYear) && rawYear >= 1888 && rawYear <= 2035 ? rawYear : 0;
+
+            const titleEn = SecurityShield.cleanText(item.title_en || item.title_ar || 'Untitled', 120) || 'Untitled';
+            const titleAr = SecurityShield.cleanText(item.title_ar || item.title_en || 'بدون عنوان', 120) || 'بدون عنوان';
+            const descEn = SecurityShield.cleanText(item.overview_en || item.overview_ar || '', 600);
+            const descAr = SecurityShield.cleanText(item.overview_ar || item.overview_en || '', 600);
+
+            const poster = SecurityShield.safeUrl(item.poster);
+            const backdrop = SecurityShield.safeUrl(item.backdrop);
+            const fallback = posterFallbackSvg(CATEGORIES[cat].color);
+
+            const savedUserReviews = Array.isArray(state.tmdbUserReviews[id]) ? state.tmdbUserReviews[id] : [];
+            const community = computeItemCommunity(baseRating, savedUserReviews);
+
             return {
-                id: `tmdb_${cat}_${item.id}`,
+                id,
                 cat,
-                title: item.title_en || item.title_ar || 'Untitled',
-                arTitle: item.title_ar || item.title_en || 'بدون عنوان',
-                year: Number.isFinite(year) ? year : 2025,
-                img: SecurityShield.safeUrl(item.poster) || posterFallbackSvg(CATEGORIES[cat].color),
+                title: titleEn,
+                arTitle: titleAr,
+                year,
+                poster,
+                backdrop,
+                img: backdrop || poster || fallback,
                 universe: null,
                 links: [],
                 hookPoint: 15,
                 fillerPct: 8,
                 hookVotes: { instant: 60, buildUp: 25, slowBurn: 15 },
-                critics: [{ s: 'TMDB', v: `${rating.toFixed(1)}/10`, n: rating }],
-                community: rating,
-                descEn: item.overview_en || item.overview_ar || '',
-                descAr: item.overview_ar || item.overview_en || '',
+                critics: [{ s: 'TMDB', v: hasRating ? `${baseRating.toFixed(1)}/10` : 'NR', n: baseRating }],
+                baseCommunity: baseRating,
+                community,
+                descEn,
+                descAr,
                 reviews: [
-                    { user: 'TMDB Sync', score: rating, spoilerAt: 0, text: 'Synced automatically from TMDB catalog.' }
+                    ...savedUserReviews,
+                    { user: 'TMDB Sync', score: baseRating, spoilerAt: 0, text: 'Synced automatically from TMDB catalog.' }
                 ]
             };
         };
@@ -2548,18 +2767,30 @@ async function mergeTmdbCatalog() {
         const incoming = [
             ...movies.map(m => mapEntry(m, 'movies')),
             ...series.map(s => mapEntry(s, 'series'))
-        ];
+        ].filter(Boolean);
 
         if (!incoming.length) return;
 
-        const existingIds = new Set(state.items.map(i => i.id));
-        const freshItems = incoming.filter(i => !existingIds.has(i.id));
-        if (freshItems.length) {
-            state.items = [...freshItems, ...state.items];
-            persist();
-            renderCategoryPills();
-            renderGrid();
+        let cacheDirty = false;
+        Object.keys(PosterEngine.cache || {}).forEach(k => {
+            if (k.startsWith('tmdb_')) {
+                delete PosterEngine.cache[k];
+                cacheDirty = true;
+            }
+        });
+        if (cacheDirty) {
+            try { localStorage.setItem('sf_poster_cache_v64', JSON.stringify(PosterEngine.cache)); } catch {}
         }
+
+        state.tmdbUpdatedAt = typeof data.updated_at === 'string' ? data.updated_at : '';
+        const customItems = state.items.filter(i => i && String(i.id || '').startsWith('tt_custom_'));
+        const seedItems = state.items.filter(i => i && !String(i.id || '').startsWith('tmdb_') && !String(i.id || '').startsWith('tt_custom_'));
+
+        state.items = [...customItems, ...incoming, ...seedItems];
+        ensureValidTastePicks();
+        persist();
+        renderCategoryPills();
+        renderGrid();
     } catch (err) {
         console.error('TMDB catalog merge error:', err);
     }
@@ -2605,7 +2836,7 @@ function renderHeroStats() {
     const totalTitles = state.items.length;
     const completedCount = Object.values(state.statusMap).filter(s => s === 'completed').length;
     const activeCount = Object.values(state.statusMap).filter(s => s === 'playing').length;
-    const gemsCount = state.items.filter(i => (i.community - getCriticAvg(i)) >= 0.7).length;
+    const gemsCount = state.items.filter(i => i.community > 0 && getCriticAvg(i) > 0 && (i.community - getCriticAvg(i)) >= 0.7).length;
 
     const cards = [
         { label: isAr ? 'إجمالي الأرشيف' : 'Archive Catalog', val: totalTitles, accent: '#00F0FF', action: "resetToHome()" },
@@ -2615,7 +2846,7 @@ function renderHeroStats() {
     ];
 
     strip.innerHTML = cards.map(c => `
-        <button type="button" onclick="${c.action}" class="glass-pill rounded-2xl px-3 py-2 text-left hover:border-white/30 transition flex items-center justify-between gap-2">
+        <button type="button" onclick="${c.action}" class="glass-pill rounded-2xl px-3 py-2 text-start hover:border-white/30 transition flex items-center justify-between gap-2">
             <span class="text-[11px] font-bold text-slate-400 truncate">${c.label}</span>
             <span class="text-sm font-extrabold" style="color:${c.accent};">${c.val}</span>
         </button>
@@ -2657,7 +2888,7 @@ function renderSearchSuggestions() {
             <button type="button" onclick="openDetailModal('${m.id}')" class="glass-pill px-2.5 py-1 rounded-xl text-[11px] font-bold text-slate-200 hover:border-cyan-400/50 flex items-center gap-1.5">
                 <span class="w-1.5 h-1.5 rounded-full" style="background:${meta.color};"></span>
                 <span>${SecurityShield.esc(label)}</span>
-                <span class="text-amber-300">★${m.community.toFixed(1)}</span>
+                <span class="text-amber-300">${m.community > 0 ? '★' + m.community.toFixed(1) : 'NR'}</span>
             </button>
         `;
     }).join('');
@@ -2790,8 +3021,9 @@ function renderCompareArena() {
     const bestCritic = Math.max(...selected.map(x => getCriticAvg(x)));
     const lowestFiller = Math.min(...selected.map(x => getHookAnalytics(x).fillerPct));
 
+    const colsClass = { 1: 'md:grid-cols-1', 2: 'md:grid-cols-2', 3: 'md:grid-cols-3' }[selected.length] || 'md:grid-cols-1';
     body.innerHTML = `
-        <div class="grid grid-cols-1 md:grid-cols-${selected.length} gap-3.5">
+        <div class="grid grid-cols-1 ${colsClass} gap-3.5">
             ${selected.map(item => {
                 const meta = CATEGORIES[item.cat] || CATEGORIES.all;
                 const title = isAr && item.arTitle ? item.arTitle : item.title;
@@ -2799,26 +3031,26 @@ function renderCompareArena() {
                 const hook = getHookAnalytics(item);
                 const delta = Number((item.community - criticAvg).toFixed(1));
                 const fallback = posterFallbackSvg(meta.color);
-                const imgUrl = PosterEngine.cache[item.id] || SecurityShield.safeUrl(item.img) || fallback;
+                const imgInfo = getItemImageCandidates(item, fallback);
                 return `
                 <div class="glass-card rounded-2xl overflow-hidden border border-white/15 flex flex-col justify-between">
                     <div>
                         <div class="relative h-36 bg-slate-900 keep-white">
-                            <img src="${imgUrl}" onerror="this.onerror=null;this.src='${fallback}'" class="w-full h-full object-cover">
+                            <img src="${SecurityShield.esc(imgInfo.primary)}" data-fallback-poster="${SecurityShield.esc(imgInfo.fallbackPoster)}" data-fallback-svg="${imgInfo.fallbackSvg}" onerror="handleImgFallback(this)" class="w-full h-full object-cover">
                             <div class="absolute inset-0 bg-gradient-to-t from-[#080A0F] via-transparent to-black/30"></div>
-                            <button type="button" onclick="toggleCompareItem('${item.id}'); renderCompareArena();" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-slate-950/85 text-xs text-rose-300 border border-white/15">✕</button>
-                            <span class="absolute bottom-2 left-2.5 px-2 py-0.5 rounded-full text-[10px] font-extrabold" style="background:rgba(10,14,22,0.88); color:${meta.color};">${isAr ? meta.ar : meta.en} • ${item.year}</span>
+                            <button type="button" onclick="toggleCompareItem('${SecurityShield.esc(item.id)}'); renderCompareArena();" class="absolute top-2 end-2 w-7 h-7 rounded-full bg-slate-950/85 text-xs text-rose-300 border border-white/15">✕</button>
+                            <span class="absolute bottom-2 start-2.5 px-2 py-0.5 rounded-full text-[10px] font-extrabold" style="background:rgba(10,14,22,0.88); color:${meta.color};">${isAr ? meta.ar : meta.en} • ${displayYear(item.year)}</span>
                         </div>
                         <div class="p-3.5 space-y-2.5">
                             <h4 class="text-sm font-extrabold text-white line-clamp-1">${SecurityShield.esc(title)}</h4>
                             <div class="space-y-1.5 text-xs">
                                 <div class="flex justify-between items-center bg-slate-950/70 px-2.5 py-1.5 rounded-xl">
                                     <span class="text-slate-400">${isAr ? 'الجمهور' : 'Community'}</span>
-                                    <span class="font-extrabold ${item.community === bestCrowd ? 'text-amber-300' : 'text-white'}">★ ${item.community.toFixed(1)} ${item.community === bestCrowd ? '👑' : ''}</span>
+                                    <span class="font-extrabold ${item.community === bestCrowd && bestCrowd > 0 ? 'text-amber-300' : 'text-white'}">${item.community > 0 ? '★ ' + item.community.toFixed(1) : 'NR'} ${item.community === bestCrowd && bestCrowd > 0 ? '👑' : ''}</span>
                                 </div>
                                 <div class="flex justify-between items-center bg-slate-950/70 px-2.5 py-1.5 rounded-xl">
                                     <span class="text-slate-400">${isAr ? 'النقاد' : 'Critics Avg'}</span>
-                                    <span class="font-extrabold ${criticAvg === bestCritic ? 'text-cyan-300' : 'text-white'}">${criticAvg}/10 ${criticAvg === bestCritic ? '👑' : ''}</span>
+                                    <span class="font-extrabold ${criticAvg === bestCritic && bestCritic > 0 ? 'text-cyan-300' : 'text-white'}">${criticAvg > 0 ? criticAvg + '/10' : 'NR'} ${criticAvg === bestCritic && bestCritic > 0 ? '👑' : ''}</span>
                                 </div>
                                 <div class="flex justify-between items-center bg-slate-950/70 px-2.5 py-1.5 rounded-xl">
                                     <span class="text-slate-400">${isAr ? 'فجوة الرأي' : 'Clash Delta'}</span>
@@ -2872,10 +3104,10 @@ function renderSimilarRecommendations(item) {
                 const meta = CATEGORIES[other.cat] || CATEGORIES.all;
                 const oTitle = isAr && other.arTitle ? other.arTitle : other.title;
                 return `
-                <button type="button" onclick="openDetailModal('${other.id}')" class="glass-pill rounded-2xl p-2.5 text-left hover:border-cyan-400/45 transition flex flex-col justify-between gap-1">
+                <button type="button" onclick="openDetailModal('${other.id}')" class="glass-pill rounded-2xl p-2.5 text-start hover:border-cyan-400/45 transition flex flex-col justify-between gap-1">
                     <div class="flex items-center justify-between gap-1">
                         <span class="text-[10px] font-extrabold" style="color:${meta.color};">${isAr ? meta.ar : meta.en}</span>
-                        <span class="text-[10px] font-extrabold text-amber-300">★ ${other.community.toFixed(1)}</span>
+                        <span class="text-[10px] font-extrabold text-amber-300">${other.community > 0 ? '★ ' + other.community.toFixed(1) : 'NR'}</span>
                     </div>
                     <div class="text-xs font-extrabold text-white line-clamp-1">${SecurityShield.esc(oTitle)}</div>
                 </button>
@@ -2893,6 +3125,59 @@ function closeBackupModal() {
     document.getElementById('backupModal').classList.add('hidden');
 }
 
+function sanitizeCustomItem(raw) {
+    if (!isPlainObject(raw)) return null;
+    const id = String(raw.id || '');
+    if (!/^tt_custom_[a-zA-Z0-9_-]{1,40}$/.test(id)) return null;
+    const cat = VALID_MEDIA_CATS.includes(raw.cat) ? raw.cat : '';
+    if (!cat) return null;
+    const title = SecurityShield.cleanText(raw.title || '', 120);
+    if (!title) return null;
+    const arTitle = SecurityShield.cleanText(raw.arTitle || title, 120) || title;
+    const rawYear = parseInt(raw.year, 10);
+    const year = Number.isFinite(rawYear) && rawYear >= 1888 && rawYear <= 2035 ? rawYear : 0;
+    const img = SecurityShield.safeUrl(raw.img) || posterFallbackSvg(CATEGORIES[cat].color);
+    const descEn = SecurityShield.cleanText(raw.descEn || '', 600);
+    const descAr = SecurityShield.cleanText(raw.descAr || descEn, 600);
+    const rawComm = Number(raw.community);
+    const community = Number.isFinite(rawComm) ? Number(Math.min(10, Math.max(0, rawComm)).toFixed(1)) : 0;
+    const critics = Array.isArray(raw.critics)
+        ? raw.critics.slice(0, 6).map(c => {
+            if (!isPlainObject(c)) return null;
+            const n = Number(c.n);
+            const cleanN = Number.isFinite(n) ? Number(Math.min(10, Math.max(0, n)).toFixed(1)) : 0;
+            return {
+                s: SecurityShield.cleanText(c.s || 'Community', 24) || 'Community',
+                v: SecurityShield.cleanText(c.v || (cleanN > 0 ? `${cleanN.toFixed(1)}/10` : 'NR'), 16) || 'NR',
+                n: cleanN
+            };
+        }).filter(Boolean)
+        : [{ s: 'Community', v: community > 0 ? `${community.toFixed(1)}/10` : 'NR', n: community }];
+    const reviews = Array.isArray(raw.reviews)
+        ? raw.reviews.slice(0, 50).map(sanitizeReview).filter(Boolean)
+        : [];
+    return {
+        id, cat, title, arTitle, year, img,
+        universe: raw.universe ? SecurityShield.cleanText(raw.universe, 60) : null,
+        links: [],
+        hookPoint: Math.min(95, Math.max(5, parseInt(raw.hookPoint, 10) || 15)),
+        fillerPct: Math.min(100, Math.max(0, parseInt(raw.fillerPct, 10) || 8)),
+        hookVotes: isPlainObject(raw.hookVotes)
+            ? {
+                instant: Math.max(0, parseInt(raw.hookVotes.instant, 10) || 0),
+                buildUp: Math.max(0, parseInt(raw.hookVotes.buildUp, 10) || 0),
+                slowBurn: Math.max(0, parseInt(raw.hookVotes.slowBurn, 10) || 0)
+            }
+            : { instant: 12, buildUp: 8, slowBurn: 4 },
+        critics: critics.length ? critics : [{ s: 'Community', v: community > 0 ? `${community.toFixed(1)}/10` : 'NR', n: community }],
+        baseCommunity: community,
+        community,
+        descEn,
+        descAr,
+        reviews
+    };
+}
+
 function exportArchiveJson() {
     const payload = {
         version: 'shadow-frame-v3',
@@ -2903,7 +3188,8 @@ function exportArchiveJson() {
         progressMap: state.progressMap,
         tastePicks: state.tastePicks,
         tasteHandle: state.tasteHandle,
-        customItems: state.items.filter(i => i.id.startsWith('tt_custom_'))
+        tmdbUserReviews: state.tmdbUserReviews || {},
+        customItems: state.items.filter(i => i && String(i.id || '').startsWith('tt_custom_'))
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
@@ -2924,16 +3210,72 @@ function importArchiveJson(e) {
     reader.onload = () => {
         try {
             const data = JSON.parse(String(reader.result || '{}'));
-            if (Array.isArray(data.favorites)) state.favorites = data.favorites;
-            if (data.statusMap && typeof data.statusMap === 'object') state.statusMap = data.statusMap;
-            if (data.notesMap && typeof data.notesMap === 'object') state.notesMap = data.notesMap;
-            if (data.progressMap && typeof data.progressMap === 'object') state.progressMap = data.progressMap;
-            if (data.tastePicks && typeof data.tastePicks === 'object') state.tastePicks = data.tastePicks;
-            if (typeof data.tasteHandle === 'string') state.tasteHandle = SecurityShield.cleanText(data.tasteHandle, 24);
+            if (!isPlainObject(data)) throw new Error('Invalid root');
+
+            if (Array.isArray(data.favorites)) {
+                state.favorites = [...new Set(data.favorites.filter(id => typeof id === 'string' && SAFE_ID_RE.test(id)))];
+            }
+            if (isPlainObject(data.statusMap)) {
+                const nextStatus = {};
+                Object.entries(data.statusMap).forEach(([k, v]) => {
+                    if (!BLOCKED_KEYS.has(k) && SAFE_ID_RE.test(k) && VALID_STATUSES.has(v)) nextStatus[k] = v;
+                });
+                state.statusMap = nextStatus;
+            }
+            if (isPlainObject(data.notesMap)) {
+                const nextNotes = {};
+                Object.entries(data.notesMap).forEach(([k, v]) => {
+                    if (!BLOCKED_KEYS.has(k) && SAFE_ID_RE.test(k) && typeof v === 'string') {
+                        const cleaned = SecurityShield.cleanText(v, 160);
+                        if (cleaned) nextNotes[k] = cleaned;
+                    }
+                });
+                state.notesMap = nextNotes;
+            }
+            if (isPlainObject(data.progressMap)) {
+                const nextProg = {};
+                Object.entries(data.progressMap).forEach(([k, v]) => {
+                    if (!BLOCKED_KEYS.has(k) && SAFE_ID_RE.test(k)) {
+                        const p = parseInt(v, 10);
+                        if (Number.isFinite(p)) nextProg[k] = Math.min(100, Math.max(0, p));
+                    }
+                });
+                state.progressMap = nextProg;
+            }
+            if (isPlainObject(data.tastePicks)) {
+                const nextTaste = { ...state.tastePicks };
+                TASTE_WORLDS.forEach(w => {
+                    const pick = data.tastePicks[w];
+                    if (typeof pick === 'string' && SAFE_ID_RE.test(pick)) nextTaste[w] = pick;
+                });
+                state.tastePicks = nextTaste;
+            }
+            if (typeof data.tasteHandle === 'string') {
+                state.tasteHandle = SecurityShield.cleanText(data.tasteHandle, 24) || '@ShadowCurator';
+            }
+            if (isPlainObject(data.tmdbUserReviews)) {
+                const nextTmdbReviews = {};
+                Object.entries(data.tmdbUserReviews).forEach(([k, arr]) => {
+                    if (BLOCKED_KEYS.has(k) || !k.startsWith('tmdb_') || !SAFE_ID_RE.test(k) || !Array.isArray(arr)) return;
+                    const cleaned = arr.slice(0, 50).map(sanitizeReview).filter(r => r && r.score > 0);
+                    if (cleaned.length) nextTmdbReviews[k] = cleaned;
+                });
+                state.tmdbUserReviews = nextTmdbReviews;
+                state.items.forEach(item => {
+                    if (!String(item.id || '').startsWith('tmdb_')) return;
+                    const base = Number.isFinite(Number(item.baseCommunity)) ? Number(item.baseCommunity) : item.community;
+                    const uRevs = state.tmdbUserReviews[item.id] || [];
+                    item.reviews = [
+                        ...uRevs,
+                        { user: 'TMDB Sync', score: base, spoilerAt: 0, text: 'Synced automatically from TMDB catalog.' }
+                    ];
+                    item.community = computeItemCommunity(base, uRevs);
+                });
+            }
             if (Array.isArray(data.customItems)) {
                 const existingIds = new Set(state.items.map(i => i.id));
-                const fresh = data.customItems.filter(i => i && i.id && !existingIds.has(i.id));
-                state.items = [...fresh, ...state.items];
+                const fresh = data.customItems.map(sanitizeCustomItem).filter(i => i && !existingIds.has(i.id));
+                if (fresh.length) state.items = [...fresh, ...state.items];
             }
             persist();
             updateNavStyles();
@@ -2951,12 +3293,20 @@ function importArchiveJson(e) {
 
 function resetDemoDataConfirm() {
     localStorage.removeItem('sf_catalog_v64');
-    state.items = [...INITIAL_CATALOG];
+    localStorage.removeItem('sf_tmdb_reviews_v64');
+    state.tmdbUserReviews = {};
+    state.tmdbUpdatedAt = '';
+    state.items = cloneCatalog(INITIAL_CATALOG);
+    Object.keys(PosterEngine.cache || {}).forEach(k => {
+        if (k.startsWith('tmdb_')) delete PosterEngine.cache[k];
+    });
+    try { localStorage.setItem('sf_poster_cache_v64', JSON.stringify(PosterEngine.cache)); } catch {}
     persist();
     resetPagination();
     renderCategoryPills();
     renderGrid();
     closeBackupModal();
+    mergeTmdbCatalog();
     showToast(state.lang === 'ar' ? 'تمت استعادة الأرشيف الافتراضي' : 'Default catalog restored');
 }
 
@@ -3007,7 +3357,8 @@ document.addEventListener('keydown', (e) => {
     } else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
         const cards = document.querySelectorAll('#mediaGrid article');
         if (!cards.length) return;
-        const step = e.key === 'ArrowRight' ? 1 : -1;
+        const isRtl = document.documentElement.dir === 'rtl';
+        const step = (e.key === 'ArrowRight' ? 1 : -1) * (isRtl ? -1 : 1);
         state.focusedCardIndex = Math.max(0, Math.min(cards.length - 1, state.focusedCardIndex + step));
         cards.forEach((c, idx) => c.classList.toggle('card-focused', idx === state.focusedCardIndex));
         cards[state.focusedCardIndex]?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
