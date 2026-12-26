@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T03:33:55.336411+00:00",
+  "updated_at": "2026-12-26T03:31:33.970701+00:00",
   "movies": [
     {
       "id": 1003596,
@@ -9,7 +9,7 @@
       "overview_en": "Beloved heroes from three distinct universes are set on a deadly collision course and face an existential threat unlike anything they've ever encountered.",
       "overview_ar": "أبطال محبوبون من ثلاثة أكوان مختلفة يُدفعون نحو صدام مميت، ويواجهون تهديدًا مرعبًا قد يمحو وجودهم بالكامل… شيء يفوق كل ما عرفوه من قبل.",
       "rating": 6.6,
-      "votes": 1308,
+      "votes": 1367,
       "release_date": "2026-12-16",
       "original_language": "en",
       "genre_ids": [
@@ -17,7 +17,7 @@
         28,
         12
       ],
-      "poster": "https://image.tmdb.org/t/p/w500/3DSrNTHvf7Kiaz6yCqx1665pm9T.jpg",
+      "poster": "https://image.tmdb.org/t/p/w500/fmcKCDdPXJkE3UbVwbmFuimqQX4.jpg",
       "backdrop": "https://image.tmdb.org/t/p/w1280/tXNt66khUBZcusc22INKCeGRr4l.jpg"
     },
     {
@@ -28,7 +28,7 @@
       "overview_en": "Nearly two decades after he seized control of the Imperium, Paul Atreides is now a ruthless Emperor, and must face the consequences of his reign as old allies return, terrifying new threats emerge, and betrayal lurks in every shadow. Haunted by visions of Imperial collapse and the reappearance of his long-lost love, Paul is drawn into a sweeping conspiracy, with Chani at the heart of its unfolding mystery. As enemies close in, Paul must confront the true cost of power and the fate of those he loves the most.",
       "overview_ar": "بعد ما يقرب من عقدين من استيلائه على السلطة في الإمبراطورية، أصبح بول أتريدس الآن إمبراطورًا لا يرحم، وعليه أن يواجه عواقب حكمه مع عودة الحلفاء القدامى، وظهور تهديدات جديدة مرعبة، وتربص الخيانة في كل ظل. تطارده رؤى انهيار الإمبراطورية وعودة حبه الذي فقده منذ زمن طويل، فينجذب بول إلى مؤامرة واسعة النطاق، بينما تقف تشاني في قلب غموضها المتكشف. ومع اقتراب الأعداء، يتعين على بول مواجهة الثمن الحقيقي للسلطة ومصير الأشخاص الذين يحبهم أكثر من أي شيء آخر.",
       "rating": 7.4,
-      "votes": 733,
+      "votes": 760,
       "release_date": "2026-12-15",
       "original_language": "en",
       "genre_ids": [
@@ -46,8 +46,8 @@
       "title_ar": "راي غان",
       "overview_en": "In Metropia, a gigantic city in an alternate future as seen from 1939, private eye Raymond Gunn is drawn into a case involving aliens, murder and a multimedia star named Venus Nova.",
       "overview_ar": "في مدينة \"متروبيا\" التي تمزج الماضي بالمستقبل، ينجرّ المحقق الخاص \"رايموند غان\" إلى قضية متشابكة تجمع بين الكائنات الفضائية وجرائم القتل ونجمة متعددة المواهب تُدعى \"فينوس نوفا\".",
-      "rating": 7.8,
-      "votes": 333,
+      "rating": 7.9,
+      "votes": 376,
       "release_date": "2026-12-02",
       "original_language": "en",
       "genre_ids": [
@@ -67,7 +67,7 @@
       "overview_en": "Eight years after the events of Once Upon a Time in... Hollywood, Cliff Booth returns to a changing Los Angeles. Now working as a fixer in the shadows of the Hollywood studio system, Cliff finds himself entangled in a dangerous web of secrets, crimes and betrayals that will test everything he knows about loyalty and survival.",
       "overview_ar": "تجمع القصة بين الكوميديا ​​والجريمة، وتغوص أكثر في ماضي \"كليف بوث\" بينما يتولى دوراً جديداً كـ \"مُسوّي أزمات\" في هوليوود؛ حيث يعمل على حل المشكلات والأزمات بعيداً عن أعين الجمهور.",
       "rating": 7.4,
-      "votes": 182,
+      "votes": 249,
       "release_date": "2026-11-24",
       "original_language": "en",
       "genre_ids": [
@@ -86,7 +86,7 @@
       "overview_en": "Fighting crime full-time as Spider-Man in a world that doesn't remember him—and the pressure of seeing his old friends move on without him—sparks a change in Peter Parker he may not have the power to control. But that transformation might also be the only thing that can stop a shocking new threat to the city and those he loves - a powerful villain no one can even see.",
       "overview_ar": "بينما يواصل \"بيتر باركر\" حماية المدينة بصفته \"الرجل العنكبوت\" في عالمٍ لم يعد يتذكره أحد، يجد نفسه وحيدًا وهو يشاهد أصدقاءه القدامى يمضون في حياتهم من دونه. ومع تصاعد الضغوط، يبدأ بالتغير بطريقة قد تعجز قواه عن كبحها. لكن هذا التحول قد يكون أمله الوحيد لمواجهة تهديدٍ غامض وخطير يلوح في الأفق، عدو يمتلك قوة مرعبة لا يستطيع أحد حتى رؤيته، ويهدد المدينة وكل من يهتم \"بيتر\" لأمرهم.",
       "rating": 8.4,
-      "votes": 7866,
+      "votes": 7887,
       "release_date": "2026-07-29",
       "original_language": "en",
       "genre_ids": [
@@ -105,7 +105,7 @@
       "overview_en": "Odysseus, the legendary King of Ithaca, embarks on a long and perilous journey home following the Trojan War. Throughout his voyage, he is forced to confront the whims of gods, mythological monsters, and trials that stretch both his cunning and his humanity to the breaking point.",
       "overview_ar": "يتتبع الفيلم رحلة أوديسيوس، الملك الأسطوري لـ \"إيثاكا\"، في عودته الطويلة والخطرة إلى وطنه بعد انتهاء حرب طروادة. تستغرق رحلته عشر سنوات، وخلالها يواجه أوديسيوس العديد من التحديات والمخاطر والمخلوقات الأسطورية",
       "rating": 8.0,
-      "votes": 6302,
+      "votes": 6330,
       "release_date": "2026-07-15",
       "original_language": "en",
       "genre_ids": [
@@ -123,8 +123,8 @@
       "title_ar": "قطوط أبو زعبوط",
       "overview_en": "Assigned his toughest mission yet, the Cat must cheer up siblings Gabby and Sebastian as they adjust to life in a new town. Known for pushing boundaries, this agent of chaos must prove himself or risk losing his magical hat forever.",
       "overview_ar": "تعرف على القط ذو القبعة الذي لا تعرفه في مغامرة ملحمية جديدة حيث تسود الشقاوة والسحر والفوضى.",
-      "rating": 7.1,
-      "votes": 81,
+      "rating": 7.0,
+      "votes": 85,
       "release_date": "2026-10-31",
       "original_language": "en",
       "genre_ids": [
@@ -145,7 +145,7 @@
       "overview_en": "A hard-partying New York City club promoter sees his whirlwind lifestyle upended by the arrival of the 10-year-old son he never knew he had.",
       "overview_ar": "A hard-partying New York City club promoter sees his whirlwind lifestyle upended by the arrival of the 10-year-old son he never knew he had.",
       "rating": 7.9,
-      "votes": 138,
+      "votes": 144,
       "release_date": "2026-11-04",
       "original_language": "en",
       "genre_ids": [
@@ -156,22 +156,57 @@
       "backdrop": "https://image.tmdb.org/t/p/w1280/4gOsPyhL50VaSpmHXffquJsbYQB.jpg"
     },
     {
-      "id": 1286656,
+      "id": 1145110,
       "type": "movie",
-      "title_en": "I Play Rocky",
-      "title_ar": "أنا العب دور روكي",
-      "overview_en": "A struggling actor with a partially paralyzed face and a speech impediment writes a script that a big movie studio wants to buy, but he refuses to sell it unless he gets to play the lead. Turning down an offer of life-changing money, he instead works for pennies to get the movie made with himself in the starring role.",
-      "overview_ar": "يروي الفيلم القصة الحقيقية الملهمة لكواليس صناعة فيلم الملاكمة الأسطوري \"روكي\" عام 1976، متتبعاً رحلة الممثل الشاب والمغمور آنذاك \"سيلفستر ستالون\" الذي يعاني من الفقر وشلل جزئي في الوجه وصعوبة في النطق، لكنه يمتلك إيماناً لا يتزعزع بموهبته.",
-      "rating": 8.1,
-      "votes": 295,
-      "release_date": "2026-11-06",
+      "title_en": "King",
+      "title_ar": "الملك",
+      "overview_en": "Mentor and disciple embark on a perilous journey, pushing their survival skills to the limit against overwhelming odds and unforgiving environments.",
+      "overview_ar": "Mentor and disciple embark on a perilous journey, pushing their survival skills to the limit against overwhelming odds and unforgiving environments.",
+      "rating": 7.0,
+      "votes": 13,
+      "release_date": "2026-12-23",
+      "original_language": "hi",
+      "genre_ids": [
+        28,
+        53
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/mCeqj456ZX9ylpdgOfUAdffF8xM.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/tInyP783MTHruydmJMSo7mfag1U.jpg"
+    },
+    {
+      "id": 1421903,
+      "type": "movie",
+      "title_en": "Werwulf",
+      "title_ar": "ويروولف",
+      "overview_en": "In medieval England, a mute peasant leads a quiet life raising a family on their farm, but he's cursed to transform into a murderous werewolf with each full moon. When a hunting party, charged by the king to cull the land of wolves, arrives and forces the man to join them, he struggles to conceal his transformations, all the while fighting to save his soul and his family's fate from the evil that lurks within.",
+      "overview_ar": "حكاية مرعبة عن التفاني والهلاك والشيطان الكامن في أعماق الإنسان.",
+      "rating": 7.9,
+      "votes": 15,
+      "release_date": "2026-12-24",
       "original_language": "en",
       "genre_ids": [
-        18,
-        36
+        27
       ],
-      "poster": "https://image.tmdb.org/t/p/w500/xE5tY3lppZUyG7WKKThsuYHuAHr.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/1lnnjBCRLZzKRhQipK5zm61YkPe.jpg"
+      "poster": "https://image.tmdb.org/t/p/w500/imnkSt4PSQpxIuyiRpJCiLk3SZz.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/jmW9NkzbpI9vhyxJU2x644Nj7VU.jpg"
+    },
+    {
+      "id": 1562642,
+      "type": "movie",
+      "title_en": "Ghost Soldier",
+      "title_ar": "الجندي الشبح",
+      "overview_en": "Henry “Fitz” Fitzgerald has spent years living quietly off the grid, hiding from a past few people know anything about. But when a powerful foreign corporation moves into his hometown to seize his neighbors’ land for a massive payday, Fitz is forced to reveal who he really is: a former Special Forces soldier and advanced weapons developer. Armed with experimental technology, lethal combat skills, and an unwavering code of justice, Fitz wages a one-man war against an enemy that never saw him coming.",
+      "overview_ar": "يعيش جندي سابق من القوات الخاصة حياة منعزلة في بلدته، لكن هدوءه ينتهي حين تسعى شركة أجنبية نافذة للاستيلاء على أراضي السكان بالقوة. فيقرر التصدي لها مستعينًا بخبرته العسكرية وأسلحته المتطورة، ليخوض حربًا منفردًا دفاعًا عن بلدته وجيرانه",
+      "rating": 8.2,
+      "votes": 71,
+      "release_date": "2026-11-04",
+      "original_language": "en",
+      "genre_ids": [
+        28,
+        53
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/8Y4oJ5iUs3hgPcDB3SIEmsNYjZk.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/3yBbNsYEvhpC5IFTOie4muljvsI.jpg"
     },
     {
       "id": 791523,
@@ -181,7 +216,7 @@
       "overview_en": "Prue and her classmate Curtis are drawn into a magical forest filled with enchanted creatures, loyal allies, and formidable adversaries as they embark on a desperate quest to rescue Prue's abducted baby brother from a murder of crows led by a mysterious woman named Alexandra.",
       "overview_ar": "حين تختطف أسراب الغربان شقيقها الرضيع، تندفع مراهقة عنيدة مع زميلها إلى غابة سحرية خفية على أطراف بورتلاند، ليجدا نفسيهما وسط حرب أهلية تتأجج بين جيش من الذئاب البرية وعصابة من الخارجين عن القانون.",
       "rating": 8.3,
-      "votes": 581,
+      "votes": 590,
       "release_date": "2026-10-22",
       "original_language": "en",
       "genre_ids": [
@@ -193,31 +228,14 @@
       "backdrop": "https://image.tmdb.org/t/p/w1280/cf7cL3raEGYTGa3qT8LOas7QWgN.jpg"
     },
     {
-      "id": 1421903,
-      "type": "movie",
-      "title_en": "Werwulf",
-      "title_ar": "ويروولف",
-      "overview_en": "In medieval England, a mute peasant leads a quiet life raising a family on their farm, but he's cursed to transform into a murderous werewolf with each full moon. When a hunting party, charged by the king to cull the land of wolves, arrives and forces the man to join them, he struggles to conceal his transformations, all the while fighting to save his soul and his family's fate from the evil that lurks within.",
-      "overview_ar": "حكاية مرعبة عن التفاني والهلاك والشيطان الكامن في أعماق الإنسان.",
-      "rating": 7.6,
-      "votes": 10,
-      "release_date": "2026-12-24",
-      "original_language": "en",
-      "genre_ids": [
-        27
-      ],
-      "poster": "https://image.tmdb.org/t/p/w500/imnkSt4PSQpxIuyiRpJCiLk3SZz.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/jmW9NkzbpI9vhyxJU2x644Nj7VU.jpg"
-    },
-    {
       "id": 1260649,
       "type": "movie",
       "title_en": "Jumanji: Open World",
       "title_ar": "جومانجي: عالم مفتوح",
       "overview_en": "Our heroes have escaped the ever-changing jungles of Jumanji before, but this time, the game comes home—as Jumanji breaks free of its console, unleashing its chaos into our world.",
       "overview_ar": "هرب أبطالنا من أدغال جومانجي المتغيرة باستمرار من قبل، لكن هذه المرة تأتي اللعبة إلينا، إذ تتحرر جومانجي من جهاز الألعاب، وتطلق فوضاها في عالمنا.",
-      "rating": 7.7,
-      "votes": 27,
+      "rating": 7.5,
+      "votes": 41,
       "release_date": "2026-12-23",
       "original_language": "en",
       "genre_ids": [
@@ -230,62 +248,40 @@
       "backdrop": "https://image.tmdb.org/t/p/w1280/a8xudyesPoFALJ7l56MY27MJivu.jpg"
     },
     {
-      "id": 1400940,
+      "id": 1286656,
       "type": "movie",
-      "title_en": "Clayface",
-      "title_ar": "كلايفيس",
-      "overview_en": "Matt Hagen's meteoric rise from Gotham street kid to Hollywood leading man is tragically cut short when a local crime boss's actions leave him horribly disfigured. Abandoned by his team and with nothing left, Matt seeks out a cutting edge treatment that miraculously returns him to his former self… but also unexpectedly affects his grip on reality, spiraling him down a destructive path of all-consuming revenge.",
-      "overview_ar": "يصعد \"مات هايغن\" بسرعة مذهلة من طفل شوارع في مدينة غوثام إلى نجم سينمائي لامع في هوليوود، لكن مسيرته تنتهي بشكل مأساوي عندما تتسبب أفعال أحد زعماء الجريمة المحليين في تشويه وجهه بشكل مروّع. وبعد أن يتخلى عنه فريقه ويجد نفسه بلا أي شيء، يلجأ مات إلى علاج متطور بتقنيات حديثة يعيده بأعجوبة إلى هيئته السابقة... لكنه يُحدث أيضًا تأثيرًا غير متوقع على قدرته على التمييز بين الواقع والخيال، ليدخل في دوامة مدمرة من الانتقام الأعمى الذي يلتهم كل شيء في طريقه.",
-      "rating": 7.7,
-      "votes": 1276,
-      "release_date": "2026-10-19",
+      "title_en": "I Play Rocky",
+      "title_ar": "أنا العب دور روكي",
+      "overview_en": "A struggling actor with a partially paralyzed face and a speech impediment writes a script that a big movie studio wants to buy, but he refuses to sell it unless he gets to play the lead. Turning down an offer of life-changing money, he instead works for pennies to get the movie made with himself in the starring role.",
+      "overview_ar": "يروي الفيلم القصة الحقيقية الملهمة لكواليس صناعة فيلم الملاكمة الأسطوري \"روكي\" عام 1976، متتبعاً رحلة الممثل الشاب والمغمور آنذاك \"سيلفستر ستالون\" الذي يعاني من الفقر وشلل جزئي في الوجه وصعوبة في النطق، لكنه يمتلك إيماناً لا يتزعزع بموهبته.",
+      "rating": 8.1,
+      "votes": 304,
+      "release_date": "2026-11-06",
       "original_language": "en",
       "genre_ids": [
-        27,
-        53,
-        878
+        18,
+        36
       ],
-      "poster": "https://image.tmdb.org/t/p/w500/9l1NuFjel2j89hiuiJbsxfblqjy.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/egKlexikp6Gty2xgd7TacPnS3oF.jpg"
+      "poster": "https://image.tmdb.org/t/p/w500/dvIH9e3WyiyRwFaZF6D8k3FBJgp.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/1lnnjBCRLZzKRhQipK5zm61YkPe.jpg"
     },
     {
-      "id": 1300926,
+      "id": 1579433,
       "type": "movie",
-      "title_en": "The Angry Birds Movie 3",
-      "title_ar": "الطيور الغاضبة 3",
-      "overview_en": "Red faces his greatest challenge yet—surviving fatherhood… while saving the world.",
-      "overview_ar": "تعود الشخصيات المحبوبة \"ريد\" (جيسون سوديكس) و\"تشاك\" (جوش غاد) وبقية الطيور الغاضبة في مغامرة جديدة ومليئة بالكوميديا والفوضى، لتستكمل رحلتهم بعد أحداث الجزأين السابقين، في مواجهة تحدٍ جديد يهدد جزيرتهم ويضطرهم إلى خوض تحالفات ومواقف غير متوقعة في عالم مليء بالمفاجآت.",
+      "title_en": "Mission: Cross 2",
+      "title_ar": "크로스 2",
+      "overview_en": "Just as life returns to normal, a secret mission hits a former agent-turned-househusband and his detective wife: recover a lost Joseon royal treasure.",
+      "overview_ar": "Just as life returns to normal, a secret mission hits a former agent-turned-househusband and his detective wife: recover a lost Joseon royal treasure.",
       "rating": 7.0,
-      "votes": 6,
-      "release_date": "2026-12-23",
-      "original_language": "en",
-      "genre_ids": [
-        12,
-        16,
-        35,
-        10751,
-        878
-      ],
-      "poster": "https://image.tmdb.org/t/p/w500/xyml31x5gu23tOMIFJ43XO4aTD6.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/ieAytQ8YcWEZGQpbBy7vHVddwd.jpg"
-    },
-    {
-      "id": 1145110,
-      "type": "movie",
-      "title_en": "King",
-      "title_ar": "الملك",
-      "overview_en": "Mentor and disciple embark on a perilous journey, pushing their survival skills to the limit against overwhelming odds and unforgiving environments.",
-      "overview_ar": "Mentor and disciple embark on a perilous journey, pushing their survival skills to the limit against overwhelming odds and unforgiving environments.",
-      "rating": 7.3,
-      "votes": 8,
-      "release_date": "2026-12-23",
-      "original_language": "hi",
+      "votes": 5,
+      "release_date": "2026-12-25",
+      "original_language": "ko",
       "genre_ids": [
         28,
-        53
+        35
       ],
-      "poster": "https://image.tmdb.org/t/p/w500/mCeqj456ZX9ylpdgOfUAdffF8xM.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/tInyP783MTHruydmJMSo7mfag1U.jpg"
+      "poster": "https://image.tmdb.org/t/p/w500/hENLQClvW3STH0OFD4ZnnDnHaiy.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/hzEDpvrYkhSzNhT6Y51JoHMUUjV.jpg"
     },
     {
       "id": 1623160,
@@ -295,7 +291,7 @@
       "overview_en": "A man walks into a police station with a confession, but soon reveals a larger scheme that sets off a twisted game connected to an impossible murder.",
       "overview_ar": "يدخل رجل إلى قسم شرطة ليدلي باعتراف، لكنه سرعان ما يكشف عن مخطط أكبر يُشعل لعبة نفسية ماكرة ترتبط بجريمة قتل تبدو مستحيلة.",
       "rating": 7.8,
-      "votes": 361,
+      "votes": 380,
       "release_date": "2026-12-11",
       "original_language": "es",
       "genre_ids": [
@@ -307,22 +303,23 @@
       "backdrop": "https://image.tmdb.org/t/p/w1280/o8lwVSOsDpSrnxPi3C10lx1bPj3.jpg"
     },
     {
-      "id": 1567605,
+      "id": 1400940,
       "type": "movie",
-      "title_en": "Ebenezer",
-      "title_ar": "إبنزر",
-      "overview_en": "An elderly miser embarks on a supernatural journey after visits from the ghost of his former business partner and the Spirits of Christmas Past, Present, and Yet to Come force him to confront his past and fight for a second chance at happiness.",
-      "overview_ar": "ينطلق عجوز بخيل في رحلة خارقة للطبيعة بعد أن أجبرته زيارات من شبح شريكه التجاري السابق وأرواح عيد الميلاد الماضي والحاضر والمستقبل على مواجهة ماضيه.",
-      "rating": 7.5,
-      "votes": 398,
-      "release_date": "2026-11-11",
+      "title_en": "Clayface",
+      "title_ar": "كلايفيس",
+      "overview_en": "Matt Hagen's meteoric rise from Gotham street kid to Hollywood leading man is tragically cut short when a local crime boss's actions leave him horribly disfigured. Abandoned by his team and with nothing left, Matt seeks out a cutting edge treatment that miraculously returns him to his former self… but also unexpectedly affects his grip on reality, spiraling him down a destructive path of all-consuming revenge.",
+      "overview_ar": "يصعد \"مات هايغن\" بسرعة مذهلة من طفل شوارع في مدينة غوثام إلى نجم سينمائي لامع في هوليوود، لكن مسيرته تنتهي بشكل مأساوي عندما تتسبب أفعال أحد زعماء الجريمة المحليين في تشويه وجهه بشكل مروّع. وبعد أن يتخلى عنه فريقه ويجد نفسه بلا أي شيء، يلجأ مات إلى علاج متطور بتقنيات حديثة يعيده بأعجوبة إلى هيئته السابقة... لكنه يُحدث أيضًا تأثيرًا غير متوقع على قدرته على التمييز بين الواقع والخيال، ليدخل في دوامة مدمرة من الانتقام الأعمى الذي يلتهم كل شيء في طريقه.",
+      "rating": 7.7,
+      "votes": 1300,
+      "release_date": "2026-10-19",
       "original_language": "en",
       "genre_ids": [
-        14,
-        35
+        27,
+        53,
+        878
       ],
-      "poster": "https://image.tmdb.org/t/p/w500/dW6CyAIlQTsvdJ3bLrCxY2SSchn.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/274ahmbkJSzdmcWrWSTu9DFv5rp.jpg"
+      "poster": "https://image.tmdb.org/t/p/w500/9l1NuFjel2j89hiuiJbsxfblqjy.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/egKlexikp6Gty2xgd7TacPnS3oF.jpg"
     },
     {
       "id": 656908,
@@ -332,7 +329,7 @@
       "overview_en": "An ancient epic follows a young prince and princess whose marriage and subsequent exile mark the beginning of a legendary journey. Their story of love, duty and destiny sets the stage for greater challenges ahead.",
       "overview_ar": "ملحمة قديمة تتبع أميرًا وأميرة شابين يمثل زواجهما ونفيهما اللاحق بداية رحلة أسطورية. إن قصتهم عن الحب والواجب والمصير تمهد الطريق لتحديات أكبر في المستقبل.",
       "rating": 7.4,
-      "votes": 120,
+      "votes": 123,
       "release_date": "2026-11-05",
       "original_language": "hi",
       "genre_ids": [
@@ -344,6 +341,24 @@
       "backdrop": "https://image.tmdb.org/t/p/w1280/prbMZ3DPf8taS6JYQd6igPnm2mA.jpg"
     },
     {
+      "id": 1339713,
+      "type": "movie",
+      "title_en": "Obsession",
+      "title_ar": "هوس",
+      "overview_en": "After breaking the mysterious \"One Wish Willow\" to win his crush's heart, a hopeless romantic finds himself getting exactly what he asked for but soon discovers that some desires come at a dark, sinister price.",
+      "overview_ar": "بعد أن كسر غصنًا من ’صفصافة الأمنية الواحدة‘ الغامضة ليفوز بقلب الفتاة التي يعشقها، يجد رومانسي يائس نفسه يحصل على ما طلب تمامًا، لكنه سرعان ما يكتشف أن بعض الرغبات تأتي بثمن باهظ ومظلم",
+      "rating": 8.1,
+      "votes": 7130,
+      "release_date": "2026-05-13",
+      "original_language": "en",
+      "genre_ids": [
+        27,
+        53
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/bRwnj8WEKBCvmfeUNOukJPwB43K.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/5lTZyuBTNOfawsfPT8Q0cIg6qAF.jpg"
+    },
+    {
       "id": 1423191,
       "type": "movie",
       "title_en": "Resident Evil",
@@ -351,7 +366,7 @@
       "overview_en": "Medical courier Bryan unwittingly finds himself fighting for survival as one fateful, horrifying night collapses around him in chaos.",
       "overview_ar": "يجد \"برايان\"، ساعي نقلٍ طبي، نفسه عالقًا في كابوس مرعب، حين تتحول ليلة واحدة إلى فوضى عارمة، ويصبح البقاء على قيد الحياة معركته الوحيدة.",
       "rating": 7.5,
-      "votes": 3108,
+      "votes": 3121,
       "release_date": "2026-09-16",
       "original_language": "en",
       "genre_ids": [
@@ -361,24 +376,6 @@
       ],
       "poster": "https://image.tmdb.org/t/p/w500/gAgWJhUSQWCgtKR8170nMkYlBda.jpg",
       "backdrop": "https://image.tmdb.org/t/p/w1280/3icyRAqgakNcQn6aDVz9libFmBA.jpg"
-    },
-    {
-      "id": 1339713,
-      "type": "movie",
-      "title_en": "Obsession",
-      "title_ar": "هوس",
-      "overview_en": "After breaking the mysterious \"One Wish Willow\" to win his crush's heart, a hopeless romantic finds himself getting exactly what he asked for but soon discovers that some desires come at a dark, sinister price.",
-      "overview_ar": "بعد أن كسر غصنًا من ’صفصافة الأمنية الواحدة‘ الغامضة ليفوز بقلب الفتاة التي يعشقها، يجد رومانسي يائس نفسه يحصل على ما طلب تمامًا، لكنه سرعان ما يكتشف أن بعض الرغبات تأتي بثمن باهظ ومظلم",
-      "rating": 8.1,
-      "votes": 7118,
-      "release_date": "2026-05-13",
-      "original_language": "en",
-      "genre_ids": [
-        27,
-        53
-      ],
-      "poster": "https://image.tmdb.org/t/p/w500/bRwnj8WEKBCvmfeUNOukJPwB43K.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/5lTZyuBTNOfawsfPT8Q0cIg6qAF.jpg"
     }
   ],
   "series": [
@@ -389,8 +386,8 @@
       "title_ar": "هاري بوتر",
       "overview_en": "There is nothing special about Harry Potter - at least that's what his Aunt Petunia always says. On his 11th birthday, a letter of admittance to Hogwarts School of Witchcraft and Wizardry opens up a hidden world for Harry: one of fun, friendship and magic. But with this new adventure comes great risk as Harry is forced to face a dangerous enemy from his past.",
       "overview_ar": "مع بلوغه الحادية عشرة، يتلقى هاري دعوة للانضمام إلى مدرسة هوغوورتس للسحر، ليكتشف عالماً خفياً يغير حياته، ويواجه أخطاراً وماضياً غامضاً ينتظره.",
-      "rating": 7.2,
-      "votes": 14,
+      "rating": 7.4,
+      "votes": 124,
       "release_date": "2026-12-25",
       "original_language": "en",
       "genre_ids": [
@@ -398,7 +395,26 @@
         10759
       ],
       "poster": "https://image.tmdb.org/t/p/w500/zqhAvZvEQ51ocWegraztkwAEucN.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/mXFq1Njk2qSIIe2ujTSQL4Mz55y.jpg"
+      "backdrop": "https://image.tmdb.org/t/p/w1280/wqN3ZqCQfVYuLFowJ0vBFijcpQH.jpg"
+    },
+    {
+      "id": 259909,
+      "type": "series",
+      "title_en": "Dexter: Resurrection",
+      "title_ar": "دكستر: القيامة",
+      "overview_en": "Set 10 weeks after Dexter: New Blood, Dexter Morgan chases a missing Harrison to New York City, where Captain Angel Batista is hot on their trail from way down in Miami.",
+      "overview_ar": "يستيقظ دكستر مورغان من غيبوبته ليجد هاريسون قد اختفى دون أثر. يدرك دكستر وطأة ما حمّله ابنه، فينطلق إلى مدينة نيويورك، عازمًا على العثور عليه وتصحيح الأمور. لكن طي صفحة الماضي لن يكون سهلًا. عندما يصل أنجيل باتيستا من ميامي مترو بأسئلة، يدرك دكستر أن ماضيه يلاحقه بسرعة. وبينما يشق الأب والابن طريقهما في ظلام المدينة التي لا تنام، يجدان نفسيهما في وضع أعمق مما كانا يتخيلان - وأن المخرج الوحيد هو التعاون.",
+      "rating": 8.6,
+      "votes": 849,
+      "release_date": "2025-07-13",
+      "original_language": "en",
+      "genre_ids": [
+        80,
+        18,
+        9648
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/o2Oyi3boT100bY5kCP4MBiTeetO.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/vcpj6rRDS93ImHCLPY8bwBuFGjR.jpg"
     },
     {
       "id": 337372,
@@ -423,9 +439,9 @@
       "title_en": "Frisco King",
       "title_ar": "ملك فريسكو",
       "overview_en": "New Orleans gangster Russell Lee Washington Jr. lands in Frisco, Texas, where he transforms small hustles into big business, with the help of an ambitious protégé, a loyal driver, and a growing network of eccentric partners.",
-      "overview_ar": "New Orleans gangster Russell Lee Washington Jr. lands in Frisco, Texas, where he transforms small hustles into big business, with the help of an ambitious protégé, a loyal driver, and a growing network of eccentric partners.",
-      "rating": 8.6,
-      "votes": 23,
+      "overview_ar": "المجرم السابق راسل لي واشنطن جونيور، الذي يتعرّف على دوايت ويكوّن معه صداقة داخل السجن. ترسله المافيا إلى مدينة تولسا لاغتياله، لكنه بدلاً من تنفيذ المهمة، يستلهم من دوايت فكرة إنشاء إمبراطوريته الإجرامية الخاصة في مدينة فريسكو بولاية تكساس.",
+      "rating": 8.7,
+      "votes": 26,
       "release_date": "2026-12-18",
       "original_language": "en",
       "genre_ids": [
@@ -437,33 +453,14 @@
       "backdrop": "https://image.tmdb.org/t/p/w1280/4rBugdmBu7ZgrWnh5Gp5qgwvdQ.jpg"
     },
     {
-      "id": 259909,
-      "type": "series",
-      "title_en": "Dexter: Resurrection",
-      "title_ar": "دكستر: القيامة",
-      "overview_en": "Set 10 weeks after Dexter: New Blood, Dexter Morgan chases a missing Harrison to New York City, where Captain Angel Batista is hot on their trail from way down in Miami.",
-      "overview_ar": "يستيقظ دكستر مورغان من غيبوبته ليجد هاريسون قد اختفى دون أثر. يدرك دكستر وطأة ما حمّله ابنه، فينطلق إلى مدينة نيويورك، عازمًا على العثور عليه وتصحيح الأمور. لكن طي صفحة الماضي لن يكون سهلًا. عندما يصل أنجيل باتيستا من ميامي مترو بأسئلة، يدرك دكستر أن ماضيه يلاحقه بسرعة. وبينما يشق الأب والابن طريقهما في ظلام المدينة التي لا تنام، يجدان نفسيهما في وضع أعمق مما كانا يتخيلان - وأن المخرج الوحيد هو التعاون.",
-      "rating": 8.6,
-      "votes": 847,
-      "release_date": "2025-07-13",
-      "original_language": "en",
-      "genre_ids": [
-        80,
-        18,
-        9648
-      ],
-      "poster": "https://image.tmdb.org/t/p/w500/o2Oyi3boT100bY5kCP4MBiTeetO.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/vcpj6rRDS93ImHCLPY8bwBuFGjR.jpg"
-    },
-    {
       "id": 254630,
       "type": "series",
       "title_en": "12 12 12",
       "title_ar": "12 12 12",
       "overview_en": "A heist takes 12 months to plan, 12 hours to execute—and a thief not caught within 12 days won't be caught at all. Across three pulse-pounding timelines, an FBI agent and a career criminal face off in a deadly game of cat and mouse through Europe.",
       "overview_ar": "عملية السرقة يُخطط لها في 12 شهراً، وتُنفذ في 12 ساعة، وما لم يُقبض على اللص خلال 12 يوماً، فلن يُقبض عليه إطلاقاً. عبر ثلاثة إطارات زمنية مثيرة، عميل \"إف بي آي\" ومجرم محترم يتواجهان في لعبة مطاردة قاتلة في شتى أنحاء \"أوروبا\".",
-      "rating": 6.2,
-      "votes": 63,
+      "rating": 6.1,
+      "votes": 70,
       "release_date": "2026-11-12",
       "original_language": "en",
       "genre_ids": [
@@ -475,88 +472,14 @@
       "backdrop": "https://image.tmdb.org/t/p/w1280/z4yapsAbr8wV7BnMyhB8CzYOevJ.jpg"
     },
     {
-      "id": 82596,
-      "type": "series",
-      "title_en": "Emily in Paris",
-      "title_ar": "إميلي في باريس",
-      "overview_en": "New passions. New fashions. New Emily? A plucky American marketing whiz spreads her wings in life and love after landing her dream job in Paris.",
-      "overview_ar": "شغف جديد وأزياء مبتكرة، ولكن ماذا عن شخصية \"إميلي\" المتجددة؟ تنطلق خبيرة التسويق الأمريكية الجريئة نحو آفاق مختلفة في الحب والحياة بعد أن تحظى بوظيفة أحلامها في \"باريس\".",
-      "rating": 7.5,
-      "votes": 1632,
-      "release_date": "2020-10-02",
-      "original_language": "en",
-      "genre_ids": [
-        18,
-        35
-      ],
-      "poster": "https://image.tmdb.org/t/p/w500/wPfMtuCyACsDMMSw4YACpmVWhC0.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/jXTZaHarR9TZiMoQwiQWsGYXqnS.jpg"
-    },
-    {
-      "id": 153312,
-      "type": "series",
-      "title_en": "Tulsa King",
-      "title_ar": "ملك تولسا",
-      "overview_en": "New York mafia capo Dwight \"The General\" Manfredi is released from prison after 25 years and exiled by his boss to set up shop in Tulsa, Oklahoma. Realizing that his mob family may not have his best interests in mind, Dwight slowly builds a crew.",
-      "overview_ar": "يخرج دوايت مانفريدي، زعيم مافيا من نيويورك، من السجن بعد ٢٥ عامًا، لكن زعيمه يرسله إلى مدينة تولسا في أوكلاهوما ليبدأ حياة جديدة بعيدًا عن نفوذه السابق. هناك، يشكّل دوايت فريقًا من أشخاص غير متوقعين ويبدأ ببناء إمبراطوريته الإجرامية الخاصة، بينما يواجه منافسين وأعداءً يهددون طموحه",
-      "rating": 8.3,
-      "votes": 3035,
-      "release_date": "2022-11-13",
-      "original_language": "en",
-      "genre_ids": [
-        80,
-        18,
-        35
-      ],
-      "poster": "https://image.tmdb.org/t/p/w500/y13WOeZ2rz2Ezpws0RJ0I8sQpG4.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/v1d3baYqMfyQKxBHXu5Pmu6vTZ3.jpg"
-    },
-    {
-      "id": 292741,
-      "type": "series",
-      "title_en": "Nocturne",
-      "title_ar": "Nocturne",
-      "overview_en": "When a victim of notorious serial killer Jurek Walter unexpectedly turns up alive, detective Jonah Lynn races against time to find the one person still missing, while his protégé Saga Bauer goes undercover to get answers from the killer himself.",
-      "overview_ar": "بعدما اتضح أن إحدى ضحايا القاتل المتسلسل الشهير، \"جوريك والتر\"، لا تزال حية على عكس المتوقع، يسابق المحقق \"جونا لين\" الزمن للعثور على الشخصية الوحيدة التي لا تزال مفقودة، بينما تتخفى تلميذته \"ساغا باور\" لتنال الإجابات من القاتل شخصياً.",
-      "rating": 7.5,
-      "votes": 116,
-      "release_date": "2026-10-29",
-      "original_language": "en",
-      "genre_ids": [
-        80,
-        18,
-        9648
-      ],
-      "poster": "https://image.tmdb.org/t/p/w500/nyvXVcPnHEwVmqCdzjjCsu1jqhm.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/sGbaYFECaPLnwSsYijbek9UsTGY.jpg"
-    },
-    {
-      "id": 291507,
-      "type": "series",
-      "title_en": "The Body",
-      "title_ar": "The Body",
-      "overview_en": "On Halloween night, an all-girls dance squad tumbles into Catholic guilt, unholy desires and ghostly visions when an initiation goes to hell.",
-      "overview_ar": "On Halloween night, an all-girls dance squad tumbles into Catholic guilt, unholy desires and ghostly visions when an initiation goes to hell.",
-      "rating": 8.0,
-      "votes": 258,
-      "release_date": "2026-11-11",
-      "original_language": "en",
-      "genre_ids": [
-        9648,
-        18
-      ],
-      "poster": "https://image.tmdb.org/t/p/w500/zleCYDRbW5mKwgZwVK4SNIrKXWx.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/hYJqUoXRZnodGxgVZTM8uwr5kbC.jpg"
-    },
-    {
       "id": 256726,
       "type": "series",
       "title_en": "Tantara",
       "title_ar": "ثمن الأضواء",
       "overview_en": "In years of crackdowns and fear, Korea's show world kept the lights on and the dream alive — fighting for a stage where grit could turn to glory.",
       "overview_ar": "على مدار سنوات من القمع والخوف، صمد عالم الاستعراض في \"كوريا\" حتى لا تنطفئ أنواره وأبقى شعلة الحلم متقدة سعيًا وراء اعتلاء مسرح تتحول فيه العزيمة إلى مجد.",
-      "rating": 7.8,
-      "votes": 20,
+      "rating": 7.7,
+      "votes": 23,
       "release_date": "2026-12-11",
       "original_language": "ko",
       "genre_ids": [
@@ -586,6 +509,62 @@
       "backdrop": "https://image.tmdb.org/t/p/w1280/qjHOXzsHcsuZBgdlcKiJzHXKGmx.jpg"
     },
     {
+      "id": 153312,
+      "type": "series",
+      "title_en": "Tulsa King",
+      "title_ar": "ملك تولسا",
+      "overview_en": "New York mafia capo Dwight \"The General\" Manfredi is released from prison after 25 years and exiled by his boss to set up shop in Tulsa, Oklahoma. Realizing that his mob family may not have his best interests in mind, Dwight slowly builds a crew.",
+      "overview_ar": "يخرج دوايت مانفريدي، زعيم مافيا من نيويورك، من السجن بعد ٢٥ عامًا، لكن زعيمه يرسله إلى مدينة تولسا في أوكلاهوما ليبدأ حياة جديدة بعيدًا عن نفوذه السابق. هناك، يشكّل دوايت فريقًا من أشخاص غير متوقعين ويبدأ ببناء إمبراطوريته الإجرامية الخاصة، بينما يواجه منافسين وأعداءً يهددون طموحه",
+      "rating": 8.3,
+      "votes": 3036,
+      "release_date": "2022-11-13",
+      "original_language": "en",
+      "genre_ids": [
+        80,
+        18,
+        35
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/y13WOeZ2rz2Ezpws0RJ0I8sQpG4.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/v1d3baYqMfyQKxBHXu5Pmu6vTZ3.jpg"
+    },
+    {
+      "id": 292741,
+      "type": "series",
+      "title_en": "Nocturne",
+      "title_ar": "Nocturne",
+      "overview_en": "When a victim of notorious serial killer Jurek Walter unexpectedly turns up alive, detective Jonah Lynn races against time to find the one person still missing, while his protégé Saga Bauer goes undercover to get answers from the killer himself.",
+      "overview_ar": "بعدما اتضح أن إحدى ضحايا القاتل المتسلسل الشهير، \"جوريك والتر\"، لا تزال حية على عكس المتوقع، يسابق المحقق \"جونا لين\" الزمن للعثور على الشخصية الوحيدة التي لا تزال مفقودة، بينما تتخفى تلميذته \"ساغا باور\" لتنال الإجابات من القاتل شخصياً.",
+      "rating": 7.6,
+      "votes": 125,
+      "release_date": "2026-10-29",
+      "original_language": "en",
+      "genre_ids": [
+        80,
+        18,
+        9648
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/nyvXVcPnHEwVmqCdzjjCsu1jqhm.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/sWahRDCekZhfmLfO6N9CAgRHuWz.jpg"
+    },
+    {
+      "id": 82596,
+      "type": "series",
+      "title_en": "Emily in Paris",
+      "title_ar": "إميلي في باريس",
+      "overview_en": "New passions. New fashions. New Emily? A plucky American marketing whiz spreads her wings in life and love after landing her dream job in Paris.",
+      "overview_ar": "شغف جديد وأزياء مبتكرة، ولكن ماذا عن شخصية \"إميلي\" المتجددة؟ تنطلق خبيرة التسويق الأمريكية الجريئة نحو آفاق مختلفة في الحب والحياة بعد أن تحظى بوظيفة أحلامها في \"باريس\".",
+      "rating": 7.5,
+      "votes": 1636,
+      "release_date": "2020-10-02",
+      "original_language": "en",
+      "genre_ids": [
+        18,
+        35
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/wPfMtuCyACsDMMSw4YACpmVWhC0.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/xkKIruOg4NoADdPjJJrvfiJHRdZ.jpg"
+    },
+    {
       "id": 124364,
       "type": "series",
       "title_en": "FROM",
@@ -593,7 +572,7 @@
       "overview_en": "Unravel the mystery of a nightmarish town in middle America that traps all those who enter. As the unwilling residents fight to keep a sense of normalcy and search for a way out, they must also survive the threats of the surrounding forest – including the terrifying creatures that come out when the sun goes down.",
       "overview_ar": "يجد مجموعة من المسافرين أنفسهم عالقين في بلدة غامضة لا يمكنهم مغادرتها مهما حاولوا، حيث تتحول الطرق التي يسلكونها إلى طريق يعيدهم دائمًا إلى المكان نفسه. ومع حلول الليل، تظهر مخلوقات غامضة تتخذ هيئة بشرية وتطارد سكان البلدة، مما يجبرهم على الاحتماء داخل منازلهم باستخدام وسائل خاصة للحماية. وبينما يحاول السكان فهم طبيعة البلدة والعثور على طريق للهرب، يكتشفون أسرارًا مخيفة وأحداثًا غامضة تربط الماضي بالحاضر، في صراع مستمر من أجل البقاء وكشف الحقيقة وراء المكان الذي يحتجزهم.",
       "rating": 8.5,
-      "votes": 4566,
+      "votes": 4568,
       "release_date": "2022-02-20",
       "original_language": "en",
       "genre_ids": [
@@ -605,39 +584,22 @@
       "backdrop": "https://image.tmdb.org/t/p/w1280/m7eiSGHFzr584zFmetGqkqaU6BN.jpg"
     },
     {
-      "id": 250670,
+      "id": 291507,
       "type": "series",
-      "title_en": "Maxton Hall – The World Between Us",
-      "title_ar": "مدرسة ماكستون هول - العالم يحول بيننا",
-      "overview_en": "When Ruby unwittingly witnesses an explosive secret at Maxton Hall private school, the arrogant millionaire heir James Beaufort has to deal with the quick-witted scholarship student for better or worse: He is determined to silence Ruby. Their passionate exchange of words unexpectedly ignites a spark...",
-      "overview_ar": "عندما تكتشف روبي صدفة سرّاً شديد الخطورة في مدرسة ماكستون هول الخاصة، من سوءِ حظّه، يجد المليونير المتكبّر نفسه مجبراً على التعامل مع التلميذة السريعة البديهة الحائزة على منحة: إنه مصرٌّ على إسكاتِ روبي. فيبدأ بينهما تبادلٌ شغوفٌ للصفعات تنتج عنه بداية شرارة...",
-      "rating": 8.3,
-      "votes": 709,
-      "release_date": "2024-05-09",
-      "original_language": "de",
-      "genre_ids": [
-        18
-      ],
-      "poster": "https://image.tmdb.org/t/p/w500/slKAbvY2CjAIyJFqoLSh1WICzg6.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/rKL1oWbuC1rfMCg6sSsWlqHPPem.jpg"
-    },
-    {
-      "id": 117488,
-      "type": "series",
-      "title_en": "Yellowjackets",
-      "title_ar": "يلو جاكيتس",
-      "overview_en": "This equal parts survival epic, psychological horror story and coming-of-age drama tells the saga of a team of wildly talented high school girls soccer players who become the (un)lucky survivors of a plane crash deep in the remote northern wilderness. The series chronicles their descent from a complicated but thriving team to savage clans, while also tracking the lives they’ve attempted to piece back together nearly 25 years later.",
-      "overview_ar": "تتحطم طائرة على متنها فريق كرة قدم يتكون من مجموعة من اللاعبات الموهوبات، وسرعان ما تُصبح حياتهن في خطرًا كبير في قلب الحياة البرية بأونتاريو.",
-      "rating": 7.4,
-      "votes": 1107,
-      "release_date": "2021-11-14",
+      "title_en": "The Body",
+      "title_ar": "الجسد",
+      "overview_en": "On Halloween night, an all-girls dance squad tumbles into Catholic guilt, unholy desires and ghostly visions when an initiation goes to hell.",
+      "overview_ar": "في ليلة الهالوين، تجد فرقة رقص نسائية نفسها غارقة في مشاعر الذنب الديني والرغبات المحرّمة ورؤى الأشباح، حين تنقلب طقوس انضمام عضوة جديدة إلى جحيم حقيقي.",
+      "rating": 8.0,
+      "votes": 260,
+      "release_date": "2026-11-11",
       "original_language": "en",
       "genre_ids": [
-        18,
-        9648
+        9648,
+        18
       ],
-      "poster": "https://image.tmdb.org/t/p/w500/fW8ZDhrle0t6gQ0FSrIMWqVhbMl.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/ibFWJDWS8cTO6s2vZVd2uKDm8p.jpg"
+      "poster": "https://image.tmdb.org/t/p/w500/zleCYDRbW5mKwgZwVK4SNIrKXWx.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/hYJqUoXRZnodGxgVZTM8uwr5kbC.jpg"
     },
     {
       "id": 231620,
@@ -658,44 +620,6 @@
       "backdrop": "https://image.tmdb.org/t/p/w1280/kQ58qbyCGkdmqKZtxMZbLNpgSxX.jpg"
     },
     {
-      "id": 456,
-      "type": "series",
-      "title_en": "The Simpsons",
-      "title_ar": "The Simpsons",
-      "overview_en": "Set in Springfield, the average American town, the show focuses on the antics and everyday adventures of the Simpson family; Homer, Marge, Bart, Lisa and Maggie, as well as a virtual cast of thousands. Since the beginning, the series has been a pop culture icon, attracting hundreds of celebrities to guest star. The show has also made name for itself in its fearless satirical take on politics, media and American life in general.",
-      "overview_ar": "Set in Springfield, the average American town, the show focuses on the antics and everyday adventures of the Simpson family; Homer, Marge, Bart, Lisa and Maggie, as well as a virtual cast of thousands. Since the beginning, the series has been a pop culture icon, attracting hundreds of celebrities to guest star. The show has also made name for itself in its fearless satirical take on politics, media and American life in general.",
-      "rating": 8.0,
-      "votes": 11279,
-      "release_date": "1989-12-17",
-      "original_language": "en",
-      "genre_ids": [
-        16,
-        35
-      ],
-      "poster": "https://image.tmdb.org/t/p/w500/tf0CUEynk6GfmrlHIQKQ5mfFP5P.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/8HHJUncPJ30rmYAuSRYjHpz2B3R.jpg"
-    },
-    {
-      "id": 236356,
-      "type": "series",
-      "title_en": "Family Matters",
-      "title_ar": "خطة عائلية",
-      "overview_en": "A group of people with supernatural powers form a surrogate family to protect themselves from a criminal syndicate.",
-      "overview_ar": "قصة تدور حول مجموعة من الأشخاص ذوي القدرات الخاصة الذين يتنكرون كأفراد من العائلة من أجل البقاء ويستخدمون أساليب فريدة للتغلب على المجرمين الأشرار الذين يهددونهم",
-      "rating": 8.0,
-      "votes": 42,
-      "release_date": "2024-11-29",
-      "original_language": "ko",
-      "genre_ids": [
-        18,
-        80,
-        35,
-        9648
-      ],
-      "poster": "https://image.tmdb.org/t/p/w500/wJpyuCzi9rYTC2pyw4lWds1DX3Q.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/6vc8vByREgrux3GhrQ0eYtJgXbc.jpg"
-    },
-    {
       "id": 37854,
       "type": "series",
       "title_en": "One Piece",
@@ -703,7 +627,7 @@
       "overview_en": "Years ago, the fearsome Pirate King, Gol D. Roger was executed leaving a huge pile of treasure and the famous \"One Piece\" behind. Whoever claims the \"One Piece\" will be named the new King of the Pirates.\n\nMonkey D. Luffy, a boy who consumed a \"Devil Fruit,\" decides to follow in the footsteps of his idol, the pirate Shanks, and find the One Piece. It helps, of course, that his body has the properties of rubber and that he's surrounded by a bevy of skilled fighters and thieves to help him along the way.\n\nLuffy will do anything to get the One Piece and become King of the Pirates!",
       "overview_ar": "قبل سنوات عديدة، تم إعدام ملك القراصنة - جول دي روجر - تاركا وراءه كومة ضخمة من الكنوز و الون بيس - القطعه الواحده -  الشهيرة. من يجدها سيكون اسمه ملك القراصنة الجديد. مونكي دي لوفي، وهو صبي الذي استهلك واحدة من فواكه الشيطان، يعتقد أنه سوف يسير على خطى القرصان شانكس، ويجد الون بيس. محاط بسرب من المقاتلين الماهرين واللصوص على طول الطريق. يحضر مونكي دي لوفي حفنة من طاقمه يتبعونه، رورونوا زورو، نامي، اوسوب، سانجي، تشوبر، نيكو روبن، فرانكي وبروك. سوف يفعلون أي شيء للحصول على الون بيس!",
       "rating": 8.8,
-      "votes": 5703,
+      "votes": 5704,
       "release_date": "1999-10-20",
       "original_language": "ja",
       "genre_ids": [
@@ -713,6 +637,23 @@
       ],
       "poster": "https://image.tmdb.org/t/p/w500/dB4EDhre2dsC2kxYDavyKWqLQwi.jpg",
       "backdrop": "https://image.tmdb.org/t/p/w1280/2rmK7mnchw9Xr3XdiTFSxTTLXqv.jpg"
+    },
+    {
+      "id": 302986,
+      "type": "series",
+      "title_en": "On Your Ground",
+      "title_ar": "على ارضك",
+      "overview_en": "An ace baseball pitcher struggles to return after an accident – can a lawyer who had a crush on him in school help him find his spark again?",
+      "overview_ar": "بعد أن تطيح نكسة بمسيرته، يجد نجم بيسبول سابق فرصة للرجوع إلى الملاعب بمساعدة حبيبته الأولى التي تعود هذه المرة بصفتها وكيلة أعماله الرياضية. فهل ينجحان في تسجيل عودة مظفرة للرياضة والحب معا؟",
+      "rating": 0.0,
+      "votes": 0,
+      "release_date": "2026-12-25",
+      "original_language": "ko",
+      "genre_ids": [
+        18
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/vpkVcAiesX8EPMnxfTKVeKDQ8aw.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/u6lLmH2AyIHhi2gRS7eOoYAbMF7.jpg"
     },
     {
       "id": 220542,
@@ -734,6 +675,42 @@
       "backdrop": "https://image.tmdb.org/t/p/w1280/gffVOVZ2Y9cmVIZ26Gt9ByMGCYH.jpg"
     },
     {
+      "id": 456,
+      "type": "series",
+      "title_en": "The Simpsons",
+      "title_ar": "آل سيمبسون",
+      "overview_en": "Set in Springfield, the average American town, the show focuses on the antics and everyday adventures of the Simpson family; Homer, Marge, Bart, Lisa and Maggie, as well as a virtual cast of thousands. Since the beginning, the series has been a pop culture icon, attracting hundreds of celebrities to guest star. The show has also made name for itself in its fearless satirical take on politics, media and American life in general.",
+      "overview_ar": "في سبرينغفيلد، البلدة الأمريكية النموذجية، تمضي حياة عائلة سيمبسون بين المقالب والمواقف اليومية: هومر ومارج وبارت وليزا وماغي، ومعهم جمهور لا ينتهي من أهل البلدة. أيقونة في ثقافة البوب استضافت مئات المشاهير، وصنعت اسمها بسخرية جريئة من السياسة والإعلام والحياة الأمريكية عموماً.",
+      "rating": 8.0,
+      "votes": 11281,
+      "release_date": "1989-12-17",
+      "original_language": "en",
+      "genre_ids": [
+        16,
+        35
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/tf0CUEynk6GfmrlHIQKQ5mfFP5P.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/8HHJUncPJ30rmYAuSRYjHpz2B3R.jpg"
+    },
+    {
+      "id": 213375,
+      "type": "series",
+      "title_en": "VisionQuest",
+      "title_ar": "رحلة ڤيجن",
+      "overview_en": "With a bounty on his head, Vision must confront his nature and resist Ultron's influence to survive.",
+      "overview_ar": "في ظل وجود مكافأة على رأسه، يتوجب على \"ڤيجن\" مواجهة طبيعته ومقاومة نفوذ \"أولترون\" ليتمكن من البقاء على قيد الحياة.",
+      "rating": 8.1,
+      "votes": 691,
+      "release_date": "2026-10-13",
+      "original_language": "en",
+      "genre_ids": [
+        10765,
+        18
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/WGyAyBPncfuu8MZhLY9RtfZPM0.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/v50p9hearMiu6BlYfp4O7FACmXl.jpg"
+    },
+    {
       "id": 73223,
       "type": "series",
       "title_en": "Black Clover",
@@ -751,6 +728,24 @@
       ],
       "poster": "https://image.tmdb.org/t/p/w500/uZUtoVChBGhNj9OfrM2LYpwBm8E.jpg",
       "backdrop": "https://image.tmdb.org/t/p/w1280/AsaEmDMgrt9MCCTXxUzY9PtFZko.jpg"
+    },
+    {
+      "id": 283428,
+      "type": "series",
+      "title_en": "The Ramparts of Ice",
+      "title_ar": "أسوار من جليد",
+      "overview_en": "Weighed down by memories she can't shake, high schooler Koyuki Hikawa keeps everyone at arm's length — until three schoolmates draw her out of her shell.",
+      "overview_ar": "تثقل كاهل الطالبة الثانوية كويوكي هيكاوا ذكريات لا تستطيع نسيانها، فتبقي الجميع على مسافة منها - إلى أن يقوم ثلاثة من زملائها في المدرسة بإخراجها من عزلتها.",
+      "rating": 8.7,
+      "votes": 96,
+      "release_date": "2026-04-02",
+      "original_language": "ja",
+      "genre_ids": [
+        16,
+        18
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/rke9UC2QrogvxiQD9TGpbvqDosi.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/ht6WUmez8cFbwlrFmGdjbYyn3RG.jpg"
     }
   ]
 }
